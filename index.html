@@ -128,6 +128,8 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   .card:hover{transform:none}
   .grid.deck .card:hover{transform:translateX(-50%) translateY(calc(var(--pos)*16px)) scale(calc(1 - var(--pos)*.045)) rotate(calc(var(--pos)*1.4deg))}
 }
+.catwrap{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted,#5a6a7a)}
+.catwrap select{font:inherit;font-size:14.5px;font-weight:600;color:var(--deep,#0F2B4C);background-color:var(--card,#fff);border:1px solid var(--line,#ddd6c2);border-radius:999px;padding:8px 34px 8px 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230F2B4C' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -144,7 +146,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   </header>
 
   <div class="toolbar">
-    <div class="tags" id="tagbar" role="group" aria-label="按标签筛选"></div>
+    <label class="catwrap"><span>分类</span><select id="catfilter" aria-label="按分类筛选"><option value="全部">全部笔记</option><option value="交易策略">交易策略</option><option value="市场与泡沫">市场与泡沫</option><option value="读书笔记">读书笔记</option><option value="商业经典">商业经典</option></select></label>
     <div class="views" role="group" aria-label="视图切换">
       <button type="button" data-view="grid" aria-pressed="true">▦ 卡片</button>
       <button type="button" data-view="list" aria-pressed="false">☰ 列表</button>
@@ -154,7 +156,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   </div>
 
   <main class="grid" id="grid">
-    <a class="card" style="--ac:var(--c-purple);--i:0" href="notes/purple-cow/" data-tags="营销 经典著作">
+    <a class="card" style="--ac:var(--c-purple);--i:0" href="notes/purple-cow/" data-cat="商业经典" data-tags="营销 经典著作">
       <div class="cover"><span class="motif">紫</span><div class="top"><span class="num">No. 01</span><span class="chip">营销经典</span></div><h2>紫牛理论研究</h2></div>
       
       <h2 class="listtitle">紫牛理论研究</h2><p class="hook">Seth Godin 的《紫牛》到底说了什么？从原书命题十条到经典案例逐个核实，再到它与引爆点、注意力经济的边界。</p>
@@ -162,7 +164,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
       <div class="meta"><span class="facts">🎧 语音讲解 5 集 · 约 84 分钟</span><span class="arrow">打开 →</span></div>
     </a>
 
-    <a class="card" style="--ac:var(--c-teal);--i:1" href="notes/delta-neutral/" data-tags="交易策略 加密 风险">
+    <a class="card" style="--ac:var(--c-teal);--i:1" href="notes/delta-neutral/" data-cat="交易策略" data-tags="交易策略 加密 风险">
       <div class="cover"><span class="motif">Δ</span><div class="top"><span class="num">No. 02</span><span class="chip">加密策略</span></div><h2>Delta 中性完全指南</h2></div>
       
       <h2 class="listtitle">Delta 中性完全指南</h2><p class="hook">「巨量流水」是怎么做出来的，钱又到底从哪来？第一性原理、八大实战流派、12 类致命风险与散户的真实门槛，一次讲透。</p>
@@ -170,7 +172,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
       <div class="meta"><span class="facts">🎧 语音讲解 5 集 · 从浅到深</span><span class="arrow">打开 →</span></div>
     </a>
 
-    <a class="card" style="--ac:var(--c-amber);--i:2" href="notes/vcp/" data-tags="交易策略 技术形态 美股">
+    <a class="card" style="--ac:var(--c-amber);--i:2" href="notes/vcp/" data-cat="交易策略" data-tags="交易策略 技术形态 美股">
       <div class="cover"><span class="motif">VCP</span><div class="top"><span class="num">No. 03</span><span class="chip">交易策略</span></div><h2>VCP 投资策略研究</h2></div>
       
       <h2 class="listtitle">VCP 投资策略研究</h2><p class="hook">Minervini 的波动收缩形态：形态解剖、完整选股标准、入场与止损规则，以及最要紧的一课——比赛成绩和营销数字，哪些是真的。</p>
@@ -178,7 +180,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
       <div class="meta"><span class="facts">🎧 语音讲解 5 集</span><span class="arrow">打开 →</span></div>
     </a>
 
-    <a class="card" style="--ac:var(--c-blue);--i:3" href="notes/dotcom-bubble/" data-tags="泡沫 历史复盘 宏观">
+    <a class="card" style="--ac:var(--c-blue);--i:3" href="notes/dotcom-bubble/" data-cat="市场与泡沫" data-tags="泡沫 历史复盘 宏观">
       <div class="cover"><span class="motif">2000</span><div class="top"><span class="num">No. 04</span><span class="chip">历史复盘</span></div><h2>互联网泡沫复盘与 AI 泡沫预演</h2></div>
       
       <h2 class="listtitle">互联网泡沫复盘与 AI 泡沫预演</h2><p class="hook">涨 6.7 倍、跌 78%、再用 20 年慢牛爬回来。把 2000 年的顶部信号做成十三条红旗清单，对照今天的 AI 热潮逐条预演。</p>
@@ -186,14 +188,14 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
       <div class="meta"><span class="facts">📖 图文看板 · 三十年一图</span><span class="arrow">打开 →</span></div>
     </a>
 
-    <a class="card" style="--ac:var(--c-red);--i:4" href="notes/market-crash/" data-tags="泡沫 宏观">
+    <a class="card" style="--ac:var(--c-red);--i:4" href="notes/market-crash/" data-cat="市场与泡沫" data-tags="泡沫 宏观">
       <div class="cover"><span class="motif">崩</span><div class="top"><span class="num">No. 05</span><span class="chip">市场机制</span></div><h2>透视市场崩盘</h2></div>
       
       <h2 class="listtitle">透视市场崩盘</h2><p class="hook">崩盘的论证链与传导机制、六步前瞻信号体系、AI 产业链拆解与效率悖论</p>
       <div class="cardtags"></div>
       <div class="meta"><span class="facts">🎧 崩盘系列 6 集</span><span class="arrow">打开 →</span></div>
     </a>
-    <a class="card" style="--ac:var(--c-teal);--i:5" href="notes/witness-nichao/" data-tags="读书笔记 宏观 付鹏">
+    <a class="card" style="--ac:var(--c-teal);--i:5" href="notes/witness-nichao/" data-cat="读书笔记" data-tags="读书笔记 宏观 付鹏">
       <div class="cover"><span class="motif">逆</span><div class="top"><span class="num">No. 06</span><span class="chip">读书笔记</span></div><h2>见证逆潮 · 全书读书笔记</h2></div>
       <h2 class="listtitle">见证逆潮 · 全书读书笔记</h2><p class="hook">付鹏全书 12 章逐章拆解：分工与分配决定财富的创造、债务与杠杆决定财富的扩张、收入与贫富决定财富的分配——逆全球化时代的一条主线，附全书骨架与框架批判。</p>
       <div class="cardtags"></div>
@@ -215,34 +217,25 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
 <script>
 (function(){
   var grid=document.getElementById('grid'), cards=[].slice.call(grid.querySelectorAll('.card'));
-  var tagbar=document.getElementById('tagbar'), count=document.getElementById('count'),
+  var catSel=document.getElementById('catfilter'), count=document.getElementById('count'),
       empty=document.getElementById('empty'), deckbar=document.getElementById('deckbar'),
       posEl=document.getElementById('pos'), prev=document.getElementById('prev'), next=document.getElementById('next');
   var state={tag:'全部',view:'grid',deck:0};
 
-  // collect tags in first-seen order
-  var allTags=['全部'], seen={};
   cards.forEach(function(c){
-    c.dataset.tags.split(' ').forEach(function(t){ if(!seen[t]){seen[t]=1;allTags.push(t);} });
     var box=c.querySelector('.cardtags');
     c.dataset.tags.split(' ').forEach(function(t){
       var b=document.createElement('button'); b.type='button'; b.className='tag'; b.textContent='# '+t;
-      b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTag(t); window.scrollTo({top:0,behavior:'smooth'}); });
+      b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTag(c.dataset.cat); window.scrollTo({top:0,behavior:'smooth'}); });
       box.appendChild(b);
     });
-  });
-  allTags.forEach(function(t){
-    var b=document.createElement('button'); b.type='button'; b.className='tag'; b.textContent=t==='全部'?'全部':'# '+t;
-    b.setAttribute('aria-pressed', t==='全部'?'true':'false'); b.dataset.tag=t;
-    b.addEventListener('click',function(){ setTag(t); });
-    tagbar.appendChild(b);
   });
 
   function visible(){ return cards.filter(function(c){ return !c.hidden; }); }
   function setTag(t){
     state.tag=t; state.deck=0;
-    cards.forEach(function(c){ c.hidden = !(t==='全部' || c.dataset.tags.split(' ').indexOf(t)>-1); });
-    tagbar.querySelectorAll('.tag').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.tag===t?'true':'false'); });
+    cards.forEach(function(c){ c.hidden = !(t==='全部' || c.dataset.cat===t); });
+    if(catSel) catSel.value=t;
     render();
   }
   function setView(v){
@@ -256,7 +249,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   }
   function render(){
     var vis=visible();
-    count.textContent = state.tag==='全部' ? ('共 '+vis.length+' 本笔记') : ('标签「'+state.tag+'」· '+vis.length+' 本');
+    count.textContent = state.tag==='全部' ? ('共 '+vis.length+' 本笔记') : ('分类「'+state.tag+'」· '+vis.length+' 本');
     empty.classList.toggle('on', vis.length===0);
     if(state.view==='deck'){
       if(state.deck>vis.length-1) state.deck=Math.max(0,vis.length-1);
@@ -320,9 +313,10 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
     if(e.key==='ArrowRight') next.click();
     if(e.key==='ArrowLeft') prev.click();
   });
-  // shareable state: ?tag=泡沫&view=deck
+  // shareable state: ?cat=交易策略&view=deck
+  if(catSel) catSel.addEventListener('change',function(){ setTag(catSel.value); });
   var q=new URLSearchParams(location.search);
-  if(q.get('tag') && allTags.indexOf(q.get('tag'))>-1) setTag(q.get('tag'));
+  if(q.get('cat') && ['全部','交易策略','市场与泡沫','读书笔记','商业经典'].indexOf(q.get('cat'))>-1) setTag(q.get('cat'));
   if(q.get('view') && ['grid','list','deck'].indexOf(q.get('view'))>-1) setView(q.get('view'));
   render();
 })();
