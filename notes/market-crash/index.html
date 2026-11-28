@@ -372,6 +372,40 @@
       .sources li { margin: 5px 0; overflow-wrap: anywhere; }
       footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
+      /* ---------- Diagrams (inline SVG / CSS, no external images) ---------- */
+      .fig { margin: 18px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px 10px; box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+      .fig svg { display: block; width: 100%; height: auto; }
+      .fig-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 2px; text-align: center; }
+      .fig .dt { fill: var(--ink); font-weight: 700; }
+      .fig .dt2 { fill: var(--ink-2); font-weight: 400; }
+      .fig .dtred { fill: var(--red-deep); font-weight: 800; }
+      .fig .dbox { fill: var(--surface-2); stroke: var(--line); }
+      .fig .dbox-red { fill: var(--red-soft); stroke: var(--red); }
+      .fig .dbox-steel { fill: var(--steel-soft); stroke: var(--steel); }
+      .fig .dline { stroke: var(--taupe); fill: none; }
+      .fig .darr { stroke: var(--red); fill: none; }
+      .mini-head { font-weight: 800; font-size: 15.5px; margin: 18px 0 2px; }
+
+      /* horizontal chain (CSS) */
+      .dchain { display: flex; align-items: stretch; margin: 4px 0 2px; }
+      .dchain .node { flex: 1 1 0; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; text-align: center; }
+      .dchain .node.last { background: var(--red-soft); border-color: var(--red); }
+      .dchain .node b { display: block; font-size: 15px; line-height: 1.4; }
+      .dchain .node span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+      .dchain .arr { flex: none; align-self: center; padding: 0 5px; color: var(--red); font-weight: 800; font-size: 16px; }
+      @media (max-width: 640px) {
+        .dchain { flex-direction: column; }
+        .dchain .arr { transform: rotate(90deg); padding: 2px 0; }
+      }
+
+      /* six-step bar (CSS) */
+      .stepbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 2px; }
+      .stepbar .sb { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 6px; text-align: center; min-width: 0; }
+      .stepbar .sb .no { display: block; font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: .08em; margin-bottom: 2px; }
+      .stepbar .sb b { display: block; font-size: 13.5px; line-height: 1.4; }
+      @media (max-width: 760px) { .stepbar { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 420px) { .stepbar { grid-template-columns: repeat(2, 1fr); } }
+
       /* ---------- Mobile overflow hardening (≤880px only) ---------- */
       @media (max-width: 880px) {
         html, body { overflow-x: clip; }
@@ -413,7 +447,7 @@
           <div><p class="k">核心来源</p><p class="v">付鹏访谈<small>《为什么每次市场崩盘，大多数人都跑不掉？》</small></p></div>
           <div><p class="k">配套原书</p><p class="v">《见证逆潮》· 付鹏<small>电子工业出版社 2024 · 全书 461 页已按章切分入本，读书笔记见第 09 节、查实结论见第 10 节</small></p></div>
           <div><p class="k">深挖进度</p><p class="v">两批 12 问已完成<small>12 条笔记齐备 · 方法论与理论映射已补入第 07 节、预警清单在第 08 节</small></p></div>
-          <div><p class="k">产出形态</p><p class="v">文字总结 ＋ 音频<small>崩盘系列 6 集已嵌入下方；《见证逆潮》总览与深拆 4 集在第 09 节</small></p></div>
+          <div><p class="k">产出形态</p><p class="v">文字总结 ＋ 音频<small>崩盘系列 6 集已嵌入下方；《见证逆潮》总览与深拆 6 集在第 09 节</small></p></div>
         </div>
         <p class="src">本页文字为 NotebookLM 笔记本「透视市场崩盘」两批共十二条深挖笔记（第一批：宏观交易博弈 / 金融崩盘逻辑 / 债务与杠杆逻辑 / 付鹏宏观交易哲学 / AI 泡沫透视 / 技术与内卷；第二批：金融崩盘心理学 / AI 算力链剖析 / 宏观认知金字塔 / 宏观交易哲学 / AI 经济学密码 / 资产定价框架）的消化提炼，不是访谈逐字稿；文中数字均为谈话口径，引用处已注明，未经独立数据核验。十二问的原始引用全部指向访谈视频本身（当时《见证逆潮》扫描件尚未入本）；全书现已按章切分完整进入两个笔记本，读书笔记单独成节（第 09 节），入本与引用实测的查实结论见第 10 节。</p>
       </header>
@@ -533,6 +567,18 @@
               <li><div><b>流动性层：出口在需要时消失</b><span>平时的买盘深度来自杠杆资金与做市库存，本身就是脆弱的。一旦 CDS 重定价、波动异动触发去杠杆，所有人同时涌向同一个出口，对手盘瞬间蒸发。崩盘的大部分跌幅不是基本面杀出来的，是没有买盘时卖单互相踩出来的。</span></div></li>
             </ol>
 
+            <div class="fig">
+              <svg viewBox="0 0 640 216" role="img" aria-label="崩盘机制三层堆叠图：上层杠杆层仓位先被锁死，中层时序层信息永远慢半拍，下层流动性层出口在需要时消失">
+                <rect class="dbox" x="10" y="6" width="620" height="56" rx="8" />
+                <text x="30" y="41" font-size="17"><tspan class="dt">杠杆层</tspan><tspan class="dt2"> —— 仓位先被锁死</tspan></text>
+                <rect class="dbox-steel" x="10" y="78" width="620" height="56" rx="8" />
+                <text x="30" y="113" font-size="17"><tspan class="dt">时序层</tspan><tspan class="dt2"> —— 信息永远慢半拍</tspan></text>
+                <rect class="dbox-red" x="10" y="150" width="620" height="56" rx="8" />
+                <text x="30" y="185" font-size="17"><tspan class="dt">流动性层</tspan><tspan class="dt2"> —— 出口在需要时消失</tspan></text>
+              </svg>
+              <p class="fig-cap">「跑不掉」是三层锁死叠加：仓位被杠杆锁、信息被时序锁、出口被流动性锁。</p>
+            </div>
+
             <div class="callout warn">
               <p class="c-title">隐性杠杆怎么摸排</p>
               <p>报表杠杆不可信。真实敞口要靠三样东西交叉核对：场外期权的拥挤程度、低波动环境下突然出现的波动异动（谈话称之为「暴金币」式异动）、以及草根渠道摸排到的真实杠杆倍数——详见第 03 节信号 4。</p>
@@ -544,6 +590,18 @@
           <section id="signals">
             <div class="sec-head"><span class="sec-no">03</span><h2>前瞻信号体系：六步观察顺序</h2></div>
             <p class="sec-sub">这套框架最可落地的部分。六类信号有严格的先后：分子、分母端的钝化先出现，现金流与融资动作随后坐实，信用市场的异动最后确认。对照跟踪时，按 1 → 6 逐项过。</p>
+
+            <div class="fig" role="img" aria-label="前瞻信号六步顺序条：第一步分子端钝化，第二步分母端钝化，第三步现金流与融资动作，第四步隐性杠杆与波动异动，第五步信用市场 CDS 先行，第六步商业闭环检验">
+              <div class="stepbar">
+                <div class="sb"><span class="no">STEP 1</span><b>分子端钝化</b></div>
+                <div class="sb"><span class="no">STEP 2</span><b>分母端钝化</b></div>
+                <div class="sb"><span class="no">STEP 3</span><b>现金流与融资动作</b></div>
+                <div class="sb"><span class="no">STEP 4</span><b>隐性杠杆与波动异动</b></div>
+                <div class="sb"><span class="no">STEP 5</span><b>信用市场：CDS 先行</b></div>
+                <div class="sb"><span class="no">STEP 6</span><b>商业闭环检验</b></div>
+              </div>
+              <p class="fig-cap">六步有严格先后：钝化先行、现金流坐实、信用异动最后确认——顺序本身就是信号。</p>
+            </div>
 
             <div class="steps">
               <div class="step"><div class="n">1</div><h4>分子端钝化</h4><p>财报超预期却不涨反跌——好消息兑现不了涨幅，说明增量买盘已经耗尽。</p><span class="watch">看：<b>谈话举例 NVDA 超预期财报后反跌约 1.8%</b></span></div>
@@ -592,6 +650,21 @@
                 <h4>下游应用<span class="verdict pay">垫资买单</span></h4>
                 <p>以漫剧为例：算力约 10%、折旧约 5%，投流吃掉 80–90%。创业者垫资、垫投流，造血最难，是链条末端的隐形买单人。</p>
               </div>
+            </div>
+
+            <div class="fig">
+              <svg viewBox="0 0 620 296" role="img" aria-label="AI 产业链利润流向漏斗图：上游创新层投入最宽，算力与硬件层居中过手，利润最终收口到下游旧平台的流量入口">
+                <polygon class="dbox-steel" points="20,16 600,16 542,94 78,94" stroke-width="1.5" />
+                <text class="dt" x="310" y="50" text-anchor="middle" font-size="17">上游创新层投入</text>
+                <text class="dt2" x="310" y="74" text-anchor="middle" font-size="13.5">模型与应用创业者垫资、垫投流</text>
+                <polygon class="dbox" points="78,110 542,110 492,188 128,188" stroke-width="1.5" />
+                <text class="dt" x="310" y="144" text-anchor="middle" font-size="17">算力与硬件层过手</text>
+                <text class="dt2" x="310" y="168" text-anchor="middle" font-size="13.5">资本开支先在卖铲人手里过一遍</text>
+                <polygon class="dbox-red" points="128,204 492,204 452,280 168,280" stroke-width="1.5" />
+                <text class="dtred" x="310" y="238" text-anchor="middle" font-size="17">利润向下游旧平台收口</text>
+                <text class="dt2" x="310" y="262" text-anchor="middle" font-size="13.5">流量入口以投流抽成沉淀最终利润</text>
+              </svg>
+              <p class="fig-cap">钱从上游创新层投入，最终被下游旧平台的流量入口收口——漏斗的细端才是利润的沉淀地。</p>
             </div>
 
             <h3>买单链：谁在为资本开支付钱</h3>
@@ -964,7 +1037,7 @@
           <!-- ================= 09 见证逆潮读书笔记 ================= -->
           <section id="book">
             <div class="sec-head"><span class="sec-no">09</span><h2>见证逆潮 · 全书读书笔记</h2></div>
-            <p class="sec-sub">付鹏《见证逆潮——全球资产逻辑大变局的思考》（电子工业出版社 2024）全书深挖：顶部是本书音频（总览 1 集 ＋ 深拆系列已完成 4 集），下面六小节是按三组关键词主线整理的要点笔记。</p>
+            <p class="sec-sub">付鹏《见证逆潮——全球资产逻辑大变局的思考》（电子工业出版社 2024）全书深挖：顶部是本书音频（总览 1 集 ＋ 深拆系列 6 集），下面六小节是按三组关键词主线整理的要点笔记。</p>
 
             <p class="ep-group">本书音频 · 总览</p>
             <div class="ep">
@@ -994,13 +1067,13 @@
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">逆潮与定价之锚篇</span><span class="ep-orig">深拆系列</span><span class="ep-dur">生成中</span></div>
-              <div class="audio-slot"><span class="play">…</span><span>生成中，稍后补上</span></div>
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">逆潮与定价之锚篇</span><span class="ep-orig">NotebookLM 自动标题《假装失落的日本》</span><span class="ep-dur">13:38</span></div>
+              <audio controls preload="metadata" src="assets/book-05-nichao-dingjia.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">未来与批判篇</span><span class="ep-orig">深拆系列</span><span class="ep-dur">生成中</span></div>
-              <div class="audio-slot"><span class="play">…</span><span>生成中，稍后补上</span></div>
+              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">未来与批判篇</span><span class="ep-orig">NotebookLM 自动标题《逆潮资产保卫战》</span><span class="ep-dur">21:54</span></div>
+              <audio controls preload="metadata" src="assets/book-06-weilai-pipan.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <h3>1 · 全书骨架：三组关键词一条链</h3>
@@ -1009,6 +1082,35 @@
               <li><b>债务与杠杆</b>决定财富如何扩张。</li>
               <li><b>收入与贫富</b>决定财富如何分配。</li>
               <li>演进四步：分工格局初始驱动 → 债务杠杆加速放大 → 贫富与债务逼近内在极限 → 投射为全球分化与逆潮。</li>
+            </ul>
+
+            <div class="fig" role="img" aria-label="全书链条图：分工与分配、债务与杠杆、收入与贫富、全球分化与逆潮依次相连，下方依次标注初始驱动、加速放大、内在极限、宏观投射">
+              <div class="dchain">
+                <div class="node"><b>分工与分配</b><span>初始驱动</span></div>
+                <span class="arr" aria-hidden="true">→</span>
+                <div class="node"><b>债务与杠杆</b><span>加速放大</span></div>
+                <span class="arr" aria-hidden="true">→</span>
+                <div class="node"><b>收入与贫富</b><span>内在极限</span></div>
+                <span class="arr" aria-hidden="true">→</span>
+                <div class="node last"><b>全球分化与逆潮</b><span>宏观投射</span></div>
+              </div>
+              <p class="fig-cap">全书一条链：财富先被分工创造、被杠杆放大、被分配决定去向，逼近极限后投射为全球逆潮。</p>
+            </div>
+
+            <p class="mini-head">12 章一句话主线</p>
+            <ul class="points">
+              <li><b>① 导论</b>：三组关键词搭起自上而下的宏观框架。</li>
+              <li><b>② 分工与分配</b>：分工创造财富，但分配天然不公、伴随霸权博弈，失衡滋生民粹与保护主义。</li>
+              <li><b>③ 债务与杠杆</b>：杠杆是扩张的加速器，也是透支未来的宿命，终受制于收入与人口。</li>
+              <li><b>④ 战后分工</b>：美国主导重建全球分工与自由贸易，效率之下埋下筹码不对等。</li>
+              <li><b>⑤ 美元体系</b>：金本位让位于美元信用本位，里根大循环与石油美元维持双赤字。</li>
+              <li><b>⑥ 三级分工</b>：消费负债国、制造生产国、资源国并存，增量放缓时正反馈转负反馈。</li>
+              <li><b>⑦ 利率病</b>：长期低利率托底解决不了结构问题，只催生资产通胀与 K 型撕裂。</li>
+              <li><b>⑧ 定价之锚</b>：以美元利率曲线为锚，利率、信用、汇率、大宗、权益定价联动。</li>
+              <li><b>⑨ K 型分化</b>：产业空心化、资产泡沫、消费主义、债务陷阱四路驱动分化。</li>
+              <li><b>⑩ 逆潮根源</b>：增长失速与分化加剧恶性互馈，不平等瓦解全球化的社会契约。</li>
+              <li><b>⑪ 旧逻辑失灵</b>：利差深度倒挂、利差交易失效、通胀高黏性，都是旧交易逻辑失灵的表征。</li>
+              <li><b>⑫ 新平衡</b>：在合作共赢的理想秩序与大国存量博弈的残酷现实之间，寻找新的分配平衡。</li>
             </ul>
 
             <h3>2 · 分工篇（第 2、6 章）</h3>
@@ -1030,6 +1132,29 @@
               <li>看黄金的顺序：先看财政、后看利率。</li>
             </ul>
 
+            <div class="fig">
+              <svg viewBox="0 0 560 356" role="img" aria-label="3.7 模型结构图：中心为债务可持续，短周期杠杆与期限、中周期收入、长周期人口三要素环绕，底部标注价值三阶段：劳动价值、债务价值、杠杆价值">
+                <line class="dline" x1="280" y1="160" x2="118" y2="94" stroke-width="1.5" stroke-dasharray="5 4" />
+                <line class="dline" x1="280" y1="160" x2="442" y2="94" stroke-width="1.5" stroke-dasharray="5 4" />
+                <line class="dline" x1="280" y1="192" x2="280" y2="232" stroke-width="1.5" stroke-dasharray="5 4" />
+                <rect class="dbox" x="18" y="34" width="200" height="60" rx="9" />
+                <text class="dt2" x="118" y="58" text-anchor="middle" font-size="13">短周期</text>
+                <text class="dt" x="118" y="82" text-anchor="middle" font-size="17">杠杆与期限</text>
+                <rect class="dbox" x="342" y="34" width="200" height="60" rx="9" />
+                <text class="dt2" x="442" y="58" text-anchor="middle" font-size="13">中周期</text>
+                <text class="dt" x="442" y="82" text-anchor="middle" font-size="17">收入</text>
+                <rect class="dbox-red" x="196" y="128" width="168" height="64" rx="10" />
+                <text class="dtred" x="280" y="157" text-anchor="middle" font-size="19">债务可持续</text>
+                <text class="dt2" x="280" y="180" text-anchor="middle" font-size="12.5">3.7 模型 · 核心问题</text>
+                <rect class="dbox" x="180" y="232" width="200" height="60" rx="9" />
+                <text class="dt2" x="280" y="256" text-anchor="middle" font-size="13">长周期</text>
+                <text class="dt" x="280" y="280" text-anchor="middle" font-size="17">人口</text>
+                <rect class="dbox-steel" x="60" y="312" width="440" height="34" rx="8" />
+                <text class="dt" x="280" y="335" text-anchor="middle" font-size="14.5">价值三阶段：劳动价值 → 债务价值 → 杠杆价值</text>
+              </svg>
+              <p class="fig-cap">债务能不能持续，不看存量看三重时间尺度：杠杆与期限、收入、人口，缺一环模型就断。</p>
+            </div>
+
             <h3>4 · 利率病与 K 型（第 7、9 章）</h3>
             <ul class="points">
               <li>长期低利率造成资产定价与资源配置的系统性扭曲——这就是「利率病」。</li>
@@ -1037,6 +1162,36 @@
               <li>三低时代是一个因果闭环：低利率、低通胀、低增长互相喂养、互为因果。</li>
               <li>K 型失衡三题：房地产、消费主义、资本垄断互相喂养，社会沿 K 型上下两叉加速分化。</li>
             </ul>
+
+            <p class="mini-head">利率病：定义与三大病理</p>
+            <ul class="points">
+              <li><b>定义</b>：央行过度依赖低利率宽松救市，陷入刺激边际效用递减、资产泡沫膨胀、政策无法退出的恶性循环，最终被迫走向更低利率甚至负利率。</li>
+              <li><b>病理一 · 透支未来</b>：低利率把未来消费挪到现在，收入放缓后无以为继，只能靠更低的利率续命。</li>
+              <li><b>病理二 · 资产漏斗</b>：流动性不进实体、涌入股市楼市蓄水池——「富人通胀，穷人通缩」。</li>
+              <li><b>病理三 · 逆向绑架</b>：资产大而不能倒，央行一收紧就引发暴跌，只能被迫宽松，利率空间被一路压向零利率、负利率的死结。</li>
+            </ul>
+
+            <div class="fig">
+              <svg viewBox="0 0 480 352" role="img" aria-label="K 型失衡三角循环图：房地产、消费主义、资本垄断三个顶点带箭头互相喂养，中心为 K 型分化">
+                <defs>
+                  <marker id="ah-tri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" style="fill:var(--red)" />
+                  </marker>
+                </defs>
+                <path class="darr" d="M 292 62 A 150 150 0 0 1 356 218" stroke-width="2.2" marker-end="url(#ah-tri)" />
+                <path class="darr" d="M 322 282 A 150 150 0 0 1 158 282" stroke-width="2.2" marker-end="url(#ah-tri)" />
+                <path class="darr" d="M 124 218 A 150 150 0 0 1 188 62" stroke-width="2.2" marker-end="url(#ah-tri)" />
+                <circle class="dbox-red" cx="240" cy="66" r="52" stroke-width="1.5" />
+                <text class="dt" x="240" y="73" text-anchor="middle" font-size="18">房地产</text>
+                <circle class="dbox" cx="112" cy="272" r="52" stroke-width="1.5" />
+                <text class="dt" x="112" y="279" text-anchor="middle" font-size="18">消费主义</text>
+                <circle class="dbox" cx="368" cy="272" r="52" stroke-width="1.5" />
+                <text class="dt" x="368" y="279" text-anchor="middle" font-size="18">资本垄断</text>
+                <text class="dtred" x="240" y="182" text-anchor="middle" font-size="17">K 型分化</text>
+                <text class="dt2" x="240" y="204" text-anchor="middle" font-size="12.5">互相喂养</text>
+              </svg>
+              <p class="fig-cap">三者互为燃料：房价、消费与垄断彼此喂养，社会沿 K 型上下两叉越分越开。</p>
+            </div>
 
             <h3>5 · 逆潮与日本（第 10、11 章）</h3>
             <ul class="points">
@@ -1048,6 +1203,14 @@
               <li>理由四：长端被衰退预期压得失真，不再能充当定价之锚。（以上 11.3 内容已实测引用原书第 419 页）</li>
               <li>巴菲特押注日本商社的逻辑：低估值、高现金流与资源属性的组合。</li>
               <li>「失去的 30 年」要双视角看：国内视角的停滞，与对外直接投资「内弱外强」格局并存。</li>
+            </ul>
+
+            <p class="mini-head">分化加速四机制</p>
+            <ul class="points">
+              <li><b>机制一 · 马太陷阱</b>：存量时代新增投资回报趋零、上升通道锁死，低利率只让有资本者更便宜地借钱追逐资产。</li>
+              <li><b>机制二 · 通胀目标失真</b>：2% 目标只统计消费物价、排除股房资产，统计失真成了长期放水的借口。</li>
+              <li><b>机制三 · 需求内生反噬</b>：富人边际消费倾向低，中低收入有倾向没收入，总需求下行；教育门槛与民粹对抗又扭曲创新激励。</li>
+              <li><b>机制四 · 危机非对称再分配</b>：历次危机靠降息宽松救市，精英数月收复财富，底层要十数年修复资产负债表。</li>
             </ul>
 
             <h3>6 · 批判与投资者启示（第 12 章）</h3>
@@ -1080,11 +1243,11 @@
             <ul>
               <li>本页数字均为访谈谈话口径（如实际杠杆 8–10 倍、漫剧成本结构、NVDA 财报后约 −1.8%、价格领先基本面约 8 个月），未经独立数据核验，作框架理解之用，不作交易依据。</li>
               <li>回收缺口明示：第一批——第二问中一句（Token 抵扣）因页面折叠未读全，第四问个别引用编号不清；第二批——Q9 末尾追问句未完整读取，Q10 方法 2 的具体操作步骤未完整回收（完整观察顺序见第一批 Q4），Q12 个别表格栏位与检查项 1.3、2.2、3.1 的部分栏位被页面折叠遮挡、未完整读到，第 07、08 节相应位置已逐处标注。均不影响主干结论。</li>
-              <li>音频已全部嵌入：崩盘系列 6 集在本页顶部音频区，《见证逆潮》总览 ＋ 深拆系列 4 集在第 09 节，均为 NotebookLM 生成、下载验真后嵌入；深拆第 5、6 集尚在生成，完成后补入第 09 节对应占位行。</li>
+              <li>音频已全部嵌入：崩盘系列 6 集在本页顶部音频区，《见证逆潮》总览 ＋ 深拆系列 6 集在第 09 节，13 集均为 NotebookLM 生成、下载验真后嵌入。其中深拆第 6 集原始文件超过页面托管的单文件体积上限，已转码为 64kbps 单声道后嵌入，时长不变（21:54）。</li>
             </ul>
           </section>
 
-          <footer>透视市场崩盘 · 学习看板 — 两批十二问文字版 ＋ 崩盘系列音频 6 集，2026-11-27；《见证逆潮》全书读书笔记与本书音频（总览 ＋ 深拆 4 集）2026-11-28 补入，深拆第 5、6 集生成后补齐。</footer>
+          <footer>透视市场崩盘 · 学习看板 — 两批十二问文字版 ＋ 崩盘系列音频 6 集，2026-11-27；《见证逆潮》全书读书笔记与本书音频（总览 ＋ 深拆 6 集）2026-11-28 补齐，13 集音频全部就位；同日读书笔记文字充实、关键节配入示意图。</footer>
         </main>
       </div>
     </div>
