@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>学习笔记 · Kurt 的研究图书馆</title>
+<meta name="description" content="Kurt 的学习笔记目录：紫牛理论、Delta 中性、VCP 交易策略、互联网泡沫复盘、透视市场崩盘与《见证逆潮》读书笔记。每本含完整看板与语音讲解。">
+<style>
+:root{
+  --bg:#F6F0DC; --card:#FFFDF4; --text:#12283F; --muted:#5F6E7E; --line:#E2D7B8;
+  --mint:#2FBF8F; --mint-soft:#B9F4D8; --deep:#0F2B4C;
+  --c-purple:#7C5CD6; --c-teal:#0E7C7B; --c-amber:#B97A0F; --c-blue:#2F6FDE; --c-red:#C0453E;
+  --shadow:0 1px 3px rgba(23,21,31,.06),0 4px 14px rgba(23,21,31,.05);
+  --shadow-up:0 4px 8px rgba(23,21,31,.07),0 14px 34px rgba(23,21,31,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0A1727; --card:#122539; --text:#F2EFE3; --muted:#9DB4C6; --line:#1E3A56; --deep:#B9F4D8;
+    --shadow:0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.3);
+    --shadow-up:0 4px 8px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;min-height:100dvh}
+.wrap{width:min(92%,1120px);margin:0 auto;padding:clamp(28px,6vw,64px) 0 clamp(40px,7vw,72px)}
+header{margin-bottom:clamp(20px,4vw,32px)}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--mint);font-weight:700;margin-bottom:12px}
+h1{color:var(--deep);font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;
+  font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.2}
+.sub{margin-top:14px;color:var(--muted);max-width:38em;font-size:clamp(14px,2.6vw,15.5px)}
+.stats{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:12.5px;color:var(--muted);background:var(--card)}
+.stat b{color:#0F2B4C;font-weight:700} @media (prefers-color-scheme: dark){.stat b{color:var(--mint-soft)}}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 14px;margin-bottom:clamp(14px,3vw,22px);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;flex:1;min-width:min(100%,300px)}
+.tag{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:600;padding:5px 13px;border-radius:999px;cursor:pointer;
+  transition:all 150ms ease-out}
+.tag:hover{border-color:var(--muted);color:var(--text)}
+.tag[aria-pressed="true"]{background:#0F2B4C;color:var(--mint-soft);border-color:#0F2B4C}
+.views{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.views button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;
+  font-weight:600;padding:7px 14px;cursor:pointer;transition:all 150ms ease-out}
+.views button[aria-pressed="true"]{background:#0F2B4C;color:var(--mint-soft)}
+.count{font-size:12.5px;color:var(--muted);width:100%}
+
+/* cards: grid view */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2.6vw,22px)}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,26px);
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform 200ms ease-out,box-shadow 200ms ease-out,border-color 200ms ease-out;
+  animation:rise 240ms ease-out both;animation-delay:calc(var(--i)*50ms)}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--ac)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow-up),0 0 0 1px var(--mint);border-color:var(--ac);outline:none}
+.card:active{transform:translateY(-1px)}
+.card[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.num{font-family:Georgia,serif;font-size:13px;letter-spacing:.18em;color:var(--ac);font-weight:700}
+.chip{font-size:11.5px;font-weight:600;color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:2px 9px}
+h2{font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;font-size:clamp(20px,3.4vw,22px);font-weight:700;line-height:1.35;margin-bottom:8px}
+.hook{color:var(--muted);font-size:14px;flex:1}
+.cardtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cardtags .tag{font-size:11.5px;padding:3px 10px}
+.meta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.facts{font-size:12.5px;color:var(--muted)}
+.arrow{color:var(--ac);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* list view */
+.grid.list{grid-template-columns:1fr;gap:12px}
+.grid.list .card{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:18px;padding:18px 22px}
+.grid.list .top{margin:0;gap:12px}
+.grid.list h2{margin:0;font-size:19px}
+.grid.list .hook{flex:1 1 260px}
+.grid.list .cardtags{margin:0}
+.grid.list .meta{border:0;margin:0;padding:0;margin-left:auto}
+
+/* deck view */
+.grid.deck{display:block;position:relative;height:clamp(470px,68dvh,580px);perspective:1400px}
+.grid.deck .card{position:absolute;left:50%;top:8px;width:min(94%,540px);height:min(88%,480px);
+  animation:none;cursor:pointer;
+  transform:translateX(-50%) translateY(calc(var(--pos)*16px)) scale(calc(1 - var(--pos)*.045)) rotate(calc(var(--pos)*1.4deg));
+  opacity:calc(1 - var(--pos)*.18);z-index:calc(20 - var(--pos));
+  transition:transform 450ms cubic-bezier(.22,.9,.28,1),opacity 450ms ease-out,box-shadow 200ms ease-out}
+.grid.deck .card.gone{transform:translateX(-135%) rotate(-9deg);opacity:0;pointer-events:none;z-index:25}
+.grid.deck .card:hover{transform:translateX(-50%) translateY(calc(var(--pos)*16px - 4px)) scale(calc(1 - var(--pos)*.045)) rotate(calc(var(--pos)*1.4deg))}
+.deckbar{display:none;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.deckbar.on{display:flex}
+.deckbar button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);
+  font:inherit;font-size:13px;font-weight:600;padding:8px 18px;border-radius:10px;cursor:pointer;transition:all 150ms ease-out}
+.deckbar button:hover{border-color:var(--muted)}
+.deckbar button:disabled{opacity:.35;cursor:default}
+.deckbar .pos{font-size:12.5px;color:var(--muted);min-width:52px;text-align:center}
+.empty{display:none;border:1px dashed var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--muted)}
+.empty.on{display:block}
+
+/* cover band */
+.cover{margin:calc(-1 * clamp(20px,3.4vw,26px)) calc(-1 * clamp(20px,3.4vw,26px)) 18px;
+  padding:20px clamp(20px,3.4vw,26px) 16px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,var(--ac) 0%,color-mix(in srgb,var(--ac) 45%,#0F2B4C) 62%,#0F2B4C 100%);min-height:118px;
+  display:flex;flex-direction:column;justify-content:space-between}
+.cover .motif{position:absolute;right:-6px;bottom:-34px;font-family:Georgia,"Songti SC",serif;
+  font-size:132px;font-weight:700;line-height:1;color:rgba(185,244,216,.30);letter-spacing:-.02em;pointer-events:none}
+.cover .num{color:rgba(255,255,255,.85)}
+.cover .chip{color:#fff;border-color:rgba(255,255,255,.65)}
+.cover h2{color:#fff;font-size:clamp(25px,4.6vw,31px);margin:10px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.18);position:relative;z-index:1}
+.grid.list .cover{display:none}
+.grid.list .card h2{display:block}
+.card .listtitle{display:none}
+.grid.list .card .listtitle{display:block;font-size:19px;margin:0}
+.hook{font-size:14.5px}
+.grid.deck .cover{min-height:150px}
+.grid.deck .cover .motif{font-size:170px;bottom:-44px}
+.grid.deck .hook{font-size:15.5px}
+.grid.deck .card{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.grid.deck .card.dragging{transition:none}
+.swipehint{font-size:12px;color:var(--muted)}
+
+footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+@media (prefers-reduced-motion: reduce){
+  .card{animation:none;transition:none}
+  .grid.deck .card{transition:none}
+  .card:hover{transform:none}
+  .grid.deck .card:hover{transform:translateX(-50%) translateY(calc(var(--pos)*16px)) scale(calc(1 - var(--pos)*.045)) rotate(calc(var(--pos)*1.4deg))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">LEARNING NOTES · 研究图书馆</div>
+    <h1>学习笔记</h1>
+    <p class="sub">把读过的书、拆过的策略和复盘过的历史，做成能反复回看的看板。每本笔记都附语音讲解，点开一张卡，就是一本完整的学习册子。</p>
+    <div class="stats">
+      <span class="stat"><b>5</b> 本笔记</span>
+      <span class="stat"><b>26</b> 集语音讲解</span>
+      <span class="stat">主题：营销 · 交易 · 泡沫与崩盘</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tags" id="tagbar" role="group" aria-label="按标签筛选"></div>
+    <div class="views" role="group" aria-label="视图切换">
+      <button type="button" data-view="grid" aria-pressed="true">▦ 卡片</button>
+      <button type="button" data-view="list" aria-pressed="false">☰ 列表</button>
+      <button type="button" data-view="deck" aria-pressed="false">🂠 翻卡</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <main class="grid" id="grid">
+    <a class="card" style="--ac:var(--c-purple);--i:0" href="notes/purple-cow/" data-tags="营销 经典著作">
+      <div class="cover"><span class="motif">紫</span><div class="top"><span class="num">No. 01</span><span class="chip">营销经典</span></div><h2>紫牛理论研究</h2></div>
+      
+      <h2 class="listtitle">紫牛理论研究</h2><p class="hook">Seth Godin 的《紫牛》到底说了什么？从原书命题十条到经典案例逐个核实，再到它与引爆点、注意力经济的边界。</p>
+      <div class="cardtags"></div>
+      <div class="meta"><span class="facts">🎧 语音讲解 5 集 · 约 84 分钟</span><span class="arrow">打开 →</span></div>
+    </a>
+
+    <a class="card" style="--ac:var(--c-teal);--i:1" href="notes/delta-neutral/" data-tags="交易策略 加密 风险">
+      <div class="cover"><span class="motif">Δ</span><div class="top"><span class="num">No. 02</span><span class="chip">加密策略</span></div><h2>Delta 中性完全指南</h2></div>
+      
+      <h2 class="listtitle">Delta 中性完全指南</h2><p class="hook">「巨量流水」是怎么做出来的，钱又到底从哪来？第一性原理、八大实战流派、12 类致命风险与散户的真实门槛，一次讲透。</p>
+      <div class="cardtags"></div>
+      <div class="meta"><span class="facts">🎧 语音讲解 5 集 · 从浅到深</span><span class="arrow">打开 →</span></div>
+    </a>
+
+    <a class="card" style="--ac:var(--c-amber);--i:2" href="notes/vcp/" data-tags="交易策略 技术形态 美股">
+      <div class="cover"><span class="motif">VCP</span><div class="top"><span class="num">No. 03</span><span class="chip">交易策略</span></div><h2>VCP 投资策略研究</h2></div>
+      
+      <h2 class="listtitle">VCP 投资策略研究</h2><p class="hook">Minervini 的波动收缩形态：形态解剖、完整选股标准、入场与止损规则，以及最要紧的一课——比赛成绩和营销数字，哪些是真的。</p>
+      <div class="cardtags"></div>
+      <div class="meta"><span class="facts">🎧 语音讲解 5 集</span><span class="arrow">打开 →</span></div>
+    </a>
+
+    <a class="card" style="--ac:var(--c-blue);--i:3" href="notes/dotcom-bubble/" data-tags="泡沫 历史复盘 宏观">
+      <div class="cover"><span class="motif">2000</span><div class="top"><span class="num">No. 04</span><span class="chip">历史复盘</span></div><h2>互联网泡沫复盘与 AI 泡沫预演</h2></div>
+      
+      <h2 class="listtitle">互联网泡沫复盘与 AI 泡沫预演</h2><p class="hook">涨 6.7 倍、跌 78%、再用 20 年慢牛爬回来。把 2000 年的顶部信号做成十三条红旗清单，对照今天的 AI 热潮逐条预演。</p>
+      <div class="cardtags"></div>
+      <div class="meta"><span class="facts">📖 图文看板 · 三十年一图</span><span class="arrow">打开 →</span></div>
+    </a>
+
+    <a class="card" style="--ac:var(--c-red);--i:4" href="notes/market-crash/" data-tags="泡沫 宏观 读书笔记">
+      <div class="cover"><span class="motif">崩</span><div class="top"><span class="num">No. 05</span><span class="chip">市场机制</span></div><h2>透视市场崩盘</h2></div>
+      
+      <h2 class="listtitle">透视市场崩盘</h2><p class="hook">崩盘的论证链与传导机制、六步前瞻信号体系、AI 产业链拆解与效率悖论；同一块看板里还收着付鹏《见证逆潮》的分章读书笔记：分工与分配、债务与杠杆、利率与 FICC、收入与贫富，一章一集慢慢听。</p>
+      <div class="cardtags"></div>
+      <div class="meta"><span class="facts">🎧 崩盘 6 集＋《见证逆潮》5 集 · 持续更新中</span><span class="arrow">打开 →</span></div>
+    </a>
+  </main>
+  <div class="empty" id="empty">这个标签下还没有笔记。</div>
+
+  <div class="deckbar" id="deckbar">
+    <button type="button" id="prev">← 上一张</button>
+    <span class="pos" id="pos"></span>
+    <button type="button" id="next">下一张 →</button>
+  </div>
+  <div class="deckbar" id="swipehint" style="display:none;margin-top:6px"><span class="swipehint">在卡片上向左滑看下一张 · 向右滑退回</span></div>
+
+  <footer>学习笔记 · 个人研究整理，不构成投资建议。音频为 NotebookLM 生成的讲解，内容以各看板内标注的来源为准。</footer>
+</div>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid'), cards=[].slice.call(grid.querySelectorAll('.card'));
+  var tagbar=document.getElementById('tagbar'), count=document.getElementById('count'),
+      empty=document.getElementById('empty'), deckbar=document.getElementById('deckbar'),
+      posEl=document.getElementById('pos'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  var state={tag:'全部',view:'grid',deck:0};
+
+  // collect tags in first-seen order
+  var allTags=['全部'], seen={};
+  cards.forEach(function(c){
+    c.dataset.tags.split(' ').forEach(function(t){ if(!seen[t]){seen[t]=1;allTags.push(t);} });
+    var box=c.querySelector('.cardtags');
+    c.dataset.tags.split(' ').forEach(function(t){
+      var b=document.createElement('button'); b.type='button'; b.className='tag'; b.textContent='# '+t;
+      b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTag(t); window.scrollTo({top:0,behavior:'smooth'}); });
+      box.appendChild(b);
+    });
+  });
+  allTags.forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.className='tag'; b.textContent=t==='全部'?'全部':'# '+t;
+    b.setAttribute('aria-pressed', t==='全部'?'true':'false'); b.dataset.tag=t;
+    b.addEventListener('click',function(){ setTag(t); });
+    tagbar.appendChild(b);
+  });
+
+  function visible(){ return cards.filter(function(c){ return !c.hidden; }); }
+  function setTag(t){
+    state.tag=t; state.deck=0;
+    cards.forEach(function(c){ c.hidden = !(t==='全部' || c.dataset.tags.split(' ').indexOf(t)>-1); });
+    tagbar.querySelectorAll('.tag').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.tag===t?'true':'false'); });
+    render();
+  }
+  function setView(v){
+    state.view=v; state.deck=0;
+    grid.classList.toggle('list', v==='list');
+    grid.classList.toggle('deck', v==='deck');
+    deckbar.classList.toggle('on', v==='deck');
+    document.getElementById('swipehint').style.display = v==='deck' ? 'flex' : 'none';
+    document.querySelectorAll('.views button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.view===v?'true':'false'); });
+    render();
+  }
+  function render(){
+    var vis=visible();
+    count.textContent = state.tag==='全部' ? ('共 '+vis.length+' 本笔记') : ('标签「'+state.tag+'」· '+vis.length+' 本');
+    empty.classList.toggle('on', vis.length===0);
+    if(state.view==='deck'){
+      if(state.deck>vis.length-1) state.deck=Math.max(0,vis.length-1);
+      vis.forEach(function(c,i){
+        var d=i-state.deck;
+        c.classList.toggle('gone', d<0);
+        c.style.setProperty('--pos', Math.max(0,d));
+        c.style.pointerEvents = d<0 ? 'none' : '';
+      });
+      posEl.textContent = vis.length ? (state.deck+1)+' / '+vis.length : '0 / 0';
+      prev.disabled = state.deck<=0; next.disabled = state.deck>=vis.length-1;
+    } else {
+      cards.forEach(function(c){ c.classList.remove('gone'); c.style.removeProperty('--pos'); c.style.pointerEvents=''; });
+    }
+  }
+  document.querySelectorAll('.views button').forEach(function(b){
+    b.addEventListener('click',function(){ setView(b.dataset.view); });
+  });
+  prev.addEventListener('click',function(){ if(state.deck>0){ state.deck--; render(); } });
+  next.addEventListener('click',function(){ if(state.deck<visible().length-1){ state.deck++; render(); } });
+  grid.addEventListener('click',function(e){
+    if(state.view!=='deck') return;
+    var card=e.target.closest('.card'); if(!card) return;
+    var vis=visible(), i=vis.indexOf(card);
+    if(i===state.deck && e.target.closest('.cardtags')) return;
+    if(i===state.deck){ /* top card click opens the note: let the link work */ return; }
+    e.preventDefault(); state.deck=i; render();
+  });
+  // swipe / drag on the deck: 1:1 finger tracking, fling past 60px flips
+  var drag=null, suppressClick=false;
+  grid.addEventListener('pointerdown',function(e){
+    if(state.view!=='deck') return;
+    var vis=visible(), top=vis[state.deck]; if(!top) return;
+    drag={x:e.clientX, el:top, moved:false};
+    top.classList.add('dragging');
+  });
+  grid.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var dx=e.clientX-drag.x;
+    if(Math.abs(dx)>8) drag.moved=true;
+    if(drag.moved){
+      drag.el.style.transform='translateX(calc(-50% + '+dx+'px)) rotate('+(dx/26)+'deg)';
+    }
+  });
+  function endDrag(e){
+    if(!drag) return;
+    var dx=e.clientX-drag.x, el=drag.el, moved=drag.moved;
+    el.classList.remove('dragging'); el.style.transform='';
+    if(moved){
+      suppressClick=true; setTimeout(function(){suppressClick=false;},80);
+      if(dx<=-60) next.click();
+      else if(dx>=60) prev.click();
+    }
+    drag=null;
+  }
+  grid.addEventListener('pointerup',endDrag);
+  grid.addEventListener('pointercancel',endDrag);
+  grid.addEventListener('click',function(e){ if(suppressClick){ e.preventDefault(); e.stopPropagation(); } },true);
+  document.addEventListener('keydown',function(e){
+    if(state.view!=='deck') return;
+    if(e.key==='ArrowRight') next.click();
+    if(e.key==='ArrowLeft') prev.click();
+  });
+  // shareable state: ?tag=泡沫&view=deck
+  var q=new URLSearchParams(location.search);
+  if(q.get('tag') && allTags.indexOf(q.get('tag'))>-1) setTag(q.get('tag'));
+  if(q.get('view') && ['grid','list','deck'].indexOf(q.get('view'))>-1) setView(q.get('view'));
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>透视市场崩盘 · 学习看板</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3ec;
+        --surface: #fffdf8;
+        --surface-2: #f1ebdd;
+        --ink: #251d16;
+        --ink-2: #5d5142;
+        --ink-3: #8b7c66;
+        --line: #ddd2bd;
+        --red: #a8231c;
+        --red-deep: #7c1811;
+        --red-soft: #f9e8e2;
+        --taupe: #7a6248;
+        --taupe-soft: #efe4d2;
+        --steel: #43536a;
+        --steel-soft: #e4e9f0;
+        --good: #1e7a46;
+        --good-soft: #e2f2e7;
+        --warn: #96660a;
+        --warn-soft: #f6ecd0;
+        --bad: #b3352c;
+        --bad-soft: #f9e3e0;
+        --shadow: 0 1px 2px rgba(60, 45, 20, .06), 0 10px 28px -18px rgba(60, 45, 20, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161210;
+          --surface: #211a16;
+          --surface-2: #2a211b;
+          --ink: #ece3d3;
+          --ink-2: #b7a892;
+          --ink-3: #8d7f6a;
+          --line: #3d332a;
+          --red: #f08d7e;
+          --red-deep: #f6bcb0;
+          --red-soft: #40231d;
+          --taupe: #c4a87e;
+          --taupe-soft: #372b1f;
+          --steel: #a9bcd6;
+          --steel-soft: #26313f;
+          --good: #7fd6a2;
+          --good-soft: #1d3527;
+          --warn: #e8c268;
+          --warn-soft: #3d3016;
+          --bad: #f0958a;
+          --bad-soft: #40201c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+      img, svg, video, iframe, audio { max-width: 100%; }
+      pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        width: 100%; max-width: 100%; overflow-x: clip;
+        overflow-wrap: break-word;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--red); text-decoration: none; overflow-wrap: anywhere; }
+      a:hover { text-decoration: underline; }
+      p, li, td, th, h2, h3, h4, .tl-body, .ep-title, .cn-body { overflow-wrap: break-word; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+      .layout > * { min-width: 0; }
+      main { min-width: 0; max-width: 100%; }
+      section { min-width: 0; max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; letter-spacing: .14em; color: var(--red);
+        font-weight: 700;
+      }
+      .hero-kicker::before { content: ""; width: 26px; height: 2px; background: var(--red); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+        font-size: clamp(38px, 7vw, 58px);
+        line-height: 1.15; font-weight: 900; margin: 14px 0 6px; letter-spacing: .01em;
+      }
+      .hero-en { font-size: clamp(15px, 2.6vw, 19px); color: var(--ink-2); font-style: italic; margin: 0 0 18px; }
+      .hero-def {
+        font-size: clamp(17px, 2.8vw, 20px); line-height: 1.7; max-width: 46em; margin: 0 0 22px;
+      }
+      .hero-def strong { color: var(--red-deep); }
+      .hero-img {
+        width: 100%; height: auto; border-radius: 10px; display: block;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .hero-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 0; }
+      .factbar {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; margin: 26px 0 6px;
+      }
+      .factbar div { background: var(--surface); padding: 14px 16px; }
+      .factbar .k { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 2px; }
+      .factbar .v { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.45; }
+      .factbar .v small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+      @media (max-width: 640px) { .factbar { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 44px; margin-top: 40px; align-items: start; max-width: 100%; transition: grid-template-columns .38s cubic-bezier(.22, 1, .36, 1), gap .38s cubic-bezier(.22, 1, .36, 1); }
+      .layout.toc-collapsed { grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+      @media (max-width: 880px) {
+        .layout, .layout.toc-collapsed { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      }
+      .sidebar { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; overflow: hidden; }
+      .toc-toggle {
+        display: inline-flex; align-items: center; gap: 8px; flex: none;
+        width: 100%; min-height: 40px; padding: 7px 12px;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 8px; box-shadow: var(--shadow); cursor: pointer;
+        font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+        text-align: left; -webkit-tap-highlight-color: transparent;
+        transition: background .2s ease, border-color .2s ease, width .38s cubic-bezier(.22, 1, .36, 1), padding .38s cubic-bezier(.22, 1, .36, 1);
+      }
+      .toc-toggle:hover { background: var(--surface-2); }
+      .toc-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+      .toc-toggle-icon { display: inline-flex; flex: none; width: 18px; height: 18px; align-items: center; justify-content: center; color: var(--red); transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+      .toc-toggle-icon svg { width: 18px; height: 18px; display: block; }
+      .toc-toggle-text { white-space: nowrap; overflow: hidden; transition: opacity .2s ease; }
+      .layout.toc-collapsed .toc-toggle-icon { transform: rotate(180deg); }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed .toc-toggle { width: 40px; padding: 7px 0; justify-content: center; }
+        .layout.toc-collapsed .toc-toggle-text { display: none; }
+        .layout.toc-collapsed .sidebar { overflow: visible; }
+      }
+      nav.toc {
+        position: sticky; top: 18px; min-width: 0;
+        opacity: 1; visibility: visible; transform: translateX(0);
+        transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility .38s ease, max-height .38s cubic-bezier(.22, 1, .36, 1), margin .38s ease;
+      }
+      .layout.toc-collapsed nav.toc {
+        opacity: 0; visibility: hidden; transform: translateX(-14px);
+        pointer-events: none; max-height: 0; margin: 0; overflow: hidden;
+      }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed nav.toc { max-height: none; }
+      }
+      @media (max-width: 880px) {
+        nav.toc { position: static; margin-bottom: 10px; max-height: 560px; }
+        .sidebar { margin-bottom: 6px; }
+        .layout.toc-collapsed .sidebar { margin-bottom: 14px; }
+        .toc-toggle { width: auto; align-self: flex-start; }
+      }
+      /* 桌面端：版面锁定在视口内——目录固定，右侧内容独立滚动（与紫牛看板同款） */
+      @media (min-width: 881px) {
+        .layout {
+          position: sticky; top: 0;
+          height: 100vh; height: 100dvh;
+          padding: 20px 0 24px;
+          align-items: stretch;
+        }
+        .sidebar { min-height: 0; height: 100%; }
+        nav.toc { position: static; overflow-y: auto; min-height: 0; padding-right: 4px; flex: 1 1 auto; }
+        .layout.toc-collapsed nav.toc { flex: 0 0 0; }
+        .layout main {
+          overflow-y: auto; overflow-x: hidden; min-height: 0;
+          overscroll-behavior: contain; scroll-behavior: smooth;
+          padding-right: 10px;
+          scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+        }
+        .layout main::-webkit-scrollbar { width: 8px; }
+        .layout main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+        section { scroll-margin-top: 4px; }
+      }
+      @media (min-width: 881px) and (prefers-reduced-motion: reduce) {
+        .layout main { scroll-behavior: auto; }
+      }
+      nav.toc .toc-title { font-size: 12px; letter-spacing: .14em; color: var(--ink-3); margin: 0 0 8px; font-weight: 700; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      nav.toc li { margin: 2px 0; }
+      nav.toc a {
+        display: flex; gap: 9px; align-items: baseline; color: var(--ink-2);
+        font-size: 14.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.4; min-height: 36px;
+      }
+      nav.toc a::before {
+        counter-increment: toc; content: counter(toc, decimal-leading-zero);
+        font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none;
+      }
+      nav.toc a:hover { background: var(--surface-2); text-decoration: none; }
+      nav.toc a.active { background: var(--red-soft); color: var(--red-deep); font-weight: 700; }
+      nav.toc a.active::before { color: var(--red); }
+      nav.toc a .pend { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0 5px; flex: none; }
+
+      section { margin: 0 0 54px; scroll-margin-top: 16px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; }
+      .sec-no { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+      h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(24px, 4.4vw, 31px); font-weight: 900; margin: 0; line-height: 1.3; }
+      .sec-sub { color: var(--ink-2); margin: 4px 0 18px; font-size: 15px; }
+      h3 { font-size: 18px; font-weight: 800; margin: 26px 0 8px; line-height: 1.45; }
+      p { margin: 0 0 12px; }
+      .src { font-size: 12.5px; color: var(--ink-3); }
+      .src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+      .callout {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow);
+      }
+      .callout .c-title { font-weight: 800; margin: 0 0 6px; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--warn-soft); border-color: transparent; }
+      .callout.red { background: var(--red-soft); border-color: transparent; }
+      .bigquote {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; line-height: 1.55;
+        margin: 20px 0; padding-left: 18px; border-left: 4px solid var(--red);
+      }
+      .bigquote .note { display: block; font-size: .68em; color: var(--ink-2); font-weight: 400; margin-top: 4px; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+
+      /* concept grid */
+      .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .concepts { grid-template-columns: 1fr; } }
+      .concept { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .concept .en-name { font-size: 12px; letter-spacing: .12em; color: var(--red); font-weight: 700; }
+      .concept h4 { margin: 2px 0 6px; font-size: 17px; }
+      .concept p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+      .concept .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+      .verdict.keep { background: var(--good-soft); color: var(--good); }
+      .verdict.pass { background: var(--steel-soft); color: var(--steel); }
+      .verdict.squeezed { background: var(--warn-soft); color: var(--warn); }
+      .verdict.pay { background: var(--bad-soft); color: var(--bad); }
+
+      /* crash chain */
+      .chain { margin: 18px 0 4px; }
+      .chain-node { display: flex; gap: 14px; }
+      .cn-left { display: flex; flex-direction: column; align-items: center; flex: none; width: 36px; }
+      .cn-dot {
+        width: 34px; height: 34px; border-radius: 50%; flex: none; z-index: 1;
+        background: var(--surface); border: 2px solid var(--taupe); color: var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 14.5px; font-variant-numeric: tabular-nums;
+      }
+      .chain-node.turn .cn-dot { border-color: var(--warn); }
+      .chain-node.fall .cn-dot { border-color: var(--red); color: var(--red-deep); }
+      .chain-node.fall.last .cn-dot { background: var(--red); border-color: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chain-node.fall.last .cn-dot { color: #2a130e; } }
+      .cn-line { width: 2px; flex: 1; background: var(--line); margin-top: 4px; min-height: 10px; }
+      .chain-node:last-child .cn-line { display: none; }
+      .cn-body { padding: 4px 0 20px; min-width: 0; }
+      .cn-body b { font-size: 16px; }
+      .cn-body span { display: block; color: var(--ink-2); font-size: 14.5px; margin-top: 1px; }
+      .cn-phase { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+      .cn-phase.build { background: var(--taupe-soft); color: var(--taupe); }
+      .cn-phase.turn { background: var(--warn-soft); color: var(--warn); }
+      .cn-phase.fall { background: var(--bad-soft); color: var(--bad); }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+      .steps.two { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 480px) { .steps.two { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); position: relative; }
+      .step .n {
+        width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .step .n { color: #2a130e; } }
+      .step h4 { margin: 0 0 4px; font-size: 15.5px; }
+      .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      .step .watch { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
+      .step .watch b { color: var(--red-deep); font-weight: 700; }
+
+      ol.principles { margin: 10px 0; padding-left: 0; list-style: none; counter-reset: pr; }
+      ol.principles li { counter-increment: pr; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      ol.principles li:last-child { border-bottom: none; }
+      ol.principles li::before {
+        content: counter(pr); flex: none; width: 28px; height: 28px; border-radius: 8px;
+        background: var(--red-soft); color: var(--red-deep); font-weight: 800;
+        display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 3px;
+      }
+      ol.principles b { display: block; font-size: 16px; }
+      ol.principles span { color: var(--ink-2); font-size: 14.5px; }
+
+      .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .fit { grid-template-columns: 1fr; } }
+      .fit-card { border-radius: 10px; padding: 18px 20px; }
+      .fit-card.yes { background: var(--good-soft); }
+      .fit-card.no { background: var(--bad-soft); }
+      .fit-card h4 { margin: 0 0 10px; font-size: 16.5px; }
+      .fit-card ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+      .fit-card li { margin: 6px 0; }
+
+      .crit-list { display: grid; gap: 12px; margin: 14px 0; }
+      .crit { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .crit h4 { margin: 0 0 4px; font-size: 16px; }
+      .crit p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+      .badge.ok { background: var(--good-soft); color: var(--good); }
+      .badge.pend { background: var(--warn-soft); color: var(--warn); }
+
+      /* pending panel */
+      .pending {
+        border: 1.5px dashed var(--line); border-radius: 10px; padding: 20px;
+        background: var(--surface); margin: 16px 0;
+      }
+      .pending .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+      .pending .p-head b { font-size: 16.5px; }
+      .pending p { font-size: 14.5px; color: var(--ink-2); }
+      .pending ul { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .pending li { margin: 5px 0; }
+
+      /* ---------- Audio ---------- */
+      .audio-block { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 8px; margin: 0 0 54px; box-shadow: var(--shadow); }
+      .audio-block .ab-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 4px; }
+      .audio-block .ab-head h2 { font-size: clamp(21px, 3.8vw, 26px); }
+      .audio-block .ab-meta { color: var(--ink-2); font-size: 14.5px; margin: 0 0 14px; }
+      .ep { padding: 14px 0 16px; border-top: 1px dashed var(--line); min-width: 0; max-width: 100%; }
+      .ep:first-of-type { border-top: none; padding-top: 4px; }
+      .ep-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+      .ep-top > * { min-width: 0; }
+      .ep-no { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--red-deep); background: var(--red-soft); border-radius: 6px; padding: 2px 8px; }
+      .ep-title { font-weight: 800; font-size: 16px; line-height: 1.45; }
+      .ep-orig { font-size: 13px; color: var(--ink-3); overflow-wrap: break-word; }
+      .ep-dur { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .audio-slot {
+        display: flex; align-items: center; gap: 12px;
+        border: 1.5px dashed var(--line); border-radius: 8px;
+        padding: 11px 14px; background: var(--surface-2); color: var(--ink-3);
+        font-size: 13.5px; line-height: 1.5;
+      }
+      .ep audio { width: 100%; display: block; margin: 2px 0 4px; }
+      .ep-group { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); margin: 20px 0 2px; }
+      .ep-group:first-of-type { margin-top: 6px; }
+
+      /* book notes points */
+      ul.points { margin: 8px 0 4px; padding-left: 0; list-style: none; }
+      ul.points li { position: relative; padding: 7px 0 7px 20px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      ul.points li:last-child { border-bottom: none; }
+      ul.points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+      ul.points li b { color: var(--red-deep); }
+      .audio-slot .play {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        border: 1.5px dashed var(--ink-3); color: var(--ink-3);
+        display: flex; align-items: center; justify-content: center; font-size: 12px;
+      }
+      .sec-audio {
+        display: flex; align-items: center; gap: 9px; margin-top: 20px;
+        font-size: 13.5px; color: var(--ink-3);
+        border-top: 1px dashed var(--line); padding-top: 12px;
+      }
+      .sec-audio a { font-weight: 700; }
+
+      .sources { font-size: 13.5px; color: var(--ink-2); }
+      .sources h3 { font-size: 15px; margin: 20px 0 6px; color: var(--ink); }
+      .sources ul { margin: 0; padding-left: 20px; }
+      .sources li { margin: 5px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+      /* ---------- Mobile overflow hardening (≤880px only) ---------- */
+      @media (max-width: 880px) {
+        html, body { overflow-x: clip; }
+        .wrap { padding: 0 16px 64px; }
+        .layout main, .layout nav.toc { min-width: 0; max-width: 100%; width: 100%; }
+        .factbar div, .concept, .callout, .crit, .step, .fit-card,
+        .audio-block, .pending { min-width: 0; max-width: 100%; }
+        .factbar .v { overflow-wrap: break-word; }
+        ol.principles li > div { min-width: 0; }
+        .sec-head { flex-wrap: wrap; row-gap: 2px; }
+        .sec-head h2 { min-width: 0; }
+        .audio-block { padding: 16px 14px 4px; }
+        .ep-top { flex-wrap: wrap; }
+        .ep-orig { flex: 1 1 100%; order: 4; }
+        .ep-dur { margin-left: auto; }
+        .sources li, .src { overflow-wrap: anywhere; }
+        .cn-body { min-width: 0; }
+        .cn-phase { margin-left: 4px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding: 0 12px 56px; }
+        .audio-block { padding: 14px 12px 2px; }
+        .ep-title { font-size: 15.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="hero-kicker">宏观框架学习 · 付鹏访谈 × 《见证逆潮》</span>
+        <h1>透视市场崩盘</h1>
+        <p class="hero-en">Why Most People Can't Escape a Market Crash — NotebookLM 深挖两批十二问 · 文字总结</p>
+        <p class="hero-def">一句话定义：崩盘不是黑天鹅，而是<strong>高估值 × 超额杠杆 × 脆弱流动性</strong>的共振——逃顶靠的不是猜日期，而是一套有严格观察顺序的前瞻信号，和在左侧就开始执行的纪律。</p>
+        <img class="hero-img" src="assets/hero-cliff.webp" alt="插画：人群沿着一路向上的走势线登山，路边的红旗与警钟无人理会，山脊尽头是断崖与一道垂直坠落的红线" width="1920" height="1280" />
+        <p class="hero-cap">人群沿着走势线一路登顶，红旗与警钟插在路边无人理会，山脊尽头是断崖——这张图就是整套框架的缩影：信号一直在，只是相位不对的人看不见。（插画为本页绘制）</p>
+        <div class="factbar">
+          <div><p class="k">核心来源</p><p class="v">付鹏访谈<small>《为什么每次市场崩盘，大多数人都跑不掉？》</small></p></div>
+          <div><p class="k">配套原书</p><p class="v">《见证逆潮》· 付鹏<small>电子工业出版社 2024 · 全书 461 页已按章切分入本，读书笔记见第 09 节、查实结论见第 10 节</small></p></div>
+          <div><p class="k">深挖进度</p><p class="v">两批 12 问已完成<small>12 条笔记齐备 · 方法论与理论映射已补入第 07 节、预警清单在第 08 节</small></p></div>
+          <div><p class="k">产出形态</p><p class="v">文字总结 ＋ 音频<small>崩盘系列 6 集已嵌入下方；《见证逆潮》总览与深拆 4 集在第 09 节</small></p></div>
+        </div>
+        <p class="src">本页文字为 NotebookLM 笔记本「透视市场崩盘」两批共十二条深挖笔记（第一批：宏观交易博弈 / 金融崩盘逻辑 / 债务与杠杆逻辑 / 付鹏宏观交易哲学 / AI 泡沫透视 / 技术与内卷；第二批：金融崩盘心理学 / AI 算力链剖析 / 宏观认知金字塔 / 宏观交易哲学 / AI 经济学密码 / 资产定价框架）的消化提炼，不是访谈逐字稿；文中数字均为谈话口径，引用处已注明，未经独立数据核验。十二问的原始引用全部指向访谈视频本身（当时《见证逆潮》扫描件尚未入本）；全书现已按章切分完整进入两个笔记本，读书笔记单独成节（第 09 节），入本与引用实测的查实结论见第 10 节。</p>
+      </header>
+
+      <div class="layout" id="layout">
+        <div class="sidebar">
+          <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="true" aria-controls="tocNav" aria-label="收起目录" title="收起目录">
+            <span class="toc-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
+            <span class="toc-toggle-text">收起目录</span>
+          </button>
+          <nav class="toc" id="tocNav" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <ol>
+            <li><a href="#chain">论证链全景</a></li>
+            <li><a href="#mechanism">崩盘机制：为什么跑不掉</a></li>
+            <li><a href="#signals">前瞻信号体系</a></li>
+            <li><a href="#ai">AI 产业链拆解</a></li>
+            <li><a href="#paradox">效率悖论</a></li>
+            <li><a href="#limits">框架边界</a></li>
+            <li><a href="#method">方法论与理论映射</a></li>
+            <li><a href="#checklist">左侧预警检查清单</a></li>
+            <li><a href="#book">见证逆潮 · 全书读书笔记</a></li>
+            <li><a href="#sources">来源与口径说明</a></li>
+          </ol>
+          </nav>
+        </div>
+
+        <main>
+          <!-- ================= 语音讲解 · 崩盘系列 ================= -->
+          <section id="audio" class="audio-block" aria-label="语音讲解">
+            <div class="ab-head"><span class="sec-no">🎧</span><h2>语音讲解 · 崩盘系列音频</h2></div>
+            <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文，共 6 集，按本页章节顺序排列。每集标注主题与 NotebookLM 自动标题，可直接播放、暂停、拖动进度。</p>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">论证链全景</span><span class="ep-orig">NotebookLM 自动标题《勤劳致富是幻觉》· 对应第 01 节</span><span class="ep-dur">16:32</span></div>
+              <audio controls preload="metadata" src="assets/crash-01-lunzhenng-lian.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">崩盘机制三层</span><span class="ep-orig">NotebookLM 自动标题《崩盘前你跑不掉》· 对应第 02 节</span><span class="ep-dur">14:58</span></div>
+              <audio controls preload="metadata" src="assets/crash-02-bengpan-jizhi.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">前瞻信号六步</span><span class="ep-orig">NotebookLM 自动标题《聪明钱撤离AI泡沫》· 对应第 03 节</span><span class="ep-dur">19:12</span></div>
+              <audio controls preload="metadata" src="assets/crash-03-qianzhan-xinhao.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">AI 产业链拆解</span><span class="ep-orig">NotebookLM 自动标题《旧平台吸干AI利润》· 对应第 04 节</span><span class="ep-dur">14:53</span></div>
+              <audio controls preload="metadata" src="assets/crash-04-chanyelian.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">效率悖论与理论映射</span><span class="ep-orig">NotebookLM 自动标题《AI为何让你越干越累》· 对应第 05、07 节</span><span class="ep-dur">16:30</span></div>
+              <audio controls preload="metadata" src="assets/crash-05-xiaolv-beilun.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">方法论与左侧清单</span><span class="ep-orig">NotebookLM 自动标题《崩盘前的逃生信号》· 对应第 07、08 节</span><span class="ep-dur">24:17</span></div>
+              <audio controls preload="metadata" src="assets/crash-06-fangfalun-qingdan.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+          </section>
+
+          <!-- ================= 01 论证链 ================= -->
+          <section id="chain">
+            <div class="sec-head"><span class="sec-no">01</span><h2>论证链全景</h2></div>
+            <p class="sec-sub">整场访谈的骨架：三个前提、一条八环推导链、一个结论。先看懂这张图，后面五节都是它的展开。</p>
+
+            <h3>三个前提</h3>
+            <div class="concepts">
+              <div class="concept">
+                <p class="en-name">前提一 · 财富</p>
+                <h4>财富靠债务杠杆（60/40 说）</h4>
+                <p>现代财富积累的大头来自债务与杠杆的放大，而非劳动收入本身——谈话以「60/40」概括两者的权重。理解这一点，才理解为什么所有人都被绑在杠杆上。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">前提二 · 制度</p>
+                <h4>规则管不住实际杠杆</h4>
+                <p>名义杠杆看着只有 2 倍，穿透场外期权等隐性结构后，实际敞口可达 8–10 倍。制度约束的是报表上的杠杆，不是真实风险——贪婪总能找到报表之外的通道。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">前提三 · 定价</p>
+                <h4>价格是远期预期的折现</h4>
+                <p>股价 = 分子端（盈利预期）× 分母端（利率折现），定价领先基本面约 8 个月。等财报把故事证实或证伪时，价格早已走完——这是后面所有时序错位的总根源。</p>
+              </div>
+            </div>
+
+            <h3>推导链：从「确定性窗口」到「无对手盘踩踏」</h3>
+            <div class="chain" role="img" aria-label="崩盘推导链：低波高确定窗口、全仓加杠杆、产业链自循环、现金流耗尽、对利率极度敏感、CDS先动、大众右侧接盘、无对手盘踩踏">
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">1</span><span class="cn-line"></span></div><div class="cn-body"><b>低波高确定窗口</b><span class="cn-phase build">蓄势</span><span>波动率被压到极低、叙事高度一致，市场给出「这次很稳、确定性很高」的集体错觉。</span></div></div>
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">2</span><span class="cn-line"></span></div><div class="cn-body"><b>全仓 + 加杠杆</b><span class="cn-phase build">蓄势</span><span>资金满仓涌入、杠杆叠满，仓位不留任何回旋余地——低波被当成了低风险。</span></div></div>
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">3</span><span class="cn-line"></span></div><div class="cn-body"><b>产业链自循环（三角债）</b><span class="cn-phase build">蓄势</span><span>上下游互相投资、互相采购，把账面收入做大；繁荣有一部分是自己和自己交易出来的。</span></div></div>
+              <div class="chain-node turn"><div class="cn-left"><span class="cn-dot">4</span><span class="cn-line"></span></div><div class="cn-body"><b>现金流耗尽、被迫融资</b><span class="cn-phase turn">转折</span><span>龙头自由现金流由正转负，只能发债、配股、急推 IPO 续命——造血停了，输血开始。</span></div></div>
+              <div class="chain-node turn"><div class="cn-left"><span class="cn-dot">5</span><span class="cn-line"></span></div><div class="cn-body"><b>对利率极度敏感</b><span class="cn-phase turn">转折</span><span>估值全靠低利率撑着，分母端稍有风吹草动，价格先于基本面反应。</span></div></div>
+              <div class="chain-node fall"><div class="cn-left"><span class="cn-dot">6</span><span class="cn-line"></span></div><div class="cn-body"><b>CDS 先动、专业资金左侧撤退</b><span class="cn-phase fall">崩落</span><span>没有散户参与的信用市场先重定价；聪明钱不声张，在左侧悄悄离场。</span></div></div>
+              <div class="chain-node fall"><div class="cn-left"><span class="cn-dot">7</span><span class="cn-line"></span></div><div class="cn-body"><b>大众右侧追高接盘</b><span class="cn-phase fall">崩落</span><span>散户在口号与热度里进场，看到的是「利好兑现」的确认，接到的是专业资金递出的筹码。</span></div></div>
+              <div class="chain-node fall last"><div class="cn-left"><span class="cn-dot">8</span><span class="cn-line"></span></div><div class="cn-body"><b>无对手盘踩踏</b><span class="cn-phase fall">崩落</span><span>所有人同时涌向出口，买盘蒸发——价格不是跌出来的，是踩出来的。</span></div></div>
+            </div>
+
+            <p class="bigquote">崩盘 = 高估值 × 超额杠杆 × 脆弱流动性<span class="note">三者的共振，而不是任何一根导火索单独的功劳——这是整套框架的结论式。</span></p>
+            <div class="callout red">
+              <p class="c-title">结论落点</p>
+              <p>逃顶靠左侧纪律 + 前瞻信号，不靠猜日期。「不赚最后一枚铜板」是这套框架的操作伦理：最后一段涨幅，是留给接盘者的。</p>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 1 集《勤劳致富是幻觉》（论证链全景）</a></p>
+          </section>
+
+          <!-- ================= 02 机制 ================= -->
+          <section id="mechanism">
+            <div class="sec-head"><span class="sec-no">02</span><h2>崩盘机制：为什么大多数人跑不掉</h2></div>
+            <p class="sec-sub">「跑不掉」不是运气问题，是三层结构叠加的结果：杠杆锁死仓位、时序锁死信息、流动性锁死出口。</p>
+
+            <ol class="principles">
+              <li><div><b>杠杆层：仓位先被锁死</b><span>低波窗口里全仓加杠杆，穿透后的实际敞口可达名义的数倍。波动稍一放大，保证金与强平机制先于人的判断行动——不是不想跑，是仓位结构不允许跑。产业链层面同理：三角债把上下游绑成一条绳，一家回款断裂，全链停摆。</span></div></li>
+              <li><div><b>时序层：信息永远慢半拍</b><span>价格领先基本面约 8 个月：专业资金盯的是分子端、分母端的边际变化，在左侧就开始撤；大众依赖的故事、口号与财报确认，全是右侧信号。等「利好兑现、人人看懂」之时，往往正是筹码派发完成的时点——左侧撤退与右侧接盘，是同一时点的两面。</span></div></li>
+              <li><div><b>流动性层：出口在需要时消失</b><span>平时的买盘深度来自杠杆资金与做市库存，本身就是脆弱的。一旦 CDS 重定价、波动异动触发去杠杆，所有人同时涌向同一个出口，对手盘瞬间蒸发。崩盘的大部分跌幅不是基本面杀出来的，是没有买盘时卖单互相踩出来的。</span></div></li>
+            </ol>
+
+            <div class="callout warn">
+              <p class="c-title">隐性杠杆怎么摸排</p>
+              <p>报表杠杆不可信。真实敞口要靠三样东西交叉核对：场外期权的拥挤程度、低波动环境下突然出现的波动异动（谈话称之为「暴金币」式异动）、以及草根渠道摸排到的真实杠杆倍数——详见第 03 节信号 4。</p>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 2 集《崩盘前你跑不掉》（崩盘机制三层）</a></p>
+          </section>
+
+          <!-- ================= 03 信号 ================= -->
+          <section id="signals">
+            <div class="sec-head"><span class="sec-no">03</span><h2>前瞻信号体系：六步观察顺序</h2></div>
+            <p class="sec-sub">这套框架最可落地的部分。六类信号有严格的先后：分子、分母端的钝化先出现，现金流与融资动作随后坐实，信用市场的异动最后确认。对照跟踪时，按 1 → 6 逐项过。</p>
+
+            <div class="steps">
+              <div class="step"><div class="n">1</div><h4>分子端钝化</h4><p>财报超预期却不涨反跌——好消息兑现不了涨幅，说明增量买盘已经耗尽。</p><span class="watch">看：<b>谈话举例 NVDA 超预期财报后反跌约 1.8%</b></span></div>
+              <div class="step"><div class="n">2</div><h4>分母端钝化</h4><p>高管宣讲的刺激效应越来越短、被短端利率打回；市场从「对加息钝化」转为「对利率极度敏感」。</p><span class="watch">看：<b>利好叙事的有效时长</b></span></div>
+              <div class="step"><div class="n">3</div><h4>现金流与融资动作</h4><p>龙头自由现金流由正转负；发债、配股、急推 IPO 密集出现——用融资代替造血。</p><span class="watch">看：<b>FCF 转负 + 融资节奏突变</b></span></div>
+              <div class="step"><div class="n">4</div><h4>隐性杠杆与波动异动</h4><p>场外期权拥挤，低波动中出现放量异动；用草根摸排核对真实杠杆倍数。</p><span class="watch">看：<b>低波下的「暴金币」式异动</b></span></div>
+              <div class="step"><div class="n">5</div><h4>信用市场：CDS 先行</h4><p>CDS 没有散户参与，是专业资金的风险定价；相关标的 CDS 持续上行 = 聪明钱已在为尾部定价。</p><span class="watch">看：<b>CDS 利差的方向与斜率</b></span></div>
+              <div class="step"><div class="n">6</div><h4>商业闭环检验</h4><p>下游应用在时间窗内能否真实盈利。以漫剧算账：算力约 10%、折旧约 5%、投流吃掉 80–90%。</p><span class="watch">看：<b>应用层收入被谁抽走</b></span></div>
+            </div>
+
+            <div class="callout">
+              <p class="c-title">附带一条情绪反指</p>
+              <p>口号化传播、小红书式热度扎堆出现时，往往对应大众右侧进场的相位——它与信号 1、2 互为镜像：专业资金看边际，情绪指标看存量，两边同时成立时，链条已经走到第 7 环。</p>
+            </div>
+            <div class="callout red">
+              <p class="c-title">与现有日报体系的接口</p>
+              <p>信号 5（CDS）与日报已经在跟踪的「泡沫灯」同源——例如 CoreWeave 的 CDS 冲高至 1,314bp 的那盏灯，两边可以互相印证。信号 1、2、3、6 是现有记分卡尚未系统覆盖的增量，后续将提炼为日报 skill 的固定检查项。</p>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 3 集《聪明钱撤离AI泡沫》（前瞻信号六步）</a></p>
+          </section>
+
+          <!-- ================= 04 AI 拆解 ================= -->
+          <section id="ai">
+            <div class="sec-head"><span class="sec-no">04</span><h2>AI 产业链拆解</h2></div>
+            <p class="sec-sub">第一批六问里最重的一问：三年万亿美元级的资本开支，到底谁在赚钱、谁在买单、循环会在哪里断。</p>
+
+            <h3>利润沉淀地图：钱最终停在哪一层</h3>
+            <div class="concepts">
+              <div class="concept">
+                <p class="en-name">硬件层</p>
+                <h4>卖铲人<span class="verdict pass">成长期最实</span></h4>
+                <p>芯片与设备供应商。全产业链的钱先在这一层过手，成长期的利润最真实——但它赚的是资本开支的钱，不是终端需求的钱。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">流量入口</p>
+                <h4>掌握入口的旧平台<span class="verdict keep">最终沉淀地</span></h4>
+                <p>应用层的收入要经投流买量，被入口以抽成形式吸走。技术换了一轮，分配格局没换——利润最终沉淀回旧平台手里。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">模型层</p>
+                <h4>大模型公司<span class="verdict squeezed">两头受压</span></h4>
+                <p>上游算力成本刚性，下游变现被流量入口卡住。技术上是主角，账本上是夹心层。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">应用创业层</p>
+                <h4>下游应用<span class="verdict pay">垫资买单</span></h4>
+                <p>以漫剧为例：算力约 10%、折旧约 5%，投流吃掉 80–90%。创业者垫资、垫投流，造血最难，是链条末端的隐形买单人。</p>
+              </div>
+            </div>
+
+            <h3>买单链：谁在为资本开支付钱</h3>
+            <p>第一棒是大厂自己的自由现金流。FCF 耗尽之后，棒次向外传递：<strong>股民、债权人、IPO 接盘者</strong>——发债、配股、急推上市，本质都是把资本开支的账单转嫁给资本市场。再往末端，应用创业者以垫资与投流的方式默默买单。整条链上，真正用终端收入付钱的人最少。</p>
+
+            <h3>自循环与三角债：繁荣是自己和自己交易出来的</h3>
+            <p>股权投资换采购回流、工资与 Token 在体系内空转，账面收入被内部循环做大——这与房地产高周转时代的三角债同构：价格涨得动时，循环自洽、互相印证；一旦终端价格涨不动、回款断裂，整条链同时失去现金流，没有谁能独善其身。</p>
+
+            <h3>阶段判断与裂痕证据</h3>
+            <p>谈话口径的阶段定位：AI 产业处于<strong>第一阶段（硬件高成长）的末期</strong>，正向成熟期——存量拼杀的「老灯股」阶段——切换。裂痕证据出现在 2024 年 7 月：NVDA 市值站上 3 万亿美元之后，相继出现财报钝化、CDS 上行与闪崩，与第 03 节的信号 1、信号 5 正好对应。</p>
+
+            <div class="fit">
+              <div class="fit-card no">
+                <h4>转空触发条件</h4>
+                <ul>
+                  <li>FCF 转负后，高利率环境下融资受阻</li>
+                  <li>后续资本开支的可信度被市场动摇</li>
+                  <li>CDS 重定价，叠加强平引发踩踏</li>
+                </ul>
+              </div>
+              <div class="fit-card yes">
+                <h4>转健康的证伪条件</h4>
+                <ul>
+                  <li>出现足够大的杀手级应用爆发</li>
+                  <li>应用层真实造血，证明资本开支能赚回来</li>
+                  <li>用谈话的比喻：车流（应用收入）跑起来，过路费（算力投入）才收得回来</li>
+                </ul>
+              </div>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 4 集《旧平台吸干AI利润》（AI 产业链拆解）</a></p>
+          </section>
+
+          <!-- ================= 05 效率悖论 ================= -->
+          <section id="paradox">
+            <div class="sec-head"><span class="sec-no">05</span><h2>效率悖论：为什么效率越高，人越累</h2></div>
+            <p class="sec-sub">访谈的收尾一问，也是整套框架从「市场」落回「个人」的部分：工具越来越强，劳动却没有变轻。</p>
+
+            <div class="steps two">
+              <div class="step"><div class="n">1</div><h4>工具只改生产力</h4><p>效率工具改变的是生产环节，不改变分配格局——生产关系原封不动。</p></div>
+              <div class="step"><div class="n">2</div><h4>降本被投流吃尽</h4><p>省下的成本在平台竞价里被投流价格重新标价，效率红利转移到流量入口。</p></div>
+              <div class="step"><div class="n">3</div><h4>供给暴增、存量互卷</h4><p>人人都能低成本供给，总量暴增、单价塌陷，只能在存量市场里互相内卷。</p></div>
+              <div class="step"><div class="n">4</div><h4>越高效越累</h4><p>单位回报下降，只能用更长的工时与更高的强度，把收入缺口补回来。</p></div>
+            </div>
+
+            <p>推论：全要素生产率（TFP）真正提升的前提，是<strong>分配结构随之改变</strong>；只升级工具、不动分配，效率红利会被入口方全额收走。这与第 04 节「利润最终沉淀在旧平台」是同一枚硬币的两面——一个讲产业，一个讲个人。</p>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》（效率悖论与理论映射）</a></p>
+          </section>
+
+          <!-- ================= 06 框架边界 ================= -->
+          <section id="limits">
+            <div class="sec-head"><span class="sec-no">06</span><h2>框架边界：三处论证跳跃</h2></div>
+            <p class="sec-sub">不照单全收。NotebookLM 在自检中指出了这套框架的三处跳跃——用它之前，先知道它在哪里会失真。</p>
+
+            <div class="crit-list">
+              <div class="crit">
+                <h4>① 以流量行业泛化全部 AI</h4>
+                <p>漫剧、短剧是典型的流量分配行业，投流抽成的账只在这个结构里成立。制造业、医药、SaaS 等 B 端场景的分配结构完全不同，谈话未作论证——把漫剧的账直接外推到整个 AI 产业，是最容易犯的误用。</p>
+              </div>
+              <div class="crit">
+                <h4>② 「打破生产关系」没有可行路径</h4>
+                <p>框架诊断了病因，却给不出改变分配结构的现实路径，容易自陷宿命论死结：既然结构决定一切，个体与机构的行动空间就被预先否定了——这与它自己倡导的「左侧纪律」其实是矛盾的。</p>
+              </div>
+              <div class="crit">
+                <h4>③ 忽略消费者剩余</h4>
+                <p>分配账只算了生产者一侧：工具降价、服务普惠给消费者带来的剩余，没有进入账本。框架对「谁受益、谁受损」的描绘因此是单边的。</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <p class="c-title">使用原则</p>
+              <p>把这套框架当<strong>风险雷达</strong>用：信号体系与杠杆摸排是硬工具，可以直接进日常跟踪；把它的宿命论结论当观点看，不当定理用。第二批的批判问（Q12）对这三处跳跃做了更完整的强弱对照，并指出谈话缺失的三个理论视角——分别见第 07 节末尾与第 08 节。</p>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》（效率悖论与理论映射）</a></p>
+          </section>
+
+          <!-- ================= 07 方法论与理论映射 ================= -->
+          <section id="method">
+            <div class="sec-head"><span class="sec-no">07</span><h2>方法论与理论映射</h2><span class="badge ok">第二批 · 已补入</span></div>
+            <p class="sec-sub">第二批六问（Q7–Q11）的沉淀：先是可迁移的十种方法，再是认知金字塔与人性偏差，最后把谈话的行话与隐喻逐条对到经典经济学理论上，并标出谈话缺失的三个视角。批判与可执行清单单独放在第 08 节。</p>
+
+            <h3>方法论清单：十种可迁移的方法（Q10）</h3>
+            <div class="concepts">
+              <div class="concept">
+                <p class="en-name">方法 01 · 谈话明说</p>
+                <h4>反身性与无立场原则</h4>
+                <p>源自团队的海外宏观对冲基金背景与索罗斯框架：万事皆有利弊、绝无绝对立场；盯住利弊天平的摆动点，天平一翻，交易方向立即跟随调整，绝不抱侥幸博到底。适用：宏观战略方向、重大政策转向。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 02 · 谈话明说</p>
+                <h4>分子 / 分母端边际反应测试</h4>
+                <p>不看信息本身，看「市场对信息的反应」：好消息涨不动、宣讲涨幅被短端利率瞬间打回原形，就判定预期已饱满、对利率高度敏感。适用：资产长期暴涨、市值膨胀数倍后的拐点研判。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 03 · 谈话明说</p>
+                <h4>左侧交易与断舍离</h4>
+                <p>价格领先基本面约 8 个月，日子掐不准就不掐：前瞻信号（杠杆过高、CDS 异动、现金流转负）一出现，提前约一个月果断撤离，不赚有毒的最后一枚铜板；撤出后不因踏空末端疯狂而追回。适用：泡沫末期、全民狂热。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 04 · 谈话明说</p>
+                <h4>草根实地摸排隐性杠杆</h4>
+                <p>报表杠杆不可信：避开研报与公关话术，直接去民间资金最敏感的地方（江浙配资圈、离岸中心）穿透核查伞形信托、零保证金配资、场外期权名义本金，算出真实杠杆乘数与爆仓边界。适用：低波高确定上涨后的微观结构排查。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 05 · 谈话明说</p>
+                <h4>跨市场定价对照：现货 vs CDS</h4>
+                <p>现货市场有散户、易被叙事蒙蔽；CDS 市场没有散户，是专业资金的风险定价。现货尚在高位、CDS 持续上行，就是底层信用已被重新定价的背离信号。适用：核心资产高位钝化期，识别债务链裂痕。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 06 · 谈话明说</p>
+                <h4>产业链资金闭环勾稽</h4>
+                <p>三步核查：龙头自由现金流是否见底转负；是否存在「上游入股 → 下游采购 → 互相担保 → 工资＋Token 回流」的自循环三角债；是否由花自留现金转向密集发债、配股、突击 IPO。适用：CAPEX 驱动的技术繁荣期。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 07 · 谈话明说</p>
+                <h4>自上而下认知金字塔</h4>
+                <p>谈话中称其源自《见证逆潮》（本节内容实际取自访谈；十二问当时尚未引用到书，见第 10 节）：资产价格只是最底层，向上依次是政治经济学、政治制度、意识形态与人性。先定上面三层的约束，再反推底层的流动性、利率承受度与价格。适用：长期大宏观框架、跨国别资产变迁。拆解见下方。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 08 · 团队自创</p>
+                <h4>群体情绪反指（小红书指数）</h4>
+                <p>用爬虫定向追踪非专业群体的讨论标的与热度：大众低位毫无感知、只在末端涌入，热度峰值即边际流动性见顶。适用：消费与潮流资产、全民散户化狂欢的顶部研判。构建与局限见下方。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 09 · 谈话明说</p>
+                <h4>周期与硬件映射（拆机 / 拆机柜）</h4>
+                <p>产业主题炒作沿部件从核心向边缘轮动：GPU → CPU → CPO → HBM → 液冷、螺丝钉。炒到没东西可拆，就是硬件成长期穷尽、向「老灯股」退化的拐点。适用：新技术硬件主题的生命周期判断。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">方法 10 · 由切片归纳</p>
+                <h4>微观成本与生产关系穿透</h4>
+                <p>拿一个终端场景把账算到底（漫剧：算力约 10%、折旧约 5%、投流 80–90%）：穿透成本构成与分配权力，若扣除渠道抽成后全链长期亏损，即判定没有商业闭环、无法反哺上游 CAPEX 叙事。适用：评估新技术应用层的可持续性。</p>
+              </div>
+            </div>
+            <p class="src">方法 02 的具体操作步骤在回收时未完整读到（仅确认尾句与适用场景）；同款测试的完整观察顺序已在第一批 Q4 中给出，即本页第 03 节。</p>
+
+            <h3>认知金字塔：自上而下的「上帝视角」（Q9）</h3>
+            <p>谈话尾声给出的总框架：传统分析只停在最底层，而真正决定价格的变量在上面三层。</p>
+            <div class="chain" role="img" aria-label="认知金字塔四层：顶层意识形态与人性，第二层政治制度，第三层政治经济学，底层经济、货币与市场">
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">顶</span><span class="cn-line"></span></div><div class="cn-body"><b>意识形态与人性</b><span>贪婪与恐惧、群体心理偏见、代际价值观变迁，以及被信息传播环境塑造的认知结构——研究「人」本身。</span></div></div>
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">二</span><span class="cn-line"></span></div><div class="cn-body"><b>政治制度</b><span>治理结构、国家安全战略导向、监管边界与行政权力的运作逻辑。</span></div></div>
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">三</span><span class="cn-line"></span></div><div class="cn-body"><b>政治经济学</b><span>生产力与生产关系的矛盾；财富与利润在各阶层之间的分配机制——如平台垄断与底层劳动者的博弈。</span></div></div>
+              <div class="chain-node"><div class="cn-left"><span class="cn-dot">底</span><span class="cn-line"></span></div><div class="cn-body"><b>经济、货币与市场</b><span>宏观周期、央行货币政策、流动性、企业供需与财报——资产价格所在层，也是多数人唯一在看的一层。</span></div></div>
+            </div>
+            <ol class="principles">
+              <li><div><b>人性 → 杠杆与波动</b><span>贪婪与从众催生超额隐性负债；算法媒介推升的极化意识形态加剧泡沫末期的狂热，直接决定泡沫膨胀到极限后崩盘的惨烈度。</span></div></li>
+              <li><div><b>制度 → 节奏与资本配置</b><span>一项技术被上升为国家安全战略比拼时，上市节奏不再由市场决定：监管主动推动早期企业快速 IPO，驱动社会共识为资本开支买单。</span></div></li>
+              <li><div><b>分配 → 造血与估值上限</b><span>旧生产关系不破，效率提升被流量入口抽干，下游形不成现金流闭环，最终反向击穿底层资产价格的持续性。</span></div></li>
+            </ol>
+            <div class="callout warn">
+              <p class="c-title">金字塔的未讲清之处</p>
+              <p>谈话只列出了四层结构与定性传导，没有给出层与层之间的量化传导方程（例如制度变量的何种变动折算为多少风险溢价点数）。它是一套判断纲领与宏观直觉，不是可计算的模型——使用时要自己补量化约束，第 08 节的清单正是往这个方向补的第一步。</p>
+            </div>
+            <div class="callout">
+              <p class="c-title">利率问题：谈话讲了什么、没讲什么</p>
+              <p>谈话实际讲的：成长期对加息钝化；自由现金流见底、改花外部资金后，对利率转为极度敏感——美联储官员（谈话提及凯文·沃什 Kevin Warsh）讲话推升短端利率预期，NVDA 迅速吐回高管宣讲带来的涨幅；高利率同时抬升场外杠杆的持有成本，是触发保证金追缴的一环。<br />谈话没有讲的：长端与短端利率各自代表什么，整场访谈未作系统定义；「全球定价之锚从长端转向短端」是付鹏在其他演讲与著作中的标志性观点，<strong>本场访谈并未提出</strong>——不要把这句话算到这场谈话头上。</p>
+            </div>
+
+            <h3>人性偏差清单：六种弱点在崩盘链条中的位置（Q7）</h3>
+            <div class="crit-list">
+              <div class="crit">
+                <h4>① 贪婪与杠杆成瘾</h4>
+                <p>2 倍的合规产品被场外渠道层层加码到 8–10 倍；200 倍加密货币永续合约、刷信用卡付首付、20 套房贷，全建立在「只要单边上涨就没事」的假设上。<strong>在链条中的作用：</strong>把资产价格的容错率压到零，任何细微反向波动都直接击穿保证金，引爆连锁强平。</p>
+              </div>
+              <div class="crit">
+                <h4>② 右侧「顺毛驴」思维（从众）</h4>
+                <p>资产起步时完全看不见，口号满天飞（「6000 点不是梦」「一万点起步」「遥遥领先」）时才群情激奋杀入；怕踏空、抱着「要亏一齐亏」的心态，无人在高位主动防守。<strong>在链条中的作用：</strong>充当高位最后的流动性接盘者；逆转时全市场单边抛售、买盘枯竭，形成无对手盘踩踏。</p>
+              </div>
+              <div class="crit">
+                <h4>③ 幸存者幻觉与过度自信</h4>
+                <p>幻想「自己能站在光里吃完最后一段暴利、最后一刻跳车让别人接盘」，结局多半是「光着身子站在那里」；把平台早期补贴造出的极少数暴富案例当成自己的本事。<strong>在链条中的作用：</strong>消解危机意识、推迟止损，对 CDS 上升与预期钝化视而不见，死撑到成为最后的埋单者。</p>
+              </div>
+              <div class="crit">
+                <h4>④ 单边做多与沉没成本执念</h4>
+                <p>长期单边市场养出的惯性：缺乏对冲与做空思维；明知风险已至、前瞻指标已转折，仍受沉没成本与「搏到最后一刻」的贪欲支配，做不到断舍离。<strong>在链条中的作用：</strong>锁死撤离窗口——机构已在衍生品端重定价并提前撤出时，散户死守甚至逆势抄底。</p>
+              </div>
+              <div class="crit">
+                <h4>⑤ 群体极化与中立能力丧失</h4>
+                <p>短视频算法只推极端内容换流量，大众丧失「万事皆有利弊」的权衡能力，弥漫「评论区除了我都是傻瓜」的偏激。<strong>在链条中的作用：</strong>屏蔽 FCF 见底、发债配股补血等冷信号，虚假共识把泡沫加速推向不可持续的极值。</p>
+              </div>
+              <div class="crit">
+                <h4>⑥ 假性共识：误判年轻群体的「无忠诚」</h4>
+                <p>把潮玩盲盒式的爆发误当成有数十年积淀的黏性资产，低估年轻一代「今天喜欢、明天删光、永不留恋」的极速断舍离。<strong>在链条中的作用：</strong>高估终端需求的生命周期，消费群体审美疲劳弃坑时，现金流断崖、高估值瞬间失去支撑。</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <p class="c-title">情绪反指工具：「小红书指数」拆解</p>
+              <p><strong>构建：</strong>团队用爬虫定向抓取小红书上年轻网红博主账号，统计这类非专业投资者集中分享、晒单、跟风买入的资产与品类，编制成动态情绪监控指数。<br />
+              <strong>使用：</strong>某个高门槛资产突然在这个群体里全民热议、打卡晒单、甚至出现大量「救我」的高位被套帖，即判定情绪狂热到极限、边际流动性见顶——「她们关注什么，就反指什么」。<br />
+              <strong>有效性依据：</strong>大众对资产低位无感、顶部才察觉，是「大妈买入即到头」的现代映射；非专业资金全部进场意味着后续再无增量对手盘；算法放大极化，使这类群体的热度峰值在统计上高度对应行情高点。<br />
+              <strong>局限性：</strong>纯定性反指，给不出崩盘日期（谈话原话：自己「不是大罗神仙」）；样本量、账号筛选标准、触发阈值均未公开；只能作情绪维度的侧面印证，必须与 FCF 转负、CDS 异动、隐性杠杆规模等硬指标交叉验证，不能单独当决策支柱。</p>
+            </div>
+
+            <h3>历史类比：四个案例与 AI 算力链的同与异（Q8）</h3>
+            <div class="crit-list">
+              <div class="crit">
+                <h4>2015 年 A 股杠杆牛 vs AI 算力链</h4>
+                <p><strong>同：</strong>隐性杠杆嵌套、表面合规与真实杠杆脱节；情绪或资金一逆转，微观结构瞬间承压「暴金币」（如 2024 年 7 月 NVDA 闪崩）。当年转折信号是监管清查配资＋民间摸排发现十倍以上杠杆，敏锐资金提前约一个月左侧撤退。<strong>异：</strong>2015 年是散户与游资的纯金融炒作、无实体订单支撑；AI 链前期有科技巨头数千亿美元真实 CAPEX 与利润爆发的硬支撑。</p>
+              </div>
+              <div class="crit">
+                <h4>房地产高周转三角债 vs AI 算力链</h4>
+                <p><strong>同：</strong>互保垫资的自循环——芯片厂商入股模型公司、模型公司反手采购显卡，云厂商投资换采购，甚至工资＋Token 回流云端抵成本；都依赖「终端资产永涨」，涨不动闭环即瓦解。<strong>异：</strong>地产是实物抵押与信贷驱动，受人口工作寿命（如 33 年房贷贴现）与土地政策约束；AI 链是全球科技巨头与顶尖模型机构的高技术门槛资本运作。</p>
+              </div>
+              <div class="crit">
+                <h4>果链「拆机」 vs AI「拆机柜」</h4>
+                <p><strong>同：</strong>炒作沿部件从核心轮动到边缘，炒到螺丝钉/液冷即挖掘穷尽；其后供给释放、终端压价、毛利见顶下滑，成长股退化为平庸代工「老灯股」。<strong>异：</strong>苹果直接面向消费者、有强劲的买单意愿与造血闭环；AI 算力链目前主要停留在 B 端与大厂基建的自循环采购，终端 2B/2C 买单闭环尚未成型。</p>
+              </div>
+              <div class="crit">
+                <h4>早期互联网光纤基建 vs AI 算力链</h4>
+                <p><strong>同：</strong>都遵循「先修路、再通车」的演化规律，光纤当年也因过度铺设出过大泡沫。<strong>异：</strong>互联网修完路后很快跑出搜索、电商等颠覆性商业模式与现金流巨头；AI 在基建三年砸入万亿美元级 CAPEX 后，下游应用仍被旧平台的流量垄断抽成卡住，未能建立新的造血模式——这是谈话判断 AI 尚未跨过转折点的关键差异。</p>
+              </div>
+            </div>
+            <div class="fit">
+              <div class="fit-card yes">
+                <h4>成长期（第一阶段）特征</h4>
+                <ul>
+                  <li>低波动、高确定、高成长，最易孕育数倍大牛股</li>
+                  <li>硬件供给滞后于需求，卖铲人握定价权与高毛利</li>
+                  <li>分母端故事极有效：CEO 讲愿景、吃烤肉都能涨</li>
+                  <li>对加息与宏观紧缩完全钝化，只看订单与 CAPEX</li>
+                  <li>花自己的钱：大额自由现金流支付资本开支</li>
+                  <li>全市场确信风口已至，All-in 并持续堆高杠杆</li>
+                </ul>
+              </div>
+              <div class="fit-card no">
+                <h4>成熟 / 衰退期（老灯股阶段）特征</h4>
+                <ul>
+                  <li>供给激增、价格内卷，毛利率触及下行拐点</li>
+                  <li>分子端钝化：超预期财报反跌（谈话举例 NVDA 约 −1.8%）</li>
+                  <li>分母端故事失灵，CDS 开始重定价底层三角债</li>
+                  <li>FCF 见底转负，发债、配股、抢推 IPO 圈钱激增</li>
+                  <li>对短端利率极度敏感，宣讲涨幅被瞬间抹平</li>
+                  <li>期权拥挤＋十倍隐性杠杆，「暴金币」式无对手盘踩踏</li>
+                </ul>
+              </div>
+            </div>
+            <p class="src">这张对照表与第 03 节的六步信号体系互为表里：左列是「为什么还能涨」，右列逐项就是信号亮灯的样子。</p>
+
+            <h3>经济学理论映射：谈话暗合的六个经典理论（Q11）</h3>
+            <div class="concepts">
+              <div class="concept">
+                <p class="en-name">索罗斯 · REFLEXIVITY</p>
+                <h4>反身性理论</h4>
+                <p>认知与现实双向强化：乐观预期推高股价，股价暴涨又反证「万亿 CAPEX 绝对正确」，催生入股↔采购的自循环；预期被过度透支、无法兑现时，正反馈骤变为负向毁灭螺旋。谈话的「边际预期折现」即此理。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">卡洛塔·佩雷斯 · TECH REVOLUTIONS</p>
+                <h4>技术革命与金融资本周期</h4>
+                <p>技术革命分两段：导入期金融资本狂热投基建（修路），展开期靠生产应用造血（通车）。AI 正卡在「转折点危机」：硬件炒作已到尽头，若车跑不起来、过路费收不回，基建资本开支就要面临周期性出清。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">马克思 · PRODUCTIVE FORCES</p>
+                <h4>生产力与生产关系</h4>
+                <p>AI 只改生产力，改不了分配：分发入口被旧平台垄断，降本红利被 80–90% 投流吃尽，劳动者与创业者沦为无议价能力的依附要素。谈话的命题——TFP 真正提升须以生产关系改变为前提——直接源于此。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">李嘉图地租 / 梯若尔等 · RENT-SEEKING</p>
+                <h4>平台垄断与垄断地租</h4>
+                <p>掌握算法与流量入口的巨头是「数字地主」：创业者必须持续支付高比例投流竞价费，创新者的生产者剩余被入口垄断攫取、固化为数字地租，下游应用生态的造血活力被扼杀。第 04 节「利润沉淀回旧平台」的理论出处。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">明斯基 · FINANCIAL INSTABILITY</p>
+                <h4>金融不稳定假说</h4>
+                <p>「稳定孕育不稳定」：低波高确定窗口诱使融资结构从对冲性（花自有 FCF）滑向投机性、庞氏性（借贷＋资产永涨假设、三角债维系账面繁荣）；价格一涨不动即「明斯基时刻」，隐性杠杆连锁强平。第 01 节推导链的理论骨架。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">凯恩斯 · BEAUTY CONTEST</p>
+                <h4>选美博弈与动物精神</h4>
+                <p>投资不是挑最美的，而是猜大众认为谁最美。顺毛驴思维与「站在光里」的幻觉都是动物精神：当价格完全建立在「后人会以更高价接盘」之上，聪明钱左侧离场的一刻，乐观瞬间崩解为流动性挤兑。</p>
+              </div>
+            </div>
+            <p class="src">口径注：Q11 的回答中，金德尔伯格「狂热—恐慌—崩溃」模型未被单独列出，疑似并入明斯基一条——此处如实标注，不替它补位。</p>
+
+            <h3>谈话缺失的三个理论视角（Q11）</h3>
+            <p>Q11 在映射之外单列了谈话的盲区——受宏观交易员职业视角所限，以下三点谈话没有给出，恰好补齐第 06 节的批判：</p>
+            <div class="crit-list">
+              <div class="crit">
+                <h4>① 消费者剩余（福利经济学）</h4>
+                <p>技术降价、行业内卷压缩的是生产端的超额利润，却把福利以更廉价充沛的产品转移给全社会消费者。资本泡沫破裂 ≠ 社会生产力失败：19 世纪铁路泡沫、2000 年光纤泡沫里投资者血亏，留下的廉价基础设施却惠及大众并孕育了下一轮繁荣。谈话只站在投资回报率一侧算账（与第 06 节第 ③ 点同源，此处给出理论出处）。</p>
+              </div>
+              <div class="crit">
+                <h4>② 奥地利学派：商业周期与资本错配</h4>
+                <p>米塞斯、哈耶克：央行信用扩张压出的人为低利率释放错误的跨期价格信号，资本被错配到缺乏真实储蓄与消费支撑的长周期基建中；货币条件一收紧，错配必须以破产清算强制纠偏。谈话把利率当给定外生变量、只查微观杠杆，解释不了万亿 CAPEX 错配的源头。</p>
+              </div>
+              <div class="crit">
+                <h4>③ 戴蒙德–迪布维格：挤兑与协调失败</h4>
+                <p>流动性崩塌的本质可以是纯粹的协调失败：只要人人预期他人今天抽离，每个理性个体的唯一均衡就是率先抛售——个体理性、集体非理性的结构性死锁。谈话把「跑不掉」归于散户贪婪愚蠢，带精英主义色彩；微观结构理论指出，在缺乏对冲工具、熔断减震的制度环境里，跟风持仓也可能是约束下的次优解，根源在市场架构而非人品。</p>
+              </div>
+            </div>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》</a>＋<a href="#audio">第 6 集《崩盘前的逃生信号》</a></p>
+          </section>
+
+          <!-- ================= 08 预警清单 ================= -->
+          <section id="checklist">
+            <div class="sec-head"><span class="sec-no">08</span><h2>左侧预警检查清单</h2><span class="badge ok">第二批 · 已补入</span></div>
+            <p class="sec-sub">第二批最后一问（Q12）的产出：先给框架的强弱做一次总清算，再把五处「未量化」的关键判断补成可执行规则，最后是普通长期投资者可以直接照着过的三组检查项。</p>
+
+            <h3>总清算：最有说服力的三点 vs 最薄弱的三点</h3>
+            <div class="fit">
+              <div class="fit-card yes">
+                <h4>最有说服力</h4>
+                <ul>
+                  <li><strong>定价时间差与预期透支</strong>——分子/分母边际反应测试，解释了超预期财报为何反跌、高管宣讲为何是钝化信号</li>
+                  <li><strong>微观三角债与伪闭环解构</strong>——漫剧成本切片（算力 10%、折旧 5%、投流 80–90%）证伪「技术降本能让普通人暴富」</li>
+                  <li><strong>监管认知与民间杠杆脱节</strong>——给出无对手盘踩踏的物理机制：崩盘不是温和下跌，是流动性瞬间冰冻</li>
+                </ul>
+              </div>
+              <div class="fit-card no">
+                <h4>最薄弱 / 最值得怀疑</h4>
+                <ul>
+                  <li><strong>左侧交易的后验幸存者偏差</strong>——格林斯潘 1996 年已警告「非理性繁荣」，泡沫又涨了四年；过早离场的踏空代价谈话未计，有把后验成功包装成先验法则之嫌</li>
+                  <li><strong>以流量买量行业泛化整个 AI</strong>——漫剧的投流账是流量经济的寻租本质，非 AI 技术固有缺陷；医药、工业、B 端软件未被论证（同第 06 节第 ① 点）</li>
+                  <li><strong>金字塔的宿命论死结</strong>——「TFP 须先打破生产关系」＋「根本不可能发生」构成死循环，抹杀渐进改造价值，也给不出制度演进路径（同第 06 节第 ② 点）</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>模糊地带：五处未量化判断，必须自行补足的规则</h3>
+            <p>谈话的核心判断多是定性经验法则，没有定量门槛，事后解释弹性极大。Q12 逐条点名，并给出使用者必须自补的量化规则——这一段是整套框架从「观点」变「工具」的关键。</p>
+            <div class="crit-list">
+              <div class="crit">
+                <h4>① 「提前 8 个月反应、提前 1 个月撤离」——没有起算锚点</h4>
+                <p>从哪天、哪项指标异动算起，谈话未给；涨了可说是末期惯性，跌了可说是前瞻精准，不可证伪。<strong>自补规则：</strong>设定多指标同时预警后的固定退出窗口（如两周内分三批减仓至目标低仓位），并设硬性时间止损。</p>
+              </div>
+              <div class="crit">
+                <h4>② 自由现金流转负——没有程度与持续期门槛</h4>
+                <p>成长型企业重资产投入期常年 FCF 为负，转负本身不是信号。<strong>自补规则：</strong>以资本开支 / 经营现金流（CAPEX/OCF）&gt; 100% 且持续多个季度作为亮灯线，配合融资依赖度排查。（此条原文的部分栏位在回收时被页面折叠遮挡，口径以已读到部分为准。）</p>
+              </div>
+              <div class="crit">
+                <h4>③ 期权拥挤与「暴金币」——没有触发阈值</h4>
+                <p>拥挤到什么程度该清仓，谈话未给数。<strong>自补规则：</strong>监测期权偏斜（Skew）异常值 Z-Score &gt; 2、看跌/看涨比率（Put/Call Ratio）、隐含波动率历史分位 IV Percentile &gt; 85%。</p>
+              </div>
+              <div class="crit">
+                <h4>④ 小红书指数——纯定性，无样本与阈值</h4>
+                <p>「她们关注什么，什么必崩」没有样本量、抓取标签与互动量门槛。<strong>自补规则：</strong>改用公开工具（Google Trends、微信指数、百度指数）量化：非财经圈核心关键词搜索热度出现环比超过 200% 的脉冲式井喷，即记一次情绪亮灯。</p>
+              </div>
+              <div class="crit">
+                <h4>⑤ 适度债务 vs 恶性杠杆——界限不可执行</h4>
+                <p>谈话以「人生 33 年劳动贴现所得」为界，没有可落地的负债率或财务乘数。<strong>自补规则（个人口径）：</strong>刚性资产负债率不超过 40%；每月债务本息还款额（DSR）控制在税后稳定月收入的 35%–50% 以下。</p>
+              </div>
+            </div>
+
+            <h3>检查清单：三组观察，按频率排班</h3>
+            <p>日常/月度跟踪 CDS、期权与社交热度；每季财报验证分子端反应、FCF 与融资动作；事件驱动项随时触发。</p>
+
+            <h3>财报季（每季）</h3>
+            <div class="steps">
+              <div class="step"><div class="n">1.1</div><h4>分子端反应测试</h4><p>龙头财报全面超预期，但发布后 3 个交易日内不涨反跌、高开低走。</p><span class="watch">亮灯动作：<b>判定 Price-in 透支，停止追高，分批止盈（如卖出 1/3），收紧跟踪止损</b></span></div>
+              <div class="step"><div class="n">1.2</div><h4>自由现金流造血</h4><p>现金流量表：经营现金流减 CAPEX 后的 FCF 由大额为正转为近零或负，且资本开支仍在加速。</p><span class="watch">亮灯动作：<b>企业已从「花自己的钱」切换到「花外部的钱」，降杠杆，剔除未实现正现金流的概念股</b></span></div>
+              <div class="step"><div class="n">1.3</div><h4>巨头融资圈钱动作</h4><p>现金储备雄厚的龙头开始密集发债、宣布配股，或密集推动旗下子公司抢跑上市。</p><span class="watch">亮灯动作：<b>资金链饥渴坐实、成本向二级市场转嫁，降低产业链总敞口，转向低贝塔与现金等价物</b></span></div>
+            </div>
+
+            <h3>月度与高频</h3>
+            <div class="steps">
+              <div class="step"><div class="n">2.1</div><h4>CDS 异动</h4><p>核心链主的 1 年期 / 5 年期 CDS 利差，在现货股价高位甚至新高时连续多周逆势攀升。</p><span class="watch">亮灯动作：<b>专业资金已在衍生品端重定价三角债风险，跟随提前撤出，或买入深度虚值 Put 对冲</b></span></div>
+              <div class="step"><div class="n">2.2</div><h4>分母端 vs 短端利率</h4><p>高管宣讲的涨幅被短端利率预期迅速抹平，故事弹性被分母端死死压制。</p><span class="watch">亮灯动作：<b>停止参与任何反弹博弈，回避高估值成长股，偏向短期资产</b></span></div>
+              <div class="step"><div class="n">2.3</div><h4>情绪反指监测</h4><p>泛生活社交平台上，非专业博主频繁晒单该资产、口号刷屏、高位「救我」帖涌现。</p><span class="watch">亮灯动作：<b>增量流动性见顶、无后续对手盘，全面退出；不在讨论沸腾期开新仓</b></span></div>
+            </div>
+
+            <h3>事件驱动（随时触发）</h3>
+            <div class="steps">
+              <div class="step"><div class="n">3.1</div><h4>监管实质性抽杠杆</h4><p>监管发文清查场外配资、限制衍生品杠杆比例、提高保证金要求。</p><span class="watch">亮灯动作：<b>历史上是踩踏的直接扳机——降仓位或全现金避险（此项谈话支持动作原文未完整回收，动作据亮灯标准与框架逻辑整理）</b></span></div>
+              <div class="step"><div class="n">3.2</div><h4>拆机柜炒到最后一环</h4><p>券商研报与主题挖掘从 GPU 一路下沉到液冷散热、精密螺丝钉，硬件再无可拆。</p><span class="watch">亮灯动作：<b>第一阶段挖掘穷尽，估值切换为周期制造股口径（低 PE、重现金流），缩减二三线零部件配置</b></span></div>
+              <div class="step"><div class="n">3.3</div><h4>杀手级应用验证（解除信号）</h4><p>下游出现能脱离平台抽成、有大规模真实付费意愿的应用，证明万亿 CAPEX 可回收；反之应用层持续全线亏损。</p><span class="watch">亮灯动作：<b>正面出现才解除警报、布局应用层；负面持续则维持戒备——以真金白银现金流为唯一采信标准</b></span></div>
+            </div>
+            <p class="src">清单与第 03 节六步信号的关系：第 03 节是信号的「观察顺序」，本节是同一批信号的「执行口径」——多了亮灯标准与对应动作。检查项 1.3 的标题与部分栏位、2.2 的部分栏位在回收时未完整读到，已在相应位置标注。</p>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 6 集《崩盘前的逃生信号》（方法论与左侧清单）</a></p>
+          </section>
+
+          <!-- ================= 09 见证逆潮读书笔记 ================= -->
+          <section id="book">
+            <div class="sec-head"><span class="sec-no">09</span><h2>见证逆潮 · 全书读书笔记</h2></div>
+            <p class="sec-sub">付鹏《见证逆潮——全球资产逻辑大变局的思考》（电子工业出版社 2024）全书深挖：顶部是本书音频（总览 1 集 ＋ 深拆系列已完成 4 集），下面六小节是按三组关键词主线整理的要点笔记。</p>
+
+            <p class="ep-group">本书音频 · 总览</p>
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">总览</span><span class="ep-title">全书总览</span><span class="ep-orig">NotebookLM 自动标题《付鹏见证逆潮》· 三组关键词主线 ＋ 全书地图</span><span class="ep-dur">15:48</span></div>
+              <audio controls preload="metadata" src="assets/book-00-overview.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <p class="ep-group">深拆系列 · 按篇深挖</p>
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">分工与分配篇</span><span class="ep-orig">NotebookLM 自动标题《谁在印钞买全球》</span><span class="ep-dur">24:12</span></div>
+              <audio controls preload="metadata" src="assets/book-01-fengong-fenpei.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">债务与杠杆篇</span><span class="ep-orig">NotebookLM 自动标题《你的钱只是债务》</span><span class="ep-dur">14:59</span></div>
+              <audio controls preload="metadata" src="assets/book-02-zhaiwu-ganggan.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">利率与 FICC 篇</span><span class="ep-orig">NotebookLM 自动标题《利率病与债务宿命》</span><span class="ep-dur">17:12</span></div>
+              <audio controls preload="metadata" src="assets/book-03-lilvbing-ficc.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">收入贫富与 K 型篇</span><span class="ep-orig">NotebookLM 自动标题《你的负债成了谁的财富》</span><span class="ep-dur">18:39</span></div>
+              <audio controls preload="metadata" src="assets/book-04-shouru-pinfu.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">逆潮与定价之锚篇</span><span class="ep-orig">深拆系列</span><span class="ep-dur">生成中</span></div>
+              <div class="audio-slot"><span class="play">…</span><span>生成中，稍后补上</span></div>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">未来与批判篇</span><span class="ep-orig">深拆系列</span><span class="ep-dur">生成中</span></div>
+              <div class="audio-slot"><span class="play">…</span><span>生成中，稍后补上</span></div>
+            </div>
+
+            <h3>1 · 全书骨架：三组关键词一条链</h3>
+            <ul class="points">
+              <li><b>分工与分配</b>决定财富如何创造。</li>
+              <li><b>债务与杠杆</b>决定财富如何扩张。</li>
+              <li><b>收入与贫富</b>决定财富如何分配。</li>
+              <li>演进四步：分工格局初始驱动 → 债务杠杆加速放大 → 贫富与债务逼近内在极限 → 投射为全球分化与逆潮。</li>
+            </ul>
+
+            <h3>2 · 分工篇（第 2、6 章）</h3>
+            <ul class="points">
+              <li>霸权决定分工、决定分配——谁主导全球分工体系，谁就拿走分配的大头。</li>
+              <li>三级分工体系内部同时存在正反馈与负反馈：正反馈强化既有格局，负反馈在极限处反噬。</li>
+              <li>特里芬难题（6.5）：储备货币发行国在流动性供给与币值稳定之间无法两全。</li>
+              <li>双缺口模型（6.6）：储蓄缺口与外汇缺口共同约束后发经济体的分工位置。</li>
+            </ul>
+
+            <h3>3 · 债务篇（第 3、5、8 章）</h3>
+            <ul class="points">
+              <li>3.7 模型：贫富按<b>单位时间收入</b>重新定义，不看存量看流量。</li>
+              <li>债务可持续三要素：短周期看杠杆与期限，中周期看收入，长周期看人口。</li>
+              <li>价值三阶段：劳动价值 → 债务价值 → 杠杆价值，财富的锚一再外移。</li>
+              <li>超额收入是他人债务的镜像——你的超额收益，账本另一面就是别人的负债。</li>
+              <li>里根大循环有其负反馈边界：循环不是永动机，债务与贫富逼近极限时反转。</li>
+              <li>好债务 vs 坏债务：看能否产生覆盖成本的现金流，能覆盖的是投资，不能的是消耗。</li>
+              <li>看黄金的顺序：先看财政、后看利率。</li>
+            </ul>
+
+            <h3>4 · 利率病与 K 型（第 7、9 章）</h3>
+            <ul class="points">
+              <li>长期低利率造成资产定价与资源配置的系统性扭曲——这就是「利率病」。</li>
+              <li>2% 通胀目标存在统计失真，并被当作持续放水的借口。</li>
+              <li>三低时代是一个因果闭环：低利率、低通胀、低增长互相喂养、互为因果。</li>
+              <li>K 型失衡三题：房地产、消费主义、资本垄断互相喂养，社会沿 K 型上下两叉加速分化。</li>
+            </ul>
+
+            <h3>5 · 逆潮与日本（第 10、11 章）</h3>
+            <ul class="points">
+              <li>全球分化加速，逆全球化不是情绪，是分工与债务链条到极限后的结构结果。</li>
+              <li>长短利差交易的老剧本失效：出现超 150BP 的深度倒挂，旧经验参数不再适用。</li>
+              <li>11.3 定价之锚从长端转短端，理由一：泰勒法则的权重转向通胀优先。</li>
+              <li>理由二：通胀转为供给侧黏性，不再是需求侧的老问题。</li>
+              <li>理由三：央行由跟随者变为市场主导者，短端被央行直接定价。</li>
+              <li>理由四：长端被衰退预期压得失真，不再能充当定价之锚。（以上 11.3 内容已实测引用原书第 419 页）</li>
+              <li>巴菲特押注日本商社的逻辑：低估值、高现金流与资源属性的组合。</li>
+              <li>「失去的 30 年」要双视角看：国内视角的停滞，与对外直接投资「内弱外强」格局并存。</li>
+            </ul>
+
+            <h3>6 · 批判与投资者启示（第 12 章）</h3>
+            <ul class="points">
+              <li>薄弱点一：债务-分配决定论低估了内生技术跃升，技术可能从框架之外改写分配。</li>
+              <li>薄弱点二：前 11 章的现实主义与第 12 章的理想主义逻辑脱节，结论层换了一套前提。</li>
+              <li>薄弱点三：海洋文明 / 大陆文明的二元标签化，解释力有余、精度不足。</li>
+              <li>投资者启示一：配高自由现金流与核心资源资产。</li>
+              <li>投资者启示二：规避非生产性债务与伪创新资产。</li>
+              <li>投资者启示三：黄金与硬资产作压舱石。</li>
+              <li>互文提醒：定价之锚出自原书 11.3，访谈未提，引用时勿混。</li>
+            </ul>
+          </section>
+
+          <!-- ================= 10 来源 ================= -->
+          <section id="sources" class="sources">
+            <div class="sec-head"><span class="sec-no">10</span><h2>来源与口径说明</h2></div>
+
+            <h3>来源</h3>
+            <ul>
+              <li>付鹏访谈《为什么每次市场崩盘，大多数人都跑不掉？》（YouTube）— NotebookLM 笔记本「透视市场崩盘」的原始来源。</li>
+              <li>NotebookLM 笔记本「透视市场崩盘」十二条笔记（2026-11-27 生成）：第一批——宏观交易博弈 / 金融崩盘逻辑 / 债务与杠杆逻辑 / 付鹏宏观交易哲学 / AI 泡沫透视 / 技术与内卷；第二批——金融崩盘心理学 / AI 算力链剖析 / 宏观认知金字塔 / 宏观交易哲学 / AI 经济学密码 / 资产定价框架。十二问的引用标记全部指向访谈视频本身。<a href="https://notebook.google.com/notebook/30e820ea-62dd-466b-8b30-658d1a31c9e9" target="_blank" rel="noopener">打开笔记本</a></li>
+              <li>NotebookLM 笔记本「见证逆潮 · 读书笔记」：全书 14 章 ＋ 6 条分章深挖笔记（全书框架 / 分工与三级体系 / 债务与里根大循环 / 利率病与 K 型 / 逆潮与日本 / 未来与批判），本页第 09 节要点与本书音频均出自此笔记本。</li>
+              <li>《见证逆潮——全球资产逻辑大变局的思考》，付鹏 著，电子工业出版社 2024 年 3 月出版，ISBN 9787121467738。全书 461 页扫描版已按章切分为 14 个 PDF，完整进入两个 NotebookLM 笔记本：「见证逆潮 · 读书笔记」（20 个来源，含 6 条分章深挖笔记）与「透视市场崩盘」（28 个来源）。引用实测命中原书页码：3.7 节（贫富按单位时间收入重定义）对应原书第 57 页，11.3 节（定价之锚）对应原书第 419 页。本页第 09 节的读书笔记与本书音频（总览 ＋ 深拆系列）即基于这两个笔记本产出。（更正旧口径：本页此前称该书扫描件「上传处理失败、从未被索引」——那是整本扫描 PDF 直传时的状态；按章切分后已全部入本，旧说法作废。）</li>
+              <li>链研社《见证逆潮 · 付鹏宏观世界观与交易框架拆解》（12 章主线 ＋ 9 个分析模型）— 拟作框架对照来源加入笔记本：<a href="https://lianyanshe.com/books/witnessing-counter-tide/" target="_blank" rel="noopener">链研社拆解页</a>。</li>
+              <li>CoreWeave CDS 1,314bp 一数，来自用户每日股票简报已在跟踪的「泡沫灯」，非本次访谈内容，仅作接口互证引用。</li>
+            </ul>
+
+            <h3>口径说明</h3>
+            <ul>
+              <li>本页数字均为访谈谈话口径（如实际杠杆 8–10 倍、漫剧成本结构、NVDA 财报后约 −1.8%、价格领先基本面约 8 个月），未经独立数据核验，作框架理解之用，不作交易依据。</li>
+              <li>回收缺口明示：第一批——第二问中一句（Token 抵扣）因页面折叠未读全，第四问个别引用编号不清；第二批——Q9 末尾追问句未完整读取，Q10 方法 2 的具体操作步骤未完整回收（完整观察顺序见第一批 Q4），Q12 个别表格栏位与检查项 1.3、2.2、3.1 的部分栏位被页面折叠遮挡、未完整读到，第 07、08 节相应位置已逐处标注。均不影响主干结论。</li>
+              <li>音频已全部嵌入：崩盘系列 6 集在本页顶部音频区，《见证逆潮》总览 ＋ 深拆系列 4 集在第 09 节，均为 NotebookLM 生成、下载验真后嵌入；深拆第 5、6 集尚在生成，完成后补入第 09 节对应占位行。</li>
+            </ul>
+          </section>
+
+          <footer>透视市场崩盘 · 学习看板 — 两批十二问文字版 ＋ 崩盘系列音频 6 集，2026-11-27；《见证逆潮》全书读书笔记与本书音频（总览 ＋ 深拆 4 集）2026-11-28 补入，深拆第 5、6 集生成后补齐。</footer>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var layout = document.getElementById('layout');
+        var toggle = document.getElementById('tocToggle');
+        if (layout && toggle) {
+          var text = toggle.querySelector('.toc-toggle-text');
+          toggle.addEventListener('click', function () {
+            var collapsed = layout.classList.toggle('toc-collapsed');
+            var expanded = !collapsed;
+            toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
+            toggle.setAttribute('title', collapsed ? '展开目录' : '收起目录');
+            if (text) text.textContent = collapsed ? '展开目录' : '收起目录';
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        var current = null;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              if (current) current.classList.remove('active');
+              current = map[e.target.id];
+              if (current) current.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+  
+<script>
+/* 让播放器在进入视口时就加载元数据，未播放也显示总时长（不再全场 0:00） */
+(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
+document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
+</script>
+</body>
+</html>
