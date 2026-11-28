@@ -148,9 +148,9 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   <div class="toolbar">
     <label class="catwrap"><span>分类</span><select id="catfilter" aria-label="按分类筛选"><option value="全部">全部笔记</option><option value="交易策略">交易策略</option><option value="市场与泡沫">市场与泡沫</option><option value="读书笔记">读书笔记</option><option value="商业经典">商业经典</option></select></label>
     <div class="views" role="group" aria-label="视图切换">
-      <button type="button" data-view="grid" aria-pressed="true">▦ 卡片</button>
+      <button type="button" data-view="grid" aria-pressed="false">▦ 卡片</button>
       <button type="button" data-view="list" aria-pressed="false">☰ 列表</button>
-      <button type="button" data-view="deck" aria-pressed="false">🂠 翻卡</button>
+      <button type="button" data-view="deck" aria-pressed="true">🂠 翻卡</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -220,7 +220,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   var catSel=document.getElementById('catfilter'), count=document.getElementById('count'),
       empty=document.getElementById('empty'), deckbar=document.getElementById('deckbar'),
       posEl=document.getElementById('pos'), prev=document.getElementById('prev'), next=document.getElementById('next');
-  var state={tag:'全部',view:'grid',deck:0};
+  var state={tag:'全部',view:'deck',deck:0};
 
   cards.forEach(function(c){
     var box=c.querySelector('.cardtags');
@@ -317,7 +317,7 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
   if(catSel) catSel.addEventListener('change',function(){ setTag(catSel.value); });
   var q=new URLSearchParams(location.search);
   if(q.get('cat') && ['全部','交易策略','市场与泡沫','读书笔记','商业经典'].indexOf(q.get('cat'))>-1) setTag(q.get('cat'));
-  if(q.get('view') && ['grid','list','deck'].indexOf(q.get('view'))>-1) setView(q.get('view'));
+  setView(q.get('view') && ['grid','list','deck'].indexOf(q.get('view'))>-1 ? q.get('view') : 'deck');
   render();
 })();
 </script>

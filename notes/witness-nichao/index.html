@@ -735,41 +735,77 @@
 document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
 </script>
 <style>
-.toc-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line,#d8d2c4);background:var(--surface,#fff);color:var(--ink,#1c2733);display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(15,30,50,.22);cursor:pointer;padding:0}
-.toc-fab svg{width:24px;height:24px}
-@media (max-width:880px){.toc-fab.show{display:flex}}
-.toc-sheet{position:fixed;inset:0;z-index:80;display:none}
-.toc-sheet.open{display:block}
-.toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48)}
-.toc-sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--surface,#fff);border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-.toc-sheet .panel .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}
+.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;flex-direction:column;align-items:center;gap:6px;width:31px;padding:13px 0 14px;border:none;border-radius:0 14px 14px 0;background:#0F2B4C;color:#B9F4D8;box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
+.toc-tab.show{display:flex}
+.toc-tab svg{width:17px;height:17px;flex:none}
+.toc-tab .tt{writing-mode:vertical-rl;font-size:12.5px;font-weight:700;letter-spacing:.26em;line-height:1}
+.toc-tab.right{left:auto;right:0;border-radius:14px 0 0 14px;box-shadow:-2px 4px 16px rgba(15,43,76,.38)}
+.toc-tab.drag{transition:none;opacity:.88}
+body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
+@media (min-width:881px){.toc-tab{display:none!important}}
+.toc-sheet{position:fixed;inset:0;z-index:80;pointer-events:none}
+.toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48);opacity:0;transition:opacity .25s ease}
+.toc-sheet .panel{position:absolute;left:0;top:0;bottom:0;width:min(78vw,300px);overflow:auto;background:var(--surface,#fff);padding:14px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:8px 0 30px rgba(0,0,0,.25);transform:translateX(-103%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.toc-sheet.open{pointer-events:auto}
+.toc-sheet.open .bk{opacity:1}
+.toc-sheet.open .panel{transform:none}
+.toc-sheet .panel .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 0 8px}
 .toc-sheet .panel .hd b{font-size:16px;color:var(--ink,#1c2733)}
 .toc-sheet .panel .x{border:1px solid var(--line,#d8d2c4);background:transparent;color:var(--ink,#1c2733);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
 .toc-sheet .panel a{display:block;padding:11px 4px;color:var(--ink,#1c2733);text-decoration:none;font-size:15.5px;border-bottom:1px solid var(--line,#e5e0d0)}
 .toc-sheet .panel a:last-child{border-bottom:none}
 </style>
-<button class="toc-fab" id="tocFab" type="button" aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="toc-tab" id="tocFab" type="button" aria-label="打开或收起目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tt">目录</span></button>
 <div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
 <script>
 (function(){
-  var fab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
+  var tab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
   var nav=document.getElementById('tocNav');
-  if(nav){ nav.querySelectorAll('a').forEach(function(a){ var c=a.cloneNode(true); linksBox.appendChild(c); }); }
-  function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
-  fab.addEventListener('click',function(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); });
+  if(nav){ nav.querySelectorAll('a').forEach(function(a){ linksBox.appendChild(a.cloneNode(true)); }); }
+  function open(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.classList.add('sheet-open'); }
+  function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); document.body.classList.remove('sheet-open'); }
+  function toggle(){ sheet.classList.contains('open') ? close() : open(); }
   sheet.querySelector('.bk').addEventListener('click',close);
   sheet.querySelector('.x').addEventListener('click',close);
   linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  // restore saved position
+  var saved=null; try{ saved=JSON.parse(localStorage.getItem('tocTabPos')||'null'); }catch(e){}
+  if(saved){ if(saved.side==='right') tab.classList.add('right'); if(saved.top!=null) tab.style.top=(saved.top*100)+'%'; }
+  // tap = toggle, drag = reposition (vertical position + left/right side)
+  var drag=null;
+  tab.addEventListener('pointerdown',function(e){
+    drag={y:e.clientY, x:e.clientX, top:tab.getBoundingClientRect().top, moved:false};
+    try{ tab.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  tab.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(Math.abs(dx)>7||Math.abs(dy)>7){ drag.moved=true; tab.classList.add('drag'); }
+    if(drag.moved){
+      var h=tab.offsetHeight, nt=Math.min(Math.max(drag.top+dy,4), window.innerHeight-h-4);
+      tab.style.top=nt+'px';
+      if(e.clientX<window.innerWidth/2) tab.classList.remove('right'); else tab.classList.add('right');
+    }
+  });
+  function endDrag(e){
+    if(!drag) return;
+    var wasDrag=drag.moved; drag=null; tab.classList.remove('drag');
+    if(wasDrag){
+      var frac=tab.getBoundingClientRect().top/window.innerHeight;
+      try{ localStorage.setItem('tocTabPos', JSON.stringify({side: tab.classList.contains('right')?'right':'left', top: frac})); }catch(err){}
+    } else { toggle(); }
+  }
+  tab.addEventListener('pointerup',endDrag);
+  tab.addEventListener('pointercancel',function(){ drag=null; tab.classList.remove('drag'); });
+  // visibility: appear once the in-page TOC button has scrolled off (scroll listener: IO stops reporting once fully out)
   var sb=document.getElementById('tocToggle')||document.querySelector('.sidebar');
-  if(sb && 'IntersectionObserver' in window){
-    var seen=false;
-    new IntersectionObserver(function(es){ es.forEach(function(en){
-      if(en.isIntersecting){ seen=true; fab.classList.remove('show'); }
-      else if(seen && en.boundingClientRect.bottom<0){ fab.classList.add('show'); }
-      else { fab.classList.remove('show'); }
-    }); },{rootMargin:'-8px 0px 0px 0px'}).observe(sb);
-  } else { fab.classList.add('show'); }
+  if(sb){
+    var tick=false;
+    var upd=function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; if(sb.getBoundingClientRect().bottom<0) tab.classList.add('show'); else tab.classList.remove('show'); }); };
+    addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  } else { tab.classList.add('show'); }
 })();
 </script>
+
 </body>
 </html>
