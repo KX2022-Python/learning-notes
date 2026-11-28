@@ -120,6 +120,9 @@ h2{font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;fon
 .grid.deck .card{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .grid.deck .card.dragging{transition:none}
 .swipehint{font-size:12px;color:var(--muted)}
+@keyframes deckSway{0%,100%{transform:translateX(-50%) translateY(0) scale(1) rotate(0deg)}25%{transform:translateX(calc(-50% - 7px)) translateY(0) scale(1) rotate(-1.1deg)}65%{transform:translateX(calc(-50% + 5px)) translateY(0) scale(1) rotate(.9deg)}}
+.grid.deck .card.sway{animation:deckSway 1.1s ease-in-out}
+@media (prefers-reduced-motion: reduce){.grid.deck .card.sway{animation:none}}
 
 footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
 @media (prefers-reduced-motion: reduce){
@@ -313,6 +316,22 @@ footer{margin-top:clamp(30px,6vw,52px);color:var(--muted);font-size:12.5px;borde
     if(e.key==='ArrowRight') next.click();
     if(e.key==='ArrowLeft') prev.click();
   });
+  // intermittent sway hint on the top deck card: suggests swiping; stops forever after first interaction
+  var hintDone=false, swayTimer=null;
+  function swayTick(){
+    if(hintDone) return;
+    if(state.view==='deck' && !document.hidden){
+      var top=visible()[state.deck];
+      if(top && !top.classList.contains('dragging') && !drag){
+        top.classList.remove('sway'); void top.offsetWidth; top.classList.add('sway');
+      }
+    }
+    swayTimer=setTimeout(swayTick, 5200);
+  }
+  setTimeout(swayTick, 1600);
+  ['pointerdown'].forEach(function(ev){ grid.addEventListener(ev,function(){ hintDone=true; if(swayTimer) clearTimeout(swayTimer); cards.forEach(function(c){ c.classList.remove('sway'); }); },{passive:true}); });
+  prev.addEventListener('click',function(){ hintDone=true; });
+  next.addEventListener('click',function(){ hintDone=true; });
   // shareable state: ?cat=交易策略&view=deck
   if(catSel) catSel.addEventListener('change',function(){ setTag(catSel.value); });
   var q=new URLSearchParams(location.search);
