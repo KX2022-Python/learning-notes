@@ -760,7 +760,7 @@ document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if
   sheet.querySelector('.bk').addEventListener('click',close);
   sheet.querySelector('.x').addEventListener('click',close);
   linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
-  var sb=document.querySelector('.sidebar');
+  var sb=document.getElementById('tocToggle')||document.querySelector('.sidebar');
   if(sb && 'IntersectionObserver' in window){
     var seen=false;
     new IntersectionObserver(function(es){ es.forEach(function(en){
