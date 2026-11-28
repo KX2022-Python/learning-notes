@@ -5,11 +5,438 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>紫牛理论研究 · Purple Cow</title>
+    <title>紫牛理论 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
     </style>
     <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3ec;
+        --surface: #fffdf8;
+        --surface-2: #f1ebdd;
+        --ink: #251d16;
+        --ink-2: #5d5142;
+        --ink-3: #8b7c66;
+        --line: #ddd2bd;
+        --red: #a8231c;
+        --red-deep: #7c1811;
+        --red-soft: #f9e8e2;
+        --taupe: #7a6248;
+        --taupe-soft: #efe4d2;
+        --steel: #43536a;
+        --steel-soft: #e4e9f0;
+        --good: #1e7a46;
+        --good-soft: #e2f2e7;
+        --warn: #96660a;
+        --warn-soft: #f6ecd0;
+        --bad: #b3352c;
+        --bad-soft: #f9e3e0;
+        --shadow: 0 1px 2px rgba(60, 45, 20, .06), 0 10px 28px -18px rgba(60, 45, 20, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161210;
+          --surface: #211a16;
+          --surface-2: #2a211b;
+          --ink: #ece3d3;
+          --ink-2: #b7a892;
+          --ink-3: #8d7f6a;
+          --line: #3d332a;
+          --red: #f08d7e;
+          --red-deep: #f6bcb0;
+          --red-soft: #40231d;
+          --taupe: #c4a87e;
+          --taupe-soft: #372b1f;
+          --steel: #a9bcd6;
+          --steel-soft: #26313f;
+          --good: #7fd6a2;
+          --good-soft: #1d3527;
+          --warn: #e8c268;
+          --warn-soft: #3d3016;
+          --bad: #f0958a;
+          --bad-soft: #40201c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+      img, svg, video, iframe, audio { max-width: 100%; }
+      pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        width: 100%; max-width: 100%; overflow-x: clip;
+        overflow-wrap: break-word;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--red); text-decoration: none; overflow-wrap: anywhere; }
+      a:hover { text-decoration: underline; }
+      p, li, td, th, h2, h3, h4, .tl-body, .ep-title, .cn-body { overflow-wrap: break-word; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+      .layout > * { min-width: 0; }
+      main { min-width: 0; max-width: 100%; }
+      section { min-width: 0; max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; letter-spacing: .14em; color: var(--red);
+        font-weight: 700;
+      }
+      .hero-kicker::before { content: ""; width: 26px; height: 2px; background: var(--red); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+        font-size: clamp(38px, 7vw, 58px);
+        line-height: 1.15; font-weight: 900; margin: 14px 0 6px; letter-spacing: .01em;
+      }
+      .hero-en { font-size: clamp(15px, 2.6vw, 19px); color: var(--ink-2); font-style: italic; margin: 0 0 18px; }
+      .hero-def {
+        font-size: clamp(17px, 2.8vw, 20px); line-height: 1.7; max-width: 46em; margin: 0 0 22px;
+      }
+      .hero-def strong { color: var(--red-deep); }
+      .hero-img {
+        width: 100%; height: auto; border-radius: 10px; display: block;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .hero-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 0; }
+      .factbar {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; margin: 26px 0 6px;
+      }
+      .factbar div { background: var(--surface); padding: 14px 16px; }
+      .factbar .k { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 2px; }
+      .factbar .v { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.45; }
+      .factbar .v small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+      @media (max-width: 640px) { .factbar { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 44px; margin-top: 40px; align-items: start; max-width: 100%; transition: grid-template-columns .38s cubic-bezier(.22, 1, .36, 1), gap .38s cubic-bezier(.22, 1, .36, 1); }
+      .layout.toc-collapsed { grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+      @media (max-width: 880px) {
+        .layout, .layout.toc-collapsed { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      }
+      .sidebar { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; overflow: hidden; }
+      .toc-toggle {
+        display: inline-flex; align-items: center; gap: 8px; flex: none;
+        width: 100%; min-height: 40px; padding: 7px 12px;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 8px; box-shadow: var(--shadow); cursor: pointer;
+        font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+        text-align: left; -webkit-tap-highlight-color: transparent;
+        transition: background .2s ease, border-color .2s ease, width .38s cubic-bezier(.22, 1, .36, 1), padding .38s cubic-bezier(.22, 1, .36, 1);
+      }
+      .toc-toggle:hover { background: var(--surface-2); }
+      .toc-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+      .toc-toggle-icon { display: inline-flex; flex: none; width: 18px; height: 18px; align-items: center; justify-content: center; color: var(--red); transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+      .toc-toggle-icon svg { width: 18px; height: 18px; display: block; }
+      .toc-toggle-text { white-space: nowrap; overflow: hidden; transition: opacity .2s ease; }
+      .layout.toc-collapsed .toc-toggle-icon { transform: rotate(180deg); }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed .toc-toggle { width: 40px; padding: 7px 0; justify-content: center; }
+        .layout.toc-collapsed .toc-toggle-text { display: none; }
+        .layout.toc-collapsed .sidebar { overflow: visible; }
+      }
+      nav.toc {
+        position: sticky; top: 18px; min-width: 0;
+        opacity: 1; visibility: visible; transform: translateX(0);
+        transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility .38s ease, max-height .38s cubic-bezier(.22, 1, .36, 1), margin .38s ease;
+      }
+      .layout.toc-collapsed nav.toc {
+        opacity: 0; visibility: hidden; transform: translateX(-14px);
+        pointer-events: none; max-height: 0; margin: 0; overflow: hidden;
+      }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed nav.toc { max-height: none; }
+      }
+      @media (max-width: 880px) {
+        nav.toc { position: static; margin-bottom: 10px; max-height: 560px; }
+        .sidebar { margin-bottom: 6px; }
+        .layout.toc-collapsed .sidebar { margin-bottom: 14px; }
+        .toc-toggle { width: auto; align-self: flex-start; }
+      }
+      /* 桌面端：版面锁定在视口内——目录固定，右侧内容独立滚动（与紫牛看板同款） */
+      @media (min-width: 881px) {
+        .layout {
+          position: sticky; top: 0;
+          height: 100vh; height: 100dvh;
+          padding: 20px 0 24px;
+          align-items: stretch;
+        }
+        .sidebar { min-height: 0; height: 100%; }
+        nav.toc { position: static; overflow-y: auto; min-height: 0; padding-right: 4px; flex: 1 1 auto; }
+        .layout.toc-collapsed nav.toc { flex: 0 0 0; }
+        .layout main {
+          overflow-y: auto; overflow-x: hidden; min-height: 0;
+          overscroll-behavior: contain; scroll-behavior: smooth;
+          padding-right: 10px;
+          scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+        }
+        .layout main::-webkit-scrollbar { width: 8px; }
+        .layout main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+        section { scroll-margin-top: 4px; }
+      }
+      @media (min-width: 881px) and (prefers-reduced-motion: reduce) {
+        .layout main { scroll-behavior: auto; }
+      }
+      nav.toc .toc-title { font-size: 12px; letter-spacing: .14em; color: var(--ink-3); margin: 0 0 8px; font-weight: 700; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      nav.toc li { margin: 2px 0; }
+      nav.toc a {
+        display: flex; gap: 9px; align-items: baseline; color: var(--ink-2);
+        font-size: 14.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.4; min-height: 36px;
+      }
+      nav.toc a::before {
+        counter-increment: toc; content: counter(toc, decimal-leading-zero);
+        font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none;
+      }
+      nav.toc a:hover { background: var(--surface-2); text-decoration: none; }
+      nav.toc a.active { background: var(--red-soft); color: var(--red-deep); font-weight: 700; }
+      nav.toc a.active::before { color: var(--red); }
+      nav.toc a .pend { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0 5px; flex: none; }
+
+      section { margin: 0 0 54px; scroll-margin-top: 16px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; }
+      .sec-no { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+      h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(24px, 4.4vw, 31px); font-weight: 900; margin: 0; line-height: 1.3; }
+      .sec-sub { color: var(--ink-2); margin: 4px 0 18px; font-size: 15px; }
+      h3 { font-size: 18px; font-weight: 800; margin: 26px 0 8px; line-height: 1.45; }
+      p { margin: 0 0 12px; }
+      .src { font-size: 12.5px; color: var(--ink-3); }
+      .src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+      .callout {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow);
+      }
+      .callout .c-title { font-weight: 800; margin: 0 0 6px; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--warn-soft); border-color: transparent; }
+      .callout.red { background: var(--red-soft); border-color: transparent; }
+      .bigquote {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; line-height: 1.55;
+        margin: 20px 0; padding-left: 18px; border-left: 4px solid var(--red);
+      }
+      .bigquote .note { display: block; font-size: .68em; color: var(--ink-2); font-weight: 400; margin-top: 4px; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+
+      /* concept grid */
+      .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .concepts { grid-template-columns: 1fr; } }
+      .concept { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .concept .en-name { font-size: 12px; letter-spacing: .12em; color: var(--red); font-weight: 700; }
+      .concept h4 { margin: 2px 0 6px; font-size: 17px; }
+      .concept p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+      .concept .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+      .verdict.keep { background: var(--good-soft); color: var(--good); }
+      .verdict.pass { background: var(--steel-soft); color: var(--steel); }
+      .verdict.squeezed { background: var(--warn-soft); color: var(--warn); }
+      .verdict.pay { background: var(--bad-soft); color: var(--bad); }
+
+      /* crash chain */
+      .chain { margin: 18px 0 4px; }
+      .chain-node { display: flex; gap: 14px; }
+      .cn-left { display: flex; flex-direction: column; align-items: center; flex: none; width: 36px; }
+      .cn-dot {
+        width: 34px; height: 34px; border-radius: 50%; flex: none; z-index: 1;
+        background: var(--surface); border: 2px solid var(--taupe); color: var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 14.5px; font-variant-numeric: tabular-nums;
+      }
+      .chain-node.turn .cn-dot { border-color: var(--warn); }
+      .chain-node.fall .cn-dot { border-color: var(--red); color: var(--red-deep); }
+      .chain-node.fall.last .cn-dot { background: var(--red); border-color: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chain-node.fall.last .cn-dot { color: #2a130e; } }
+      .cn-line { width: 2px; flex: 1; background: var(--line); margin-top: 4px; min-height: 10px; }
+      .chain-node:last-child .cn-line { display: none; }
+      .cn-body { padding: 4px 0 20px; min-width: 0; }
+      .cn-body b { font-size: 16px; }
+      .cn-body span { display: block; color: var(--ink-2); font-size: 14.5px; margin-top: 1px; }
+      .cn-phase { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+      .cn-phase.build { background: var(--taupe-soft); color: var(--taupe); }
+      .cn-phase.turn { background: var(--warn-soft); color: var(--warn); }
+      .cn-phase.fall { background: var(--bad-soft); color: var(--bad); }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+      .steps.two { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 480px) { .steps.two { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); position: relative; }
+      .step .n {
+        width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .step .n { color: #2a130e; } }
+      .step h4 { margin: 0 0 4px; font-size: 15.5px; }
+      .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      .step .watch { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
+      .step .watch b { color: var(--red-deep); font-weight: 700; }
+
+      ol.principles { margin: 10px 0; padding-left: 0; list-style: none; counter-reset: pr; }
+      ol.principles li { counter-increment: pr; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      ol.principles li:last-child { border-bottom: none; }
+      ol.principles li::before {
+        content: counter(pr); flex: none; width: 28px; height: 28px; border-radius: 8px;
+        background: var(--red-soft); color: var(--red-deep); font-weight: 800;
+        display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 3px;
+      }
+      ol.principles b { display: block; font-size: 16px; }
+      ol.principles span { color: var(--ink-2); font-size: 14.5px; }
+
+      .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .fit { grid-template-columns: 1fr; } }
+      .fit-card { border-radius: 10px; padding: 18px 20px; }
+      .fit-card.yes { background: var(--good-soft); }
+      .fit-card.no { background: var(--bad-soft); }
+      .fit-card h4 { margin: 0 0 10px; font-size: 16.5px; }
+      .fit-card ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+      .fit-card li { margin: 6px 0; }
+
+      .crit-list { display: grid; gap: 12px; margin: 14px 0; }
+      .crit { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .crit h4 { margin: 0 0 4px; font-size: 16px; }
+      .crit p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+      .badge.ok { background: var(--good-soft); color: var(--good); }
+      .badge.pend { background: var(--warn-soft); color: var(--warn); }
+
+      /* pending panel */
+      .pending {
+        border: 1.5px dashed var(--line); border-radius: 10px; padding: 20px;
+        background: var(--surface); margin: 16px 0;
+      }
+      .pending .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+      .pending .p-head b { font-size: 16.5px; }
+      .pending p { font-size: 14.5px; color: var(--ink-2); }
+      .pending ul { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .pending li { margin: 5px 0; }
+
+      /* ---------- Audio ---------- */
+      .audio-block { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 8px; margin: 0 0 54px; box-shadow: var(--shadow); }
+      .audio-block .ab-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 4px; }
+      .audio-block .ab-head h2 { font-size: clamp(21px, 3.8vw, 26px); }
+      .audio-block .ab-meta { color: var(--ink-2); font-size: 14.5px; margin: 0 0 14px; }
+      .ep { padding: 14px 0 16px; border-top: 1px dashed var(--line); min-width: 0; max-width: 100%; }
+      .ep:first-of-type { border-top: none; padding-top: 4px; }
+      .ep-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+      .ep-top > * { min-width: 0; }
+      .ep-no { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--red-deep); background: var(--red-soft); border-radius: 6px; padding: 2px 8px; }
+      .ep-title { font-weight: 800; font-size: 16px; line-height: 1.45; }
+      .ep-orig { font-size: 13px; color: var(--ink-3); overflow-wrap: break-word; }
+      .ep-dur { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .audio-slot {
+        display: flex; align-items: center; gap: 12px;
+        border: 1.5px dashed var(--line); border-radius: 8px;
+        padding: 11px 14px; background: var(--surface-2); color: var(--ink-3);
+        font-size: 13.5px; line-height: 1.5;
+      }
+      .ep audio { width: 100%; display: block; margin: 2px 0 4px; }
+      .ep-group { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); margin: 20px 0 2px; }
+      .ep-group:first-of-type { margin-top: 6px; }
+
+      /* book notes points */
+      ul.points { margin: 8px 0 4px; padding-left: 0; list-style: none; }
+      ul.points li { position: relative; padding: 7px 0 7px 20px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      ul.points li:last-child { border-bottom: none; }
+      ul.points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+      ul.points li b { color: var(--red-deep); }
+      .audio-slot .play {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        border: 1.5px dashed var(--ink-3); color: var(--ink-3);
+        display: flex; align-items: center; justify-content: center; font-size: 12px;
+      }
+      .sec-audio {
+        display: flex; align-items: center; gap: 9px; margin-top: 20px;
+        font-size: 13.5px; color: var(--ink-3);
+        border-top: 1px dashed var(--line); padding-top: 12px;
+      }
+      .sec-audio a { font-weight: 700; }
+
+      .sources { font-size: 13.5px; color: var(--ink-2); }
+      .sources h3 { font-size: 15px; margin: 20px 0 6px; color: var(--ink); }
+      .sources ul { margin: 0; padding-left: 20px; }
+      .sources li { margin: 5px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+      /* ---------- Diagrams (inline SVG / CSS, no external images) ---------- */
+      .fig { margin: 18px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px 10px; box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+      .fig svg { display: block; width: 100%; height: auto; }
+      .fig-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 2px; text-align: center; }
+      .fig .dt { fill: var(--ink); font-weight: 700; }
+      .fig .dt2 { fill: var(--ink-2); font-weight: 400; }
+      .fig .dtred { fill: var(--red-deep); font-weight: 800; }
+      .fig .dbox { fill: var(--surface-2); stroke: var(--line); }
+      .fig .dbox-red { fill: var(--red-soft); stroke: var(--red); }
+      .fig .dbox-steel { fill: var(--steel-soft); stroke: var(--steel); }
+      .fig .dline { stroke: var(--taupe); fill: none; }
+      .fig .darr { stroke: var(--red); fill: none; }
+      .mini-head { font-weight: 800; font-size: 15.5px; margin: 18px 0 2px; }
+
+      /* horizontal chain (CSS) */
+      .dchain { display: flex; align-items: stretch; margin: 4px 0 2px; }
+      .dchain .node { flex: 1 1 0; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; text-align: center; }
+      .dchain .node.last { background: var(--red-soft); border-color: var(--red); }
+      .dchain .node b { display: block; font-size: 15px; line-height: 1.4; }
+      .dchain .node span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+      .dchain .arr { flex: none; align-self: center; padding: 0 5px; color: var(--red); font-weight: 800; font-size: 16px; }
+      @media (max-width: 640px) {
+        .dchain { flex-direction: column; }
+        .dchain .arr { transform: rotate(90deg); padding: 2px 0; }
+      }
+
+      /* six-step bar (CSS) */
+      .stepbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 2px; }
+      .stepbar .sb { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 6px; text-align: center; min-width: 0; }
+      .stepbar .sb .no { display: block; font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: .08em; margin-bottom: 2px; }
+      .stepbar .sb b { display: block; font-size: 13.5px; line-height: 1.4; }
+      @media (max-width: 760px) { .stepbar { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 420px) { .stepbar { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- Mobile overflow hardening (≤880px only) ---------- */
+      @media (max-width: 880px) {
+        html, body { overflow-x: clip; }
+        .wrap { padding: 0 16px 64px; }
+        .layout main, .layout nav.toc { min-width: 0; max-width: 100%; width: 100%; }
+        .factbar div, .concept, .callout, .crit, .step, .fit-card,
+        .audio-block, .pending { min-width: 0; max-width: 100%; }
+        .factbar .v { overflow-wrap: break-word; }
+        ol.principles li > div { min-width: 0; }
+        .sec-head { flex-wrap: wrap; row-gap: 2px; }
+        .sec-head h2 { min-width: 0; }
+        .audio-block { padding: 16px 14px 4px; }
+        .ep-top { flex-wrap: wrap; }
+        .ep-orig { flex: 1 1 100%; order: 4; }
+        .ep-dur { margin-left: auto; }
+        .sources li, .src { overflow-wrap: anywhere; }
+        .cn-body { min-width: 0; }
+        .cn-phase { margin-left: 4px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding: 0 12px 56px; }
+        .audio-block { padding: 14px 12px 2px; }
+        .ep-title { font-size: 15.5px; }
+      }
+    </style>
+  
+<!-- 原看板样式（追加，冲突时以此为准） -->
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+<style>
       :root {
         color-scheme: light dark;
         --bg: #faf6ee;
@@ -342,51 +769,34 @@
         .ep-title { font-size: 15.5px; }
       }
     </style>
-  </head>
-  <body>
-    <div class="wrap">
-
-      <!-- ================= HERO ================= -->
-      <header class="hero">
-        <span class="hero-kicker">营销理论研究 · Marketing Theory</span>
-        <h1>紫牛理论</h1>
-        <p class="hero-en">Purple Cow: Transform Your Business by Being Remarkable — Seth Godin, 2003</p>
-        <p class="hero-def">一句话定义：在注意力稀缺、广告失效的过剩市场里，把<strong>「值得被谈论」</strong>内建进产品本身，先俘获一小群痴迷的传播者、靠口碑扩散——而不是为普通产品买广告。</p>
-        <img class="hero-img" src="assets/hero-cows.png" alt="插画：法国乡间草地上一群棕色奶牛在低头吃草，其中一头紫色的牛抬起头直视观者" width="1920" height="1280" />
-        <p class="hero-cap">原书开篇的比喻：路边成群的棕牛看上二十分钟便视而不见；若其中有一头紫牛，你不可能不注意到它。（插画为本页绘制，非原书配图）</p>
-        <div class="factbar">
-          <div><p class="k">作者</p><p class="v">Seth Godin<small>前雅虎营销副总裁</small></p></div>
-          <div><p class="k">初版</p><p class="v">2003 年 · Portfolio<small>ISBN 1-59184-021-X</small></p></div>
-          <div><p class="k">新版</p><p class="v">2009 年 11 月 12 日<small>修订扩充版，224 页</small></p></div>
-          <div><p class="k">作者自评</p><p class="v">「那十年最畅销的营销书」<small>据 Seth's Blog 书目页</small></p></div>
-        </div>
-        <p class="src">出版信息来源：<a href="https://en.wikipedia.org/wiki/Purple_Cow:_Transform_Your_Business_by_Being_Remarkable" target="_blank" rel="noopener">Wikipedia 条目</a>、<a href="https://www.penguinrandomhouse.com/books/292254/purple-cow-new-edition-by-seth-godin/" target="_blank" rel="noopener">Penguin Random House 官方页</a>、<a href="https://seths.blog/books/" target="_blank" rel="noopener">Seth's Blog 书目页</a>。本页材料分三类标注：<sup class="tag tag-book">原书</sup> 2003 年初版观点；<sup class="tag tag-later">Godin 后续</sup> 作者后续著作/访谈的补充；<sup class="tag tag-third">第三方</sup> 书评、总结与批评。未核实到原书页码的引文一律作转述，不冒充逐字引文。</p>
-      </header>
-
-      <div class="layout">
-        <nav class="toc" aria-label="目录">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="hero-kicker">营销理论研究 · Marketing Theory</span>
+<h1>紫牛理论</h1>
+<p class="hero-en">Purple Cow: Transform Your Business by Being Remarkable — Seth Godin, 2003</p>
+<p class="hero-def">一句话定义：在注意力稀缺、广告失效的过剩市场里，把「值得被谈论」内建进产品本身，先俘获一小群痴迷的传播者、靠口碑扩散——而不是为普通产品买广告。</p>
+<div class="factbar"><div><p class="k">核心来源</p><p class="v">Seth Godin《紫牛》（Purple Cow）<small>初版 2003 年 · Portfolio；2009 年 11 月 12 日修订扩充版，224 页</small></p></div><div><p class="k">作者</p><p class="v">Seth Godin<small>前雅虎营销副总裁</small></p></div><div><p class="k">全页结构</p><p class="v">14 节<small>起源、定义、框架、命题十条、方法、案例核实、理论对比、批评、思想链、中国语境、实战印证、结论与来源</small></p></div><div><p class="k">产出形态</p><p class="v">文字总结 ＋ 音频<small>语音讲解 5 集 · 共约 84 分钟</small></p></div></div>
+<p class="note">本页材料分三类标注：原书 2003 年初版观点；Godin 后续著作/访谈的补充；第三方书评、总结与批评。未核实到原书页码的引文一律作转述，不冒充逐字引文。出版信息来源：Wikipedia 条目、Penguin Random House 官方页、Seth’s Blog 书目页。</p>
+</header>
+<div class="layout" id="layout">
+<div class="sidebar">
+          <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="true" aria-controls="tocNav" aria-label="收起目录" title="收起目录">
+            <span class="toc-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
+            <span class="toc-toggle-text">收起目录</span>
+          </button>
+          <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol>
-            <li><a href="#origin">起源与原意</a></li>
-            <li><a href="#definition">核心定义</a></li>
-            <li><a href="#framework">框架与关键概念</a></li>
-            <li><a href="#propositions">核心命题十条</a></li>
-            <li><a href="#practice">实践方法</a></li>
-            <li><a href="#cases">案例核实</a></li>
-            <li><a href="#compare">引爆点与注意力经济</a></li>
-            <li><a href="#critique">批评、局限与辩护</a></li>
-            <li><a href="#thoughtchain">Godin 思想链</a></li>
-            <li><a href="#china">中国语境与当下</a></li>
-            <li><a href="#refcases">实战案例印证 REF</a></li>
-            <li><a href="#takeaways">结论：5 条要点</a></li>
-            <li><a href="#sources">来源与未核实项</a></li>
-          </ol>
-        </nav>
+          <ol><li><a href="#audio">语音讲解 · 全 5 集（共约 84 分钟）</a></li><li><a href="#origin">起源与原意</a></li><li><a href="#definition">核心定义</a></li><li><a href="#framework">理论框架与关键概念</a></li><li><a href="#propositions">核心命题十条 · 均为原书观点</a></li><li><a href="#methods">实践方法</a></li><li><a href="#cases">经典案例核实</a></li><li><a href="#comparison">同类与相关理论对比：引爆点与注意力经济</a></li><li><a href="#critique">批评、局限与辩护</a></li><li><a href="#godin-chain">Godin 思想链：从紫牛到「最小可行受众」</a></li><li><a href="#china-context">中国语境与当下</a></li><li><a href="#ref-cases">实战案例印证 · REF</a></li><li><a href="#conclusion">结论：5 条可操作要点</a></li><li><a href="#sources">来源与未核实项</a></li></ol>
+          </nav>
+        </div>
 
-        <main>
-          <!-- ================= 语音讲解 ================= -->
-          <section id="audio" class="audio-block" aria-label="语音讲解">
-            <div class="ab-head"><span class="sec-no">🎧</span><h2>语音讲解 · 全 5 集（共约 84 分钟）</h2></div>
+        
+<main>
+<section id="audio">
+<div class="sec-head"><span class="sec-no">01</span><h2>语音讲解 · 全 5 集（共约 84 分钟）</h2></div>
+</div>
             <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文。按 1 → 5 顺序收听，即可听完本页研究的全部内容；点击播放器即可播放，可暂停、可拖动进度。</p>
 
             <div class="ep">
@@ -413,11 +823,15 @@
               <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">思想链、中国语境与行动清单（收官）</span><span class="ep-orig">NotebookLM 原标题「紫牛其实是个半成品」</span><span class="ep-dur">16:29</span></div>
               <audio controls preload="metadata" src="assets/ep5-legacy.m4a">您的浏览器不支持音频播放。</audio>
             </div>
-          </section>
+          
 
           <!-- ================= 1 起源 ================= -->
-          <section id="origin">
-            <div class="sec-head"><span class="sec-no">01</span><h2>起源与原意</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">01</span>
+</section>
+<section id="origin">
+<div class="sec-head"><span class="sec-no">02</span><h2>起源与原意</h2></div>
+</div>
             <p class="sec-sub">一本连自己的卖法都是紫牛的书。</p>
 
             <h3>比喻从何而来<sup class="tag tag-book">原书</sup></h3>
@@ -439,11 +853,15 @@
               <p>原书开篇列出的传统 P 实际有<strong>八个</strong>：Product、Pricing、Promotion、Positioning、Publicity、Packaging、Pass-along、Permission，并明确说「有不止五个，每人有自己偏爱的五个」——它们只是「确保你做了工作」的清单，紫牛是他提出的新 P。把紫牛说成「第五个 P / 第六个 P」的文章是后人简化，不要当作原书表述。</p>
             </div>
             <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>。同期评价：《Publishers Weekly》2003-05-01 书评称其风格「有力而不羁」，建议「扎实而及时」，但也指其「炽烈但不完全连贯，有时像意识流独白」——见 <a href="https://www.publishersweekly.com/9781591840213" target="_blank" rel="noopener">Publishers Weekly</a>。</p>
-          </section>
+          
 
           <!-- ================= 2 定义 ================= -->
-          <section id="definition">
-            <div class="sec-head"><span class="sec-no">02</span><h2>核心定义</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">02</span>
+</section>
+<section id="definition">
+<div class="sec-head"><span class="sec-no">03</span><h2>核心定义</h2></div>
+</div>
             <p class="sec-sub">全书的支点是一个词义拆解：remark-able。</p>
 
             <p class="bigquote">Remarkable = worth making a remark about<span class="en">值得被谈论、值得被提一句 —— 而非笼统的「优秀 / 卓越」</span></p>
@@ -467,11 +885,15 @@
             <p><strong>安全 = 风险（Safe is risky）。</strong>迎合所有人、避免批评、做委员会能通过的折中产品，看似安全，实则保证被忽略。恐惧批评是紫牛稀少的主因：人们从学校起就被训练去合群。原书相关章节包括「The Problem with the Cow」「The Problem with Compromise」。</p>
             <p><strong>非凡必须内建，不能外贴。</strong>紫牛不是给成品加的营销功能或广告涂层——「built right in, or it's not there（要么内建，要么不存在）」。此句为出版社/有声书简介的概括性文案，非原书逐字页码引文。</p>
             <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>；原书目录见 <a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-detail.pl?biblionumber=486157&amp;shelfbrowse_itemnumber=15207" target="_blank" rel="noopener">Alfaisal 大学图书馆 2009 年版目次</a>；文案见 <a href="https://www.audible.com/pd/Purple-Cow-Audiobook/B002V0QOJS" target="_blank" rel="noopener">Audible 书目页</a></p>
-          </section>
+          
 
           <!-- ================= 3 框架 ================= -->
-          <section id="framework">
-            <div class="sec-head"><span class="sec-no">03</span><h2>理论框架与关键概念</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">03</span>
+</section>
+<section id="framework">
+<div class="sec-head"><span class="sec-no">04</span><h2>理论框架与关键概念</h2></div>
+</div>
             <p class="sec-sub">注意出处层级：edgecraft 与「最小可行受众」都不是原书术语，是 Godin 后来的补课。</p>
 
             <div class="concepts">
@@ -552,10 +974,14 @@
               <p><strong>最小可行受众（smallest viable audience）</strong><sup class="tag tag-later">Godin 后续</sup>：正式出现在《This Is Marketing》（2018），是原书「小众优先」的系统化。Godin 在同期访谈中说：从最小可行受众开始，「也许 100 人或 1,000 人……一旦你承诺于这群人，你远更可能做出既非凡又有用的东西」。</p>
               <p class="src">来源：<a href="https://www.fastcompany.com/74564/best-things-life-are-free" target="_blank" rel="noopener">Fast Company</a>、<a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">Free Prize Inside 精简版（作者官网）</a>、<a href="https://www.inc.com/leigh-buchanan/seth-godin-marketing-advice-this-is-marketing.html?cid=hmside1" target="_blank" rel="noopener">Inc. 访谈</a></p>
             </div>
-          </section>
+          
           <!-- ================= 核心命题十条 ================= -->
-          <section id="propositions">
-            <div class="sec-head"><span class="sec-no">04</span><h2>核心命题十条 · 均为原书观点</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">04</span>
+</section>
+<section id="propositions">
+<div class="sec-head"><span class="sec-no">05</span><h2>核心命题十条 · 均为原书观点</h2></div>
+</div>
             <p class="sec-sub">只收 2003 年原书，不混入 edgecraft、部落、最小可行受众等后续著作的概念。每条标注原书章节依据；依据为原书目录（Open Library 所载 Portfolio 版）＋可检索原书文本交叉确认，未做纸质逐页核对。</p>
             <ol class="principles">
               <li><div><b>旧 P 不够，要加一个新 P：Purple Cow</b><span>——《Not Enough Ps / The New P》</span></div></li>
@@ -570,11 +996,15 @@
               <li><div><b>没有计划，只有过程</b><span>不存在每次必成的公式；过程是「go for the edges」，并接受紫牛会减速、须把利润再投回创新。——《The Process and the Plan / Projections, Profits, and the Purple Cow》</span></div></li>
             </ol>
             <p class="src">补充注脚（不另占名额）：原书还给出 slogan 作为紫牛的「剧本」（《The Power of a Slogan》）、「卖人们正在买且正在谈论的东西」（《Sell What People Are Buying (and Talking About!)》）等操作提示。来源：补充研究 §5（2026-11-23），原书目录见 <a href="https://openlibrary.org/books/OL24754114M/Purple_cow" target="_blank" rel="noopener">Open Library</a>。</p>
-          </section>
+          
 
           <!-- ================= 5 实践 ================= -->
-          <section id="practice">
-            <div class="sec-head"><span class="sec-no">05</span><h2>实践方法</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">05</span>
+</section>
+<section id="methods">
+<div class="sec-head"><span class="sec-no">06</span><h2>实践方法</h2></div>
+</div>
             <p class="sec-sub">先泼冷水：原书自己承认没有公式。这既是它的诚实，也是后世批评「不可操作」的原书依据。</p>
 
             <p class="bigquote">「有没有每次都能造出紫牛的万无一失之法？当然没有。没有计划。」<span class="en">"Of course not. There is no plan." — 《The Process and the Plan》（转述原书文本）</span></p>
@@ -604,11 +1034,15 @@
               <div class="tl-row"><div class="tl-year">2004</div><div class="tl-dot"></div><div class="tl-body"><b>《Free Prize Inside》— edgecraft 与软创新</b><span>找成本远低于收益的「软创新」：产品核心利益之外的第二购买理由、第一谈论理由，把原书的「走向边缘」命名成了方法。</span></div></div>
               <div class="tl-row"><div class="tl-year">2018</div><div class="tl-dot"></div><div class="tl-body"><b>《This Is Marketing》— 最小可行受众</b><span>smallest viable audience ＋ 先问「这是为谁、要带来什么改变」，把紫牛的人群原则操作化。</span></div></div>
             </div>
-          </section>
+          
 
           <!-- ================= 5 案例 ================= -->
-          <section id="cases">
-            <div class="sec-head"><span class="sec-no">06</span><h2>经典案例核实</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">06</span>
+</section>
+<section id="cases">
+<div class="sec-head"><span class="sec-no">07</span><h2>经典案例核实</h2></div>
+</div>
             <p class="sec-sub">核实方法：以 2009 年版图书馆目录所列原书目次＋2003 年版目次转载为准——有独立「Case Study」专章者为原书案例；仅正文/图表列举者为原书提及；目次与同期书评均无、且时间上不可能者为后人附会。</p>
 
             <div class="tbl-scroll">
@@ -631,11 +1065,15 @@
               </table>
             </div>
             <p class="src">目次依据：<a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-detail.pl?biblionumber=486157&amp;shelfbrowse_itemnumber=15207" target="_blank" rel="noopener">Alfaisal 大学图书馆目次</a>、<a href="https://anyflip.com/xlwn/etcw/basic" target="_blank" rel="noopener">2003 年版目次转载（AnyFlip）</a>；案例转述：<a href="https://pulserevops.com/sales-book-summaries/bs0169" target="_blank" rel="noopener">PulseRevOps</a>、<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>；附会例：<a href="https://fastercapital.com/content/Purple-Cow--Standing-Out-in-a-Sea-of-Sameness--The-Purple-Cow-Approach.html" target="_blank" rel="noopener">FasterCapital</a>。</p>
-          </section>
+          
 
           <!-- ================= 6 批评 ================= -->
-          <section id="compare">
-            <div class="sec-head"><span class="sec-no">07</span><h2>同类与相关理论对比：引爆点与注意力经济</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">07</span>
+</section>
+<section id="comparison">
+<div class="sec-head"><span class="sec-no">08</span><h2>同类与相关理论对比：引爆点与注意力经济</h2></div>
+</div>
             <p class="sec-sub">定位、蓝海、颠覆式创新的对照在下一节；这里补齐此前缺的两条线——一条有硬互引证据，一条只有逻辑同构、无直接来源，必须分清。</p>
 
             <h3>紫牛 vs《引爆点》：同年平行，随后直接对话<sup class="tag tag-third">第三方</sup></h3>
@@ -661,10 +1099,14 @@
             </div>
             <div class="callout warn"><p class="c-title">一句流行判断，必须降格标注</p><p>「紫牛是注意力经济在营销产品层面的一个解法」——逻辑自洽、可作分析框架，但<strong>本轮定向检索未找到学界论文、财经媒体或 Davenport/Goldhaber 本人作过这一明确表述，也未找到 Godin 在原书中引用 Simon/Goldhaber/Davenport 的证据</strong>。故本页将其标为<strong>本页诠释</strong>，不写成「学界认为」。这与上一节 ideavirus ↔《引爆点》有硬互引形成对照：那条有证据，这条没有。弱二手书摘（如 PulseRevOps 称紫牛论证于 “an attention-scarce market”）不足以支撑共识说法。</p></div>
             <p class="src">来源：<a href="https://www.tandfonline.com/doi/full/10.1080/09515089.2025.2502428" target="_blank" rel="noopener">Philosophical Psychology 2025 综述（Tandfonline）</a>、<a href="https://firstmonday.org/ojs/index.php/fm/article/download/519/440?inline=1" target="_blank" rel="noopener">Goldhaber 1997 原文（First Monday）</a>、<a href="https://ubiquity.acm.org/article.cfm?id=376626" target="_blank" rel="noopener">Davenport &amp; Beck 第一章（ACM Ubiquity）</a>。</p>
-          </section>
+          
 
-          <section id="critique">
-            <div class="sec-head"><span class="sec-no">08</span><h2>批评、局限与辩护</h2></div>
+          
+            <div class="sec-head"><span class="sec-no">08</span>
+</section>
+<section id="critique">
+<div class="sec-head"><span class="sec-no">09</span><h2>批评、局限与辩护</h2></div>
+</div>
             <p class="sec-sub">紫牛最持久的弱点，和它最持久的影响，是同一件事：它重定义了营销的起点，却没给出可复制的路径。</p>
 
             <div class="crit-list">
@@ -695,10 +1137,14 @@
               </table>
             </div>
             <p class="src">来源：<a href="https://www.neboagency.com/blog/?p=917&amp;page=138" target="_blank" rel="noopener">Nebo Blog</a>；<a href="https://mduan-shortform.netlify.app/blue-ocean-strategy" target="_blank" rel="noopener">Shortform 蓝海指南</a>。本表为基于各理论公开概括的对照分析。</p>
-          </section>
+          
 <!-- ================= 7 中国与当下 ================= -->
-<section id="thoughtchain">
-<div class="sec-head"><span class="sec-no">09</span><h2>Godin 思想链：从紫牛到「最小可行受众」</h2></div>
+
+<div class="sec-head"><span class="sec-no">09</span>
+</section>
+<section id="godin-chain">
+<div class="sec-head"><span class="sec-no">10</span><h2>Godin 思想链：从紫牛到「最小可行受众」</h2></div>
+</div>
 <p class="sec-sub">六个节点，年份与出版社均已核实。每本只答一句：它为紫牛补了什么。中间的《All Marketers Are Liars》（2005）、《The Dip》（2007）等亦相关，但不在本链展开，以免时间线失焦。</p>
 <div class="timeline">
 <div class="tl-row"><div class="tl-year">1999</div><div class="tl-dot"></div><div class="tl-body"><b>《Permission Marketing》— 补前提</b><span>Simon &amp; Schuster，1999-05-06，ISBN 0-684-85636-0。先区分打扰式 vs 许可式营销——紫牛之所以必要，是因为打扰已失效、注意力只能被「挣得」；传播之后还要靠许可承接对话。</span></div></div>
@@ -709,10 +1155,14 @@
 <div class="tl-row"><div class="tl-year">2018</div><div class="tl-dot"></div><div class="tl-body"><b>《This Is Marketing》— 补受众定义与伦理</b><span>Portfolio/Penguin，2018-11-13，ISBN 978-0-52554-083-0。smallest viable audience 把「先攻小众」量化为「能养活你的最小群体，先极致服务他们」，并加上许可、同理与「people like us do things like this」——是对紫牛最系统的总修订。</span></div></div>
 </div>
 <p class="src">来源：补充研究 §4；出版社信息见 <a href="https://penguinrandomhouselibrary.com/author/?authorid=107366" target="_blank" rel="noopener">Penguin Random House 官方作者页</a>、<a href="https://www.simonandschuster.com/books/Permission-Marketing/Seth-Godin/A-Gift-for-Marketers/9780684836331" target="_blank" rel="noopener">Simon &amp; Schuster 官方页</a>、<a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">Godin 官网 Free Prize Inside 凝缩版 PDF</a>。</p>
-</section>
 
-<section id="china">
-<div class="sec-head"><span class="sec-no">10</span><h2>中国语境与当下</h2></div>
+
+
+<div class="sec-head"><span class="sec-no">10</span>
+</section>
+<section id="china-context">
+<div class="sec-head"><span class="sec-no">11</span><h2>中国语境与当下</h2></div>
+</div>
 <p class="sec-sub">从 2005 年的期刊导读，到山姆中国的内部经营原则，再到短视频时代的再检验。</p>
 
 <h3>中文译本：至少两个系统，不可混引<sup class="tag tag-third">第三方 · 图书馆目录/豆瓣/Google Books</sup></h3>
@@ -747,11 +1197,15 @@
 <p>紫牛在 2024–2026 年作为「产品与内容的设计原则」（先问是否值得被主动分享）依然成立且被广泛援引；作为「只要非凡就能自然扩散、无需分发与基本功」的完整增长理论，则从未成立——Godin 本人后续著作的补课（edgecraft、最小可行受众、许可资产）正是对这一点的默认修正。</p>
 </div>
 <p class="src">环境证据来源：<a href="https://pdf.hanspub.org/ecl_2318241.pdf" target="_blank" rel="noopener">唐儒雁《中小品牌 TikTok 跨境营销破局路径研究》，《电子商务评论》2026, 15(1)</a>；<a href="https://www.ebrun.com/20240723/554793.shtml" target="_blank" rel="noopener">亿邦动力，2024-07-23</a></p>
-</section>
+
 
 <!-- ================= 8 结论 ================= -->
-<section id="refcases">
-<div class="sec-head"><span class="sec-no">11</span><h2>实战案例印证 · REF</h2></div>
+
+<div class="sec-head"><span class="sec-no">11</span>
+</section>
+<section id="ref-cases">
+<div class="sec-head"><span class="sec-no">12</span><h2>实战案例印证 · REF</h2></div>
+</div>
 <p class="sec-sub">书外案例：用紫牛出版之后的真实品牌事后印证理论。三例与紫牛的关联均为分析者事后诠释——没有任何一例有证据表明创始人读过《紫牛》后照此执行。且三例都出现了褪色/被模仿，恰好印证原书自己说的「紫牛会减速、会被抄走」。</p>
 
 <div class="crit-list">
@@ -767,10 +1221,14 @@
 <tr><td><b>Glossier</b></td><td>粉色可晒包装＋社区共创产品</td><td>Into The Gloss 读者</td><td>读者 / Rep 大使</td><td>已褪色：2021 销售跌、2022 裁员、转批发</td></tr>
 </tbody></table></div>
 <p class="src">来源：<a href="https://alexandria.unisg.ch/entities/publication/642c25aa-8b5d-44a6-bf93-d881784a9681" target="_blank" rel="noopener">圣加仑大学案例条目</a>、<a href="https://www.icmrindia.org/case-study-details?casecode=MKTG459" target="_blank" rel="noopener">ICMR MKTG459</a>、<a href="https://edepot.wur.nl/557344" target="_blank" rel="noopener">Oatly Wageningen 案例（PDF）</a>、<a href="https://english.ckgsb.edu.cn/story/david-zhang-leads-oatly-oat-milk-to-success-in-the-chinese-market/" target="_blank" rel="noopener">长江商学院案例</a>、<a href="https://convosphere.com/how-social-listening-can-help-oatly-regain-its-prime-position/" target="_blank" rel="noopener">Convosphere</a>、<a href="https://retailwire.com/discussion/glossier-seeks-to-recapture-its-shine-after-a-tough-2021/" target="_blank" rel="noopener">RetailWire 转 BoF</a>。</p>
-</section>
 
-<section id="takeaways">
-<div class="sec-head"><span class="sec-no">12</span><h2>结论：5 条可操作要点</h2></div>
+
+
+<div class="sec-head"><span class="sec-no">12</span>
+</section>
+<section id="conclusion">
+<div class="sec-head"><span class="sec-no">13</span><h2>结论：5 条可操作要点</h2></div>
+</div>
 <p class="sec-sub">紫牛理论不是一套可复制的增长公式，而是一份宣言。它的持久影响在于重定义了营销的起点——从推广成品变为设计产品。以下 5 条是把宣言落成动作的提炼。</p>
 
 <ol class="principles">
@@ -803,11 +1261,15 @@
 </ul>
 </div>
 </div>
-</section>
+
 
 <!-- ================= 9 来源 ================= -->
+
+<div class="sec-head"><span class="sec-no">13</span>
+</section>
 <section id="sources">
-<div class="sec-head"><span class="sec-no">13</span><h2>来源与未核实项</h2></div>
+<div class="sec-head"><span class="sec-no">14</span><h2>来源与未核实项</h2></div>
+</div>
 
 <div class="open-q">
 <p class="c-title" style="font-weight:800;margin:0">未能核实（开放问题）</p>
@@ -874,40 +1336,97 @@
 <li>唐儒雁，TikTok 跨境营销破局路径研究，《电子商务评论》2026（仅作环境证据）— <a href="https://pdf.hanspub.org/ecl_2318241.pdf" target="_blank" rel="noopener">hanspub.org（PDF）</a></li>
 <li>亿邦动力，TikTok 打造爆品（2024-07-23）— <a href="https://www.ebrun.com/20240723/554793.shtml" target="_blank" rel="noopener">ebrun.com</a></li>
 </ul>
-</div>
-</section>
+
+
 
 <footer>
 <p>本页内容整理自 2026-11-23 完成的一项带来源的深度研究：重要事实均标注来源并区分三类材料；存疑与未能核实项已在第 06、13 节明示。头图插画为本页绘制，用于呈现原书开篇比喻，非原书配图。</p>
 </footer>
+</section>
+<footer>紫牛理论 · 学习看板 — Seth Godin《紫牛》全书拆解 14 节 ＋ 语音讲解 5 集，2026-11-28。</footer>
 </main>
 </div>
 </div>
-
 <script>
-(function () {
-var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
-var map = {};
-links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a;});
-var sections = Object.keys(map).map(function (id) { return document.getElementById(id);}).filter(Boolean);
-if (!('IntersectionObserver' in window) ||!sections.length) return;
-var obs = new IntersectionObserver(function (entries) {
-entries.forEach(function (e) {
-if (e.isIntersecting) {
-links.forEach(function (a) { a.classList.remove('active');});
-var link = map[e.target.id];
-if (link) link.classList.add('active');
-}
-});
-}, { rootMargin: '-12% 0px -70% 0px'});
-sections.forEach(function (s) { obs.observe(s);});
-})();
-</script>
-
+      (function () {
+        var layout = document.getElementById('layout');
+        var toggle = document.getElementById('tocToggle');
+        if (layout && toggle) {
+          var text = toggle.querySelector('.toc-toggle-text');
+          toggle.addEventListener('click', function () {
+            var collapsed = layout.classList.toggle('toc-collapsed');
+            var expanded = !collapsed;
+            toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
+            toggle.setAttribute('title', collapsed ? '展开目录' : '收起目录');
+            if (text) text.textContent = collapsed ? '展开目录' : '收起目录';
+          });
+        }
+      })();
+    </script>
+<script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        var current = null;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              if (current) current.classList.remove('active');
+              current = map[e.target.id];
+              if (current) current.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      })();
+    </script>
 <script>
 /* 让播放器在进入视口时就加载元数据，未播放也显示总时长（不再全场 0:00） */
 (function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
 document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
 </script>
+
+<style>
+.toc-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line,#d8d2c4);background:var(--surface,#fff);color:var(--ink,#1c2733);display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(15,30,50,.22);cursor:pointer;padding:0}
+.toc-fab svg{width:24px;height:24px}
+@media (max-width:880px){.toc-fab.show{display:flex}}
+.toc-sheet{position:fixed;inset:0;z-index:80;display:none}
+.toc-sheet.open{display:block}
+.toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48)}
+.toc-sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--surface,#fff);border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.toc-sheet .panel .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}
+.toc-sheet .panel .hd b{font-size:16px;color:var(--ink,#1c2733)}
+.toc-sheet .panel .x{border:1px solid var(--line,#d8d2c4);background:transparent;color:var(--ink,#1c2733);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sheet .panel a{display:block;padding:11px 4px;color:var(--ink,#1c2733);text-decoration:none;font-size:15.5px;border-bottom:1px solid var(--line,#e5e0d0)}
+.toc-sheet .panel a:last-child{border-bottom:none}
+</style>
+<button class="toc-fab" id="tocFab" type="button" aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
+<script>
+(function(){
+  var fab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
+  var nav=document.getElementById('tocNav');
+  if(nav){ nav.querySelectorAll('a').forEach(function(a){ var c=a.cloneNode(true); linksBox.appendChild(c); }); }
+  function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
+  fab.addEventListener('click',function(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); });
+  sheet.querySelector('.bk').addEventListener('click',close);
+  sheet.querySelector('.x').addEventListener('click',close);
+  linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  var sb=document.querySelector('.sidebar');
+  if(sb && 'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(es){ es.forEach(function(en){
+      if(en.isIntersecting){ seen=true; fab.classList.remove('show'); }
+      else if(seen && en.boundingClientRect.bottom<0){ fab.classList.add('show'); }
+      else { fab.classList.remove('show'); }
+    }); },{rootMargin:'-8px 0px 0px 0px'}).observe(sb);
+  } else { fab.classList.add('show'); }
+})();
+</script>
+
 </body>
 </html>

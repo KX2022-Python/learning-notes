@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>紫牛理论研究 · Purple Cow</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ee;
+        --surface: #fffdf8;
+        --surface-2: #f3ecdd;
+        --ink: #262019;
+        --ink-2: #5c5344;
+        --ink-3: #8a7d68;
+        --line: #ddd2bd;
+        --purple: #6d28a8;
+        --purple-deep: #4c1d95;
+        --purple-soft: #efe6f7;
+        --brown: #8a5a3b;
+        --brown-soft: #f0e3d3;
+        --good: #1e7a46;
+        --good-soft: #e2f2e7;
+        --warn: #9a6a00;
+        --warn-soft: #f7ecd2;
+        --bad: #b3352c;
+        --bad-soft: #f9e3e0;
+        --shadow: 0 1px 2px rgba(60, 45, 20, .06), 0 10px 28px -18px rgba(60, 45, 20, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171310;
+          --surface: #211b16;
+          --surface-2: #2a231c;
+          --ink: #ece4d4;
+          --ink-2: #b8ab94;
+          --ink-3: #8d8069;
+          --line: #3d342a;
+          --purple: #c39bf5;
+          --purple-deep: #d9c2fa;
+          --purple-soft: #33234a;
+          --brown: #c99a72;
+          --brown-soft: #3a2b1f;
+          --good: #7fd6a2;
+          --good-soft: #1d3527;
+          --warn: #e8c268;
+          --warn-soft: #3d3016;
+          --bad: #f0958a;
+          --bad-soft: #40201c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+      img, svg, video, iframe, audio { max-width: 100%; }
+      pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        width: 100%; max-width: 100%; overflow-x: clip;
+        overflow-wrap: break-word;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .serif { font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif; }
+      a { color: var(--purple); text-decoration: none; overflow-wrap: anywhere; }
+      a:hover { text-decoration: underline; }
+      p, li, td, th, h2, h3, h4, .tl-body, .ep-title { overflow-wrap: break-word; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+      .layout > * { min-width: 0; }
+      main { min-width: 0; max-width: 100%; }
+      section { min-width: 0; max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; letter-spacing: .14em; color: var(--purple);
+        font-weight: 700; text-transform: uppercase;
+      }
+      .hero-kicker::before { content: ""; width: 26px; height: 2px; background: var(--purple); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(38px, 7vw, 58px);
+        line-height: 1.15; font-weight: 900; margin: 14px 0 6px; letter-spacing: .01em;
+      }
+      .hero-en { font-size: clamp(15px, 2.6vw, 19px); color: var(--ink-2); font-style: italic; margin: 0 0 18px; }
+      .hero-def {
+        font-size: clamp(17px, 2.8vw, 20px); line-height: 1.7; max-width: 46em; margin: 0 0 22px;
+      }
+      .hero-def strong { color: var(--purple-deep); }
+      .hero-img {
+        width: 100%; height: auto; border-radius: 10px; display: block;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .hero-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 0; }
+      .factbar {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; margin: 26px 0 6px;
+      }
+      .factbar div { background: var(--surface); padding: 14px 16px; }
+      .factbar .k { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 2px; }
+      .factbar .v { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.45; }
+      .factbar .v small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+      @media (max-width: 640px) { .factbar { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 44px; margin-top: 40px; align-items: start; max-width: 100%; }
+      @media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+      nav.toc { position: sticky; top: 18px; }
+      @media (max-width: 880px) { nav.toc { position: static; margin-bottom: 10px; } }
+      /* 桌面端：页面滚动到目录区后，整块版面锁定在视口内——目录固定，右侧内容独立滚动 */
+      @media (min-width: 881px) {
+        .layout {
+          position: sticky; top: 0;
+          height: 100vh; height: 100dvh;
+          padding: 20px 0 24px;
+          align-items: stretch;
+        }
+        nav.toc { position: static; overflow-y: auto; min-height: 0; padding-right: 4px; }
+        .layout main {
+          overflow-y: auto; overflow-x: hidden; min-height: 0;
+          overscroll-behavior: contain; scroll-behavior: smooth;
+          padding-right: 10px;
+          scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+        }
+        .layout main::-webkit-scrollbar { width: 8px; }
+        .layout main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+        section { scroll-margin-top: 4px; }
+      }
+      @media (min-width: 881px) and (prefers-reduced-motion: reduce) {
+        .layout main { scroll-behavior: auto; }
+      }
+      nav.toc .toc-title { font-size: 12px; letter-spacing: .14em; color: var(--ink-3); margin: 0 0 8px; font-weight: 700; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      nav.toc li { margin: 2px 0; }
+      nav.toc a {
+        display: flex; gap: 9px; align-items: baseline; color: var(--ink-2);
+        font-size: 14.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.4; min-height: 36px;
+      }
+      nav.toc a::before {
+        counter-increment: toc; content: counter(toc, decimal-leading-zero);
+        font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none;
+      }
+      nav.toc a:hover { background: var(--surface-2); text-decoration: none; }
+      nav.toc a.active { background: var(--purple-soft); color: var(--purple-deep); font-weight: 700; }
+      nav.toc a.active::before { color: var(--purple); }
+
+      section { margin: 0 0 54px; scroll-margin-top: 16px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; }
+      .sec-no { font-size: 13px; font-weight: 700; color: var(--purple); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+      h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(24px, 4.4vw, 31px); font-weight: 900; margin: 0; line-height: 1.3; }
+      .sec-sub { color: var(--ink-2); margin: 4px 0 18px; font-size: 15px; }
+      h3 { font-size: 18px; font-weight: 800; margin: 26px 0 8px; line-height: 1.45; }
+      p { margin: 0 0 12px; }
+      .src { font-size: 12.5px; color: var(--ink-3); }
+      .src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+      sup.tag {
+        font-size: 10.5px; font-weight: 700; letter-spacing: .04em; vertical-align: super;
+        padding: 1px 5px; border-radius: 4px; margin-left: 3px; white-space: nowrap;
+      }
+      .tag-book { background: var(--purple-soft); color: var(--purple-deep); }
+      .tag-later { background: var(--brown-soft); color: var(--brown); }
+      .tag-third { background: var(--surface-2); color: var(--ink-2); }
+      @media (prefers-color-scheme: dark) { .tag-later { color: var(--brown); } }
+
+      .callout {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow);
+      }
+      .callout .c-title { font-weight: 800; margin: 0 0 6px; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--warn-soft); border-color: transparent; }
+      .callout.purple { background: var(--purple-soft); border-color: transparent; }
+      .bigquote {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; line-height: 1.55;
+        margin: 20px 0; padding-left: 18px; border-left: 4px solid var(--purple);
+      }
+      .bigquote .en { display: block; font-size: .72em; color: var(--ink-2); font-style: italic; font-weight: 400; margin-top: 4px; }
+
+      /* concept grid */
+      .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .concepts { grid-template-columns: 1fr; } }
+      .concept { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .concept .en-name { font-size: 12px; letter-spacing: .12em; color: var(--purple); font-weight: 700; text-transform: uppercase; }
+      .concept h4 { margin: 2px 0 6px; font-size: 17px; }
+      .concept p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+
+      /* vs strip */
+      .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 16px 0; }
+      @media (max-width: 640px) { .vs { grid-template-columns: 1fr; } .vs .vs-mid { justify-self: center; } }
+      .vs-card { border-radius: 10px; padding: 18px 20px; }
+      .vs-card.brown { background: var(--brown-soft); }
+      .vs-card.purp { background: var(--purple-soft); }
+      .vs-card h4 { margin: 0 0 6px; font-size: 18px; }
+      .vs-card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+      .vs-mid { align-self: center; font-weight: 900; font-style: italic; color: var(--ink-3); font-size: 15px; }
+
+      /* timeline */
+      .timeline { margin: 18px 0 6px; }
+      .tl-row { display: grid; grid-template-columns: 64px 18px 1fr; gap: 0 10px; }
+      .tl-year { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; padding: 3px 0 18px; font-size: 15px; }
+      .tl-dot { position: relative; display: flex; justify-content: center; }
+      .tl-dot::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 3px solid var(--brown); margin-top: 7px; z-index: 1; }
+      .tl-dot::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line); }
+      .tl-row:last-child .tl-dot::after { display: none; }
+      .tl-row.hl .tl-dot::before { border-color: var(--purple); background: var(--purple); }
+      .tl-row.hl .tl-year { color: var(--purple); }
+      .tl-body { padding: 2px 0 18px; }
+      .tl-body b { font-size: 15.5px; }
+      .tl-body span { display: block; color: var(--ink-2); font-size: 14px; }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; counter-reset: step; }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); position: relative; }
+      .step .n {
+        width: 30px; height: 30px; border-radius: 50%; background: var(--purple); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .step .n { color: #241533; } }
+      .step h4 { margin: 0 0 4px; font-size: 15.5px; }
+      .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+      ol.principles { margin: 10px 0; padding-left: 0; list-style: none; counter-reset: pr; }
+      ol.principles li { counter-increment: pr; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      ol.principles li:last-child { border-bottom: none; }
+      ol.principles li::before {
+        content: counter(pr); flex: none; width: 28px; height: 28px; border-radius: 8px;
+        background: var(--purple-soft); color: var(--purple-deep); font-weight: 800;
+        display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 3px;
+      }
+      ol.principles b { display: block; font-size: 16px; }
+      ol.principles span { color: var(--ink-2); font-size: 14.5px; }
+
+      /* tables */
+      .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; min-width: 0; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+      table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+      th, td { text-align: left; padding: 11px 14px; vertical-align: top; }
+      thead th { background: var(--surface-2); font-size: 13px; letter-spacing: .05em; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      td .sub { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+      .badge.ok { background: var(--good-soft); color: var(--good); }
+      .badge.mid { background: var(--warn-soft); color: var(--warn); }
+      .badge.q { background: var(--surface-2); color: var(--ink-2); }
+      .badge.no { background: var(--bad-soft); color: var(--bad); }
+
+      .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .fit { grid-template-columns: 1fr; } }
+      .fit-card { border-radius: 10px; padding: 18px 20px; }
+      .fit-card.yes { background: var(--good-soft); }
+      .fit-card.no { background: var(--bad-soft); }
+      .fit-card h4 { margin: 0 0 10px; font-size: 16.5px; }
+      .fit-card ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+      .fit-card li { margin: 6px 0; }
+
+      figure.chart { margin: 18px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 10px; box-shadow: var(--shadow); }
+      figure.chart figcaption { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+      figure.chart svg { width: 100%; height: auto; display: block; }
+
+      .crit-list { display: grid; gap: 12px; margin: 14px 0; }
+      .crit { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .crit h4 { margin: 0 0 4px; font-size: 16px; }
+      .crit p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      .open-q { background: var(--surface-2); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+      .open-q ul { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .open-q li { margin: 6px 0; }
+
+      .sysmap { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: stretch; margin: 16px 0; }
+      @media (max-width: 760px) { .sysmap { grid-template-columns: 1fr; } .sysmap .arr { transform: rotate(90deg); justify-self: center; } }
+      .sysmap .gear { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); text-align: center; }
+      .sysmap .gear b { display: block; font-size: 15px; }
+      .sysmap .gear span { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; display: block; }
+      .sysmap .gear .gno { font-size: 11px; letter-spacing: .1em; color: var(--purple); font-weight: 800; }
+      .sysmap .arr { align-self: center; color: var(--ink-3); font-weight: 900; }
+      .prop-note { font-size: 12.5px; color: var(--ink-3); }
+      /* ---------- Audio ---------- */
+      .audio-block { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 8px; margin: 0 0 54px; box-shadow: var(--shadow); }
+      .audio-block .ab-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 4px; }
+      .audio-block .ab-head h2 { font-size: clamp(21px, 3.8vw, 26px); }
+      .audio-block .ab-meta { color: var(--ink-2); font-size: 14.5px; margin: 0 0 14px; }
+      .ep { padding: 14px 0 16px; border-top: 1px dashed var(--line); }
+      .ep:first-of-type { border-top: none; padding-top: 4px; }
+      .ep-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+      .ep-no { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--purple-deep); background: var(--purple-soft); border-radius: 6px; padding: 2px 8px; }
+      .ep-title { font-weight: 800; font-size: 16px; line-height: 1.45; }
+      .ep-orig { font-size: 13px; color: var(--ink-3); }
+      .ep-dur { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ep { min-width: 0; max-width: 100%; }
+      .ep-top > * { min-width: 0; }
+      .ep-orig { overflow-wrap: break-word; }
+      .ep audio { width: 100%; max-width: 100%; min-width: 0; display: block; }
+      .sources { font-size: 13.5px; color: var(--ink-2); }
+      .sources h3 { font-size: 15px; margin: 20px 0 6px; color: var(--ink); }
+      .sources ul { margin: 0; padding-left: 20px; }
+      .sources li { margin: 5px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+      /* ---------- Mobile overflow hardening (≤880px only; desktop layout untouched) ---------- */
+      @media (max-width: 880px) {
+        html, body { overflow-x: clip; }
+        .wrap { padding: 0 16px 64px; }
+        .layout main, .layout nav.toc { min-width: 0; max-width: 100%; width: 100%; }
+        .factbar div, .concept, .callout, .crit, .step, .fit-card, .sysmap .gear,
+        .vs-card, .audio-block, figure.chart, .open-q { min-width: 0; max-width: 100%; }
+        .factbar .v { overflow-wrap: break-word; }
+        figure.chart { padding: 14px 12px 8px; }
+        figure.chart svg { max-width: 100%; }
+        .tl-row { grid-template-columns: 50px 16px minmax(0, 1fr); gap: 0 8px; }
+        .tl-body { min-width: 0; overflow-wrap: break-word; }
+        .tl-body span { overflow-wrap: break-word; }
+        ol.principles li > div { min-width: 0; }
+        .sec-head { flex-wrap: wrap; row-gap: 2px; }
+        .sec-head h2 { min-width: 0; }
+        .audio-block { padding: 16px 14px 4px; }
+        .ep-top { flex-wrap: wrap; }
+        .ep-orig { flex: 1 1 100%; order: 4; }
+        .ep-dur { margin-left: auto; }
+        .sources li, .src { overflow-wrap: anywhere; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding: 0 12px 56px; }
+        .audio-block { padding: 14px 12px 2px; }
+        .ep-title { font-size: 15.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="hero-kicker">营销理论研究 · Marketing Theory</span>
+        <h1>紫牛理论</h1>
+        <p class="hero-en">Purple Cow: Transform Your Business by Being Remarkable — Seth Godin, 2003</p>
+        <p class="hero-def">一句话定义：在注意力稀缺、广告失效的过剩市场里，把<strong>「值得被谈论」</strong>内建进产品本身，先俘获一小群痴迷的传播者、靠口碑扩散——而不是为普通产品买广告。</p>
+        <img class="hero-img" src="assets/hero-cows.png" alt="插画：法国乡间草地上一群棕色奶牛在低头吃草，其中一头紫色的牛抬起头直视观者" width="1920" height="1280" />
+        <p class="hero-cap">原书开篇的比喻：路边成群的棕牛看上二十分钟便视而不见；若其中有一头紫牛，你不可能不注意到它。（插画为本页绘制，非原书配图）</p>
+        <div class="factbar">
+          <div><p class="k">作者</p><p class="v">Seth Godin<small>前雅虎营销副总裁</small></p></div>
+          <div><p class="k">初版</p><p class="v">2003 年 · Portfolio<small>ISBN 1-59184-021-X</small></p></div>
+          <div><p class="k">新版</p><p class="v">2009 年 11 月 12 日<small>修订扩充版，224 页</small></p></div>
+          <div><p class="k">作者自评</p><p class="v">「那十年最畅销的营销书」<small>据 Seth's Blog 书目页</small></p></div>
+        </div>
+        <p class="src">出版信息来源：<a href="https://en.wikipedia.org/wiki/Purple_Cow:_Transform_Your_Business_by_Being_Remarkable" target="_blank" rel="noopener">Wikipedia 条目</a>、<a href="https://www.penguinrandomhouse.com/books/292254/purple-cow-new-edition-by-seth-godin/" target="_blank" rel="noopener">Penguin Random House 官方页</a>、<a href="https://seths.blog/books/" target="_blank" rel="noopener">Seth's Blog 书目页</a>。本页材料分三类标注：<sup class="tag tag-book">原书</sup> 2003 年初版观点；<sup class="tag tag-later">Godin 后续</sup> 作者后续著作/访谈的补充；<sup class="tag tag-third">第三方</sup> 书评、总结与批评。未核实到原书页码的引文一律作转述，不冒充逐字引文。</p>
+      </header>
+
+      <div class="layout">
+        <nav class="toc" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <ol>
+            <li><a href="#origin">起源与原意</a></li>
+            <li><a href="#definition">核心定义</a></li>
+            <li><a href="#framework">框架与关键概念</a></li>
+            <li><a href="#propositions">核心命题十条</a></li>
+            <li><a href="#practice">实践方法</a></li>
+            <li><a href="#cases">案例核实</a></li>
+            <li><a href="#compare">引爆点与注意力经济</a></li>
+            <li><a href="#critique">批评、局限与辩护</a></li>
+            <li><a href="#thoughtchain">Godin 思想链</a></li>
+            <li><a href="#china">中国语境与当下</a></li>
+            <li><a href="#refcases">实战案例印证 REF</a></li>
+            <li><a href="#takeaways">结论：5 条要点</a></li>
+            <li><a href="#sources">来源与未核实项</a></li>
+          </ol>
+        </nav>
+
+        <main>
+          <!-- ================= 语音讲解 ================= -->
+          <section id="audio" class="audio-block" aria-label="语音讲解">
+            <div class="ab-head"><span class="sec-no">🎧</span><h2>语音讲解 · 全 5 集（共约 84 分钟）</h2></div>
+            <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文。按 1 → 5 顺序收听，即可听完本页研究的全部内容；点击播放器即可播放，可暂停、可拖动进度。</p>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">总论与核心概念</span><span class="ep-orig">NotebookLM 原标题「安全即最大风险」</span><span class="ep-dur">13:39</span></div>
+              <audio controls preload="metadata" src="assets/ep1-foundations.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">核心命题十条与实践方法</span><span class="ep-orig">NotebookLM 原标题「紫牛理论十条生存法则」</span><span class="ep-dur">13:13</span></div>
+              <audio controls preload="metadata" src="assets/ep2-ten-propositions.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">案例篇：紫在哪里、靠什么传播、为何褪色</span><span class="ep-orig">NotebookLM 原标题「紫牛为何会褪色」</span><span class="ep-dur">20:15</span></div>
+              <audio controls preload="metadata" src="assets/ep3-cases.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">理论对比与批评辩护</span><span class="ep-orig">NotebookLM 原标题「紫牛真的管用吗」</span><span class="ep-dur">20:10</span></div>
+              <audio controls preload="metadata" src="assets/ep4-critique.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">思想链、中国语境与行动清单（收官）</span><span class="ep-orig">NotebookLM 原标题「紫牛其实是个半成品」</span><span class="ep-dur">16:29</span></div>
+              <audio controls preload="metadata" src="assets/ep5-legacy.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+          </section>
+
+          <!-- ================= 1 起源 ================= -->
+          <section id="origin">
+            <div class="sec-head"><span class="sec-no">01</span><h2>起源与原意</h2></div>
+            <p class="sec-sub">一本连自己的卖法都是紫牛的书。</p>
+
+            <h3>比喻从何而来<sup class="tag tag-book">原书</sup></h3>
+            <p>Godin 与家人在法国乡间驾车，起初被成群风景如画的奶牛吸引，约二十分钟后便因千篇一律而感到无聊、视而不见；但若其中有一头紫牛，则不可能不注意到。多个独立总结对这一开篇的转述一致。中文最早的系统介绍之一（《销售与管理》2005 年第 10 期「名家导读」）同样如此转述，并称作者为「美国营销专家、前雅虎营销副总裁」。</p>
+            <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary 全书总结</a>；<a href="https://www.fx361.com/page/2005/0429/29698438.shtml" target="_blank" rel="noopener">《销售与管理》2005 年第 10 期（参考网转载）</a></p>
+
+            <h3>本书自身的营销，就是一次紫牛实践<sup class="tag tag-third">第三方同期报道</sup></h3>
+            <p>最初的自出版版装在<strong>牛奶盒</strong>里出售、只收邮寄处理费；经《Fast Company》摘登向首批 5,000 人提供、4 天售罄；随后在其网站须至少买 12 本（60 美元）以促分享，15 天售出 5,000 本；此后才由 Penguin 出精装版。「前两年 23 次印刷、售出 15 万册以上」的说法见 Wikipedia 转述，未见出版社原始披露，引用时应注明为二手数字。</p>
+            <p class="src">来源：<a href="https://clickz.com/the-remarkable-milk-carton/84677/" target="_blank" rel="noopener">ClickZ《The Remarkable Milk Carton》, 2003-10-10</a></p>
+
+            <h3>它在批判什么：电视—工业复合体的死亡<sup class="tag tag-book">原书</sup></h3>
+            <p>Godin 提出「TV-industrial complex（电视—工业复合体）」：消费者需求、电视广告与企业把利润再投入更大广告/工厂之间的共生循环——找一个增长中的利基、建厂、买电视广告带动分发与销售、再把利润投入更多广告。他认为这一体系正在死亡。配套的还有三个时代框架：广告之前（靠口碑）→ 广告时代（繁荣＋大众媒体，广告驱动销售）→ 广告之后（口碑回归，且被网络放大）；以及「后消费消费者」——已经拥有几乎一切所需、想要的很少、且没有时间评估新产品的人。</p>
+            <div class="callout">
+              <p class="c-title">旧规则 vs 新规则（转述）</p>
+              <p>旧规则：创造安全、普通的产品，再配上伟大的营销。新规则：创造值得的目标人群会主动寻找的非凡产品。</p>
+            </div>
+            <div class="callout warn">
+              <p class="c-title">常见误读：紫牛是「第几个 P」？</p>
+              <p>原书开篇列出的传统 P 实际有<strong>八个</strong>：Product、Pricing、Promotion、Positioning、Publicity、Packaging、Pass-along、Permission，并明确说「有不止五个，每人有自己偏爱的五个」——它们只是「确保你做了工作」的清单，紫牛是他提出的新 P。把紫牛说成「第五个 P / 第六个 P」的文章是后人简化，不要当作原书表述。</p>
+            </div>
+            <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>。同期评价：《Publishers Weekly》2003-05-01 书评称其风格「有力而不羁」，建议「扎实而及时」，但也指其「炽烈但不完全连贯，有时像意识流独白」——见 <a href="https://www.publishersweekly.com/9781591840213" target="_blank" rel="noopener">Publishers Weekly</a>。</p>
+          </section>
+
+          <!-- ================= 2 定义 ================= -->
+          <section id="definition">
+            <div class="sec-head"><span class="sec-no">02</span><h2>核心定义</h2></div>
+            <p class="sec-sub">全书的支点是一个词义拆解：remark-able。</p>
+
+            <p class="bigquote">Remarkable = worth making a remark about<span class="en">值得被谈论、值得被提一句 —— 而非笼统的「优秀 / 卓越」</span></p>
+            <p>remark-able 是「可被 remark（评论、提及）」的。Godin 2012 年在博客中重申：十年前在《Purple Cow》中他主张平均产品无立足之地，remarkable 指「有人正在谈论它（someone is making a remark about）」。</p>
+            <p class="src">来源：<a href="https://seths.blog/author/seth-godin/page/541/" target="_blank" rel="noopener">Seth's Blog（2012 年重申）</a>；定义转述见 <a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a></p>
+
+            <div class="vs">
+              <div class="vs-card purp">
+                <h4>紫牛</h4>
+                <p>被内建了非凡性的产品/服务：值得注意、例外、有趣，人们会主动向别人提起它。</p>
+              </div>
+              <div class="vs-mid">vs</div>
+              <div class="vs-card brown">
+                <h4>棕牛</h4>
+                <p>无聊的产品。无聊即不可见（invisible）——不是做得差，而是根本没人注意到它存在。</p>
+              </div>
+            </div>
+
+            <h3>两个反直觉命题<sup class="tag tag-book">原书</sup></h3>
+            <p><strong>「非常好」= 平庸。</strong>原书专有章节题为「The Opposite of 'Remarkable'（remarkable 的反面）」。其论点是：remarkable 的反面不是「差」，而是「very good（非常好）」——仅仅达到预期的质量，不会超出预期到值得讨论，因此不可见。</p>
+            <p><strong>安全 = 风险（Safe is risky）。</strong>迎合所有人、避免批评、做委员会能通过的折中产品，看似安全，实则保证被忽略。恐惧批评是紫牛稀少的主因：人们从学校起就被训练去合群。原书相关章节包括「The Problem with the Cow」「The Problem with Compromise」。</p>
+            <p><strong>非凡必须内建，不能外贴。</strong>紫牛不是给成品加的营销功能或广告涂层——「built right in, or it's not there（要么内建，要么不存在）」。此句为出版社/有声书简介的概括性文案，非原书逐字页码引文。</p>
+            <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>；原书目录见 <a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-detail.pl?biblionumber=486157&amp;shelfbrowse_itemnumber=15207" target="_blank" rel="noopener">Alfaisal 大学图书馆 2009 年版目次</a>；文案见 <a href="https://www.audible.com/pd/Purple-Cow-Audiobook/B002V0QOJS" target="_blank" rel="noopener">Audible 书目页</a></p>
+          </section>
+
+          <!-- ================= 3 框架 ================= -->
+          <section id="framework">
+            <div class="sec-head"><span class="sec-no">03</span><h2>理论框架与关键概念</h2></div>
+            <p class="sec-sub">注意出处层级：edgecraft 与「最小可行受众」都不是原书术语，是 Godin 后来的补课。</p>
+
+            <div class="concepts">
+              <div class="concept">
+                <p class="en-name">Ideavirus</p>
+                <h4>观念病毒<sup class="tag tag-book">原书</sup></h4>
+                <p>观念像病毒一样人传人地扩散；「扩散的观念胜出（Ideas that spread, win）」是原书章节题。概念源头是前作《Unleashing the Ideavirus》（2000）。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">Sneezers</p>
+                <h4>传播者 /「喷嚏者」<sup class="tag tag-book">原书＋前作</sup></h4>
+                <p>会把新产品告诉同事朋友的人（分专家型等）。企业的任务是给他们传播的工具，而不是对着大众喊话。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">Otaku</p>
+                <h4>痴迷<sup class="tag tag-book">原书</sup></h4>
+                <p>日语词，指介于爱好与痴迷之间的强烈兴趣。有 otaku 的人群才会不辞辛苦地寻找、传播——如辣酱爱好者；书中称 Howard Schultz 对咖啡的 otaku 造就了星巴克体验。原书有「In Search of Otaku」专章。</p>
+              </div>
+              <div class="concept">
+                <p class="en-name">Permission</p>
+                <h4>许可营销的衔接<sup class="tag tag-book">前作＋原书</sup></h4>
+                <p>《Permission Marketing》（1999）反对打扰营销，主张获得许可后做被期待、个人化、相关的沟通。紫牛负责「先获得注意与许可」：原书「魔术循环」第一步即获得被第一头牛打动的人的许可，以便告知下一头牛。</p>
+              </div>
+            </div>
+
+            <h3>概念体系图：四个齿轮如何咬合</h3>
+            <p>把上面四个概念收成一张地图：紫牛不是单点创意，而是一台循环机器——产品先内建谈论点，痴迷者先接住，传播者把它扩散成观念病毒，许可再把一次注意沉淀为可复用的关系，利润回头再造下一头牛。这正是原书「魔术循环」（见第 05 节实践方法）的概念版。</p>
+            <div class="sysmap" role="img" aria-label="紫牛概念体系图：产品内建非凡性，经痴迷人群、传播者、观念病毒扩散，再由许可承接">
+              <div class="gear"><span class="gno">齿轮 1 · 产品</span><b>Remarkable 内建</b><span>谈论点在设计阶段造进产品，不是事后广告</span></div><div class="arr">→</div>
+              <div class="gear"><span class="gno">齿轮 2 · 人群</span><b>Otaku 痴迷者</b><span>先找有强烈痴迷的小众，他们愿意找、愿意试</span></div><div class="arr">→</div>
+              <div class="gear"><span class="gno">齿轮 3 · 传播</span><b>Sneezers → Ideavirus</b><span>传播者把观念像病毒一样人传人带出去</span></div><div class="arr">→</div>
+              <div class="gear"><span class="gno">齿轮 4 · 承接</span><b>Permission 许可</b><span>取得许可、沉淀直达关系，为下一头牛蓄客</span></div>
+            </div>
+            <p class="prop-note">读图要点：缺任何一齿都会卡住——只有谈论点没有痴迷人群，传不动；只有传播没有许可，热闹过后无资产；只有许可没有新紫牛，名单也会老化。</p>
+
+            <h3>扩散曲线：借来的框架，相反的用法<sup class="tag tag-book">原书借用</sup></h3>
+            <p>曲线源头是 Everett Rogers《Diffusion of Innovations》（1962）的采用者分类；Geoffrey Moore《Crossing the Chasm》（1991）在此之上提出早期采用者与早期大众之间存在「鸿沟（chasm）」。Godin 在原书中借用了这条曲线，但用法与 Moore 相反：Moore 讲如何跨越鸿沟进入主流，Godin 讲大众根本不会听你——应只瞄准曲线左端，靠 sneezers 把观念带过去，因为价值在于影响力而非人群规模。<strong>把「鸿沟」理论本身归于 Godin 是错误的。</strong>附带一提，Rogers 本人曾质疑「鸿沟」：他认为创新性是连续变量、相邻类别间无尖锐断裂。</p>
+
+            <figure class="chart">
+              <svg viewBox="0 0 720 314" role="img" aria-label="创新扩散曲线示意图：横轴为采用者五类人群，紫牛策略聚焦左端的创新者与早期采用者">
+                <!-- axes -->
+                <line x1="56" y1="252" x2="700" y2="252" stroke="var(--ink-3)" stroke-width="1.5"/>
+                <line x1="56" y1="252" x2="56" y2="30" stroke="var(--ink-3)" stroke-width="1.5"/>
+                <!-- segments -->
+                <path d="M56,252 L92,250 C104,246 112,232 122,196 L132,150 L150,252 Z" fill="var(--purple)" opacity="0.92"/>
+                <path d="M150,252 L168,120 C178,84 190,58 206,48 C224,58 236,84 248,120 L264,252 Z" fill="var(--purple)" opacity="0.55"/>
+                <path d="M264,252 L282,140 C300,58 330,26 372,24 C414,26 444,58 462,140 L480,252 Z" fill="var(--brown)" opacity="0.30"/>
+                <path d="M480,252 L496,120 C508,84 520,58 536,48 C554,58 566,84 576,120 L592,252 Z" fill="var(--brown)" opacity="0.30"/>
+                <path d="M592,252 L610,150 C620,196 628,232 640,246 L700,250 L700,252 Z" fill="var(--brown)" opacity="0.30"/>
+                <!-- chasm -->
+                <line x1="264" y1="252" x2="264" y2="96" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="264" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">鸿沟 chasm（Moore）</text>
+                <!-- godin zone -->
+                <rect x="62" y="282" width="196" height="4" rx="2" fill="var(--purple)"/>
+                <text x="160" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="var(--purple)">紫牛只打这一段：创新者＋早期采用者</text>
+                <!-- labels -->
+                <text x="118" y="138" text-anchor="middle" font-size="12.5" fill="var(--purple)" font-weight="700">2.5%</text>
+                <text x="207" y="240" text-anchor="middle" font-size="12.5" fill="var(--ink)" font-weight="700">13.5%</text>
+                <text x="372" y="240" text-anchor="middle" font-size="12.5" fill="var(--ink)">34%</text>
+                <text x="536" y="240" text-anchor="middle" font-size="12.5" fill="var(--ink)">34%</text>
+                <text x="646" y="240" text-anchor="middle" font-size="12.5" fill="var(--ink)">16%</text>
+                <text x="103" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">创新者</text>
+                <text x="207" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">早期采用者</text>
+                <text x="372" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">早期大众</text>
+                <text x="536" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">晚期大众</text>
+                <text x="646" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">落后者</text>
+                <text x="30" y="140" font-size="12.5" fill="var(--ink-3)" transform="rotate(-90 30 140)" text-anchor="middle">采用人数</text>
+              </svg>
+              <figcaption>创新扩散曲线（Rogers 1962 的采用者分类，比例为该分类的通行数值）。Godin 的策略：不向曲线中央的大众喊话，先压倒左端、靠 sneezers 扩散。鸿沟概念属 Moore（1991），非 Godin 原创。来源：<a href="https://en.wikipedia.org/wiki/Crossing_the_Chasm" target="_blank" rel="noopener">Wikipedia「Crossing the Chasm」</a>；借用关系见 <a href="https://pulserevops.com/sales-book-summaries/bs0169" target="_blank" rel="noopener">PulseRevOps 总结</a>。</figcaption>
+            </figure>
+
+            <h3>做小众而非大众<sup class="tag tag-book">原书</sup></h3>
+            <p>瞄准利基：利基中的 sneezers 更愿意听、更愿意说，且小市场中少数 sneezers 即可形成临界量。书末实践建议包括「想最小可能的市场并压倒它（think of the smallest conceivable market and overwhelm it）」。</p>
+
+            <div class="callout purple">
+              <p class="c-title">两个常被错记为「原书概念」的后续术语</p>
+              <p><strong>Edgecraft（边缘工艺）</strong><sup class="tag tag-later">Godin 后续</sup>：原书《The Process and the Plan》只说「走向边缘（Go for the edges）」。「Edgecraft」作为命名的方法——找一个已被证明能让（别的行业）产品非凡的边缘、并一路走到底——正式提出于续作《Free Prize Inside》（2004 年 5 月 10 日），与「软创新（soft innovation）/ 免费奖品（free prize）」配套。</p>
+              <p><strong>最小可行受众（smallest viable audience）</strong><sup class="tag tag-later">Godin 后续</sup>：正式出现在《This Is Marketing》（2018），是原书「小众优先」的系统化。Godin 在同期访谈中说：从最小可行受众开始，「也许 100 人或 1,000 人……一旦你承诺于这群人，你远更可能做出既非凡又有用的东西」。</p>
+              <p class="src">来源：<a href="https://www.fastcompany.com/74564/best-things-life-are-free" target="_blank" rel="noopener">Fast Company</a>、<a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">Free Prize Inside 精简版（作者官网）</a>、<a href="https://www.inc.com/leigh-buchanan/seth-godin-marketing-advice-this-is-marketing.html?cid=hmside1" target="_blank" rel="noopener">Inc. 访谈</a></p>
+            </div>
+          </section>
+          <!-- ================= 核心命题十条 ================= -->
+          <section id="propositions">
+            <div class="sec-head"><span class="sec-no">04</span><h2>核心命题十条 · 均为原书观点</h2></div>
+            <p class="sec-sub">只收 2003 年原书，不混入 edgecraft、部落、最小可行受众等后续著作的概念。每条标注原书章节依据；依据为原书目录（Open Library 所载 Portfolio 版）＋可检索原书文本交叉确认，未做纸质逐页核对。</p>
+            <ol class="principles">
+              <li><div><b>旧 P 不够，要加一个新 P：Purple Cow</b><span>——《Not Enough Ps / The New P》</span></div></li>
+              <li><div><b>Remarkable 是「值得被谈论」，其反面不是「差」，而是「非常好」</b><span>非常好＝可预期＝没人转述。——《The Opposite of “Remarkable”》</span></div></li>
+              <li><div><b>电视—工业复合体已死</b><span>靠买广告打扰大众、再用销量买更多广告的飞轮失效；出路是「停止广告，开始创新」。——《The Death of the TV-Industrial Complex / Why You Need the Purple Cow》</span></div></li>
+              <li><div><b>知名度不是目的</b><span>被看见 ≠ 被选择；大众营销者甚至「恨测量」，因为一测就露馅。——《Awareness Is Not the Point / Mass Marketers Hate to Measure》</span></div></li>
+              <li><div><b>能传播的创意获胜（ideas that spread, win）</b><span>成败在创意/产品能否在顾客之间自我扩散，而非触达量。——《Ideas That Spread, Win》</span></div></li>
+              <li><div><b>不要瞄准扩散曲线中段的大众</b><span>中段会忽视你；先找创新者/早期采用者中的 sneezers，让他们把 ideavirus 带给主流。——《Not All Customers Are the Same / Who’s Listening?》</span></div></li>
+              <li><div><b>去找 otaku</b><span>有 otaku 的消费者正是要找的 sneezers；先有细分市场，再造 remarkable 产品，顺序不可颠倒。——《In Search of Otaku》</span></div></li>
+              <li><div><b>妥协是敌人，安全是最危险的策略</b><span>为讨好所有人做的 compromise 会磨掉所有边缘；紫牛稀少主因是恐惧与求稳。——《The Problem with Compromise / The Problem with the Cow / The Will and the Way》</span></div></li>
+              <li><div><b>营销者从此是设计师</b><span>非凡性必须在设计阶段内建；效仿领先者也没用——其做法已被占用，复制即不再 remarkable。——《Marketers No Longer: Now We’re Designers / Follow the Leader》</span></div></li>
+              <li><div><b>没有计划，只有过程</b><span>不存在每次必成的公式；过程是「go for the edges」，并接受紫牛会减速、须把利润再投回创新。——《The Process and the Plan / Projections, Profits, and the Purple Cow》</span></div></li>
+            </ol>
+            <p class="src">补充注脚（不另占名额）：原书还给出 slogan 作为紫牛的「剧本」（《The Power of a Slogan》）、「卖人们正在买且正在谈论的东西」（《Sell What People Are Buying (and Talking About!)》）等操作提示。来源：补充研究 §5（2026-11-23），原书目录见 <a href="https://openlibrary.org/books/OL24754114M/Purple_cow" target="_blank" rel="noopener">Open Library</a>。</p>
+          </section>
+
+          <!-- ================= 5 实践 ================= -->
+          <section id="practice">
+            <div class="sec-head"><span class="sec-no">05</span><h2>实践方法</h2></div>
+            <p class="sec-sub">先泼冷水：原书自己承认没有公式。这既是它的诚实，也是后世批评「不可操作」的原书依据。</p>
+
+            <p class="bigquote">「有没有每次都能造出紫牛的万无一失之法？当然没有。没有计划。」<span class="en">"Of course not. There is no plan." — 《The Process and the Plan》（转述原书文本）</span></p>
+            <p>他给的是一个<strong>过程</strong>而非计划：走向边缘——描述你的各个 P（定价、包装等）的边缘在哪里、竞争对手在哪里，再测试哪条边缘最可能带来营销与财务结果。</p>
+            <p class="src">来源：<a href="https://www.sweetstudy.com/files/purple-cow-transform-your-business-by-being-remarkable-2003-pdf" target="_blank" rel="noopener">原书文本转载（非官方）</a></p>
+
+            <h3>从原书可提炼的原则（转述，非原书编号清单）</h3>
+            <ol class="principles">
+              <li><div><b>把广告的钱提前投进产品</b><span>把原本花在电视广告上的钱提前、更频繁地投入产品开发，让产品第一天就为「值得病毒传播」而设计。</span></div></li>
+              <li><div><b>只对左端说话，给传播者工具</b><span>只瞄准创新者/早期采用者与其中的 sneezers，不对着曲线中央的大众喊话；给 sneezers 易讲述、易展示的传播形式。</span></div></li>
+              <li><div><b>拒绝折中</b><span>委员会会把棱角磨成香草味产品；妥协是紫牛的敌人（compromise is the enemy）。</span></div></li>
+              <li><div><b>出格 ≠ 非凡；便宜也是懒策略</b><span>outrageous ≠ remarkable。靠「便宜」取胜同样懒，除非是量级跃迁式的便宜（如书中举 IKEA、Southwest Airlines）。</span></div></li>
+              <li><div><b>想最小市场并压倒它</b><span>若工厂抵制创新就外包；建立可直接触达忠实顾客的许可资产；对一切回避之事问「Why not?」</span></div></li>
+            </ol>
+            <p class="src">来源：<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>。原书另设有「Brainstorms」与「盐并不无聊——把牛带到工作中的另外八种方法」等章节提供头脑风暴式启发——是启发清单，不是验证过的操作手册。</p>
+
+            <h3>魔术循环（Magic Cycle）：紫牛的一生<sup class="tag tag-book">原书</sup></h3>
+            <div class="steps">
+              <div class="step"><div class="n">1</div><h4>获得许可</h4><p>获得被第一头牛打动的人的许可，以便向他们告知下一头牛。</p></div>
+              <div class="step"><div class="n">2</div><h4>武装传播者</h4><p>给 sneezers 工具与素材，让观念病毒扩散出去。</p></div>
+              <div class="step"><div class="n">3</div><h4>挤奶</h4><p>产品盈利后交给团队「挤奶（milk）」，并接受它滑向大宗商品。</p></div>
+              <div class="step"><div class="n">4</div><h4>再造一头</h4><p>把利润再投资，造下一头紫牛——因为这一头终将褪色。</p></div>
+            </div>
+
+            <h3>Godin 后来的两次补课<sup class="tag tag-later">Godin 后续</sup></h3>
+            <div class="timeline">
+              <div class="tl-row"><div class="tl-year">2004</div><div class="tl-dot"></div><div class="tl-body"><b>《Free Prize Inside》— edgecraft 与软创新</b><span>找成本远低于收益的「软创新」：产品核心利益之外的第二购买理由、第一谈论理由，把原书的「走向边缘」命名成了方法。</span></div></div>
+              <div class="tl-row"><div class="tl-year">2018</div><div class="tl-dot"></div><div class="tl-body"><b>《This Is Marketing》— 最小可行受众</b><span>smallest viable audience ＋ 先问「这是为谁、要带来什么改变」，把紫牛的人群原则操作化。</span></div></div>
+            </div>
+          </section>
+
+          <!-- ================= 5 案例 ================= -->
+          <section id="cases">
+            <div class="sec-head"><span class="sec-no">06</span><h2>经典案例核实</h2></div>
+            <p class="sec-sub">核实方法：以 2009 年版图书馆目录所列原书目次＋2003 年版目次转载为准——有独立「Case Study」专章者为原书案例；仅正文/图表列举者为原书提及；目次与同期书评均无、且时间上不可能者为后人附会。</p>
+
+            <div class="tbl-scroll">
+              <table>
+                <thead><tr><th style="width:22%">案例</th><th style="width:16%">核实结论</th><th>依据与说明</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Dutch Boy 油漆桶</b></td><td><span class="badge ok">原书案例研究</span></td><td>专章「How Dutch Boy Stirred Up the Paint Business」：油漆本身不变，把用了约百年的沉重圆金属罐（需螺丝刀撬开、难倒）换成方形塑料桶＋侧把手＋旋盖＋倒嘴，靠容器赢得货架与份额。</td></tr>
+                  <tr><td><b>Logitech 罗技</b></td><td><span class="badge ok">原书案例研究</span></td><td>专章「Case Study: Logitech」：鼠标等外设做得值得谈论。</td></tr>
+                  <tr><td><b>Krispy Kreme</b></td><td><span class="badge ok">原书案例研究</span></td><td>专章同名。</td></tr>
+                  <tr><td><b>Curad 创可贴</b></td><td><span class="badge ok">原书案例研究</span></td><td>专章同名：在绷带上印卡通人物挑战 Band-Aid，孩子成为传播者。</td></tr>
+                  <tr><td><b>Aeron Chair（Herman Miller）</b></td><td><span class="badge ok">原书案例研究</span></td><td>专章「The Aeron Chair」；1994 年以 750 美元推出、造型独特自带传播、入藏 MoMA（据 SuperSummary 转述）。</td></tr>
+                  <tr><td><b>其他专章案例</b></td><td><span class="badge ok">原书案例研究</span></td><td>Chip Conley 酒店、Lionel Poilâne 面包师、意大利屠夫、新款奇异果（Zespri）、Häagen-Dazs in Bronxville、Motorola 与 Nokia、McDonald's France、美国邮政、Schindler 电梯等。<span class="sub">注意：其中「What Should Tide Do?」「What Should Hallmark.com Do?」等是 Godin 的设想型建议，而非已发生的成功史，引用时须区分。</span></td></tr>
+                  <tr><td><b>JetBlue 捷蓝</b></td><td><span class="badge mid">原书提及</span></td><td>书中「紫牛产品」对照表列有 JetBlue、Starbucks、new Beetle、Linux、MP3 等；《Publishers Weekly》书评亦点名其引用 HBO、Starbucks、JetBlue。其紫牛点常被转述为低价＋皮座椅/座椅电视/单一舱位体验——此细节来自后世总结，原书具体措辞未逐页核实。</td></tr>
+                  <tr><td><b>Starbucks 星巴克（早期）</b></td><td><span class="badge mid">原书提及</span></td><td>对照表列名；并以 Howard Schultz 的咖啡 otaku 解释其体验。Godin 2003 年访谈称星巴克「不在营销上花时间，而在咖啡豆质量、店内灯光上花巨大时间，因为这些让门店 remarkable」（访谈转述）。</td></tr>
+                  <tr><td><b>Apple（泛指）</b></td><td><span class="badge mid">部分属实</span></td><td>2009 年新版出版社文案明确说书中故事包括 Apple；初版简介亦把 Apple 与 Starbucks、JetBlue、Dutch Boy 并列。故「原书提到 Apple」可成立。</td></tr>
+                  <tr><td><b>Apple iPod</b></td><td><span class="badge q">存疑</span></td><td>原书目次中没有 iPod/Apple 的案例专章；iPod 于 2001 年推出，时间上虽可能被正文提及，但未找到原书专章或同期书评佐证。网上大量「Godin 在书中以 iPod 为例」均出自无出处的二手/SEO 文章。结论：只能说「可能被提及」，不能说「原书经典案例」。</td></tr>
+                  <tr><td><b>Tesla、iPhone、Airbnb、Zappos</b></td><td><span class="badge no">后人附会</span></td><td>若称出自原书则不成立：iPhone 2007 年、Airbnb 2008 年才出现，Tesla Roadster 2008 年交付，均晚于 2003 年初版。它们只能算「后人用紫牛框架做的事后诠释」。Zappos 常被二手文列为原书案例，但目次无其专章，同样存疑。</td></tr>
+                  <tr><td><b>Oatly 燕麦奶</b></td><td><span class="badge no">非原书案例</span></td><td>36 氪神译局 2025-01-05 编译文称其为「一个经典的紫牛营销案例」——这是编译者的当代诠释，不是 Godin 原书内容。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="src">目次依据：<a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-detail.pl?biblionumber=486157&amp;shelfbrowse_itemnumber=15207" target="_blank" rel="noopener">Alfaisal 大学图书馆目次</a>、<a href="https://anyflip.com/xlwn/etcw/basic" target="_blank" rel="noopener">2003 年版目次转载（AnyFlip）</a>；案例转述：<a href="https://pulserevops.com/sales-book-summaries/bs0169" target="_blank" rel="noopener">PulseRevOps</a>、<a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">SuperSummary</a>；附会例：<a href="https://fastercapital.com/content/Purple-Cow--Standing-Out-in-a-Sea-of-Sameness--The-Purple-Cow-Approach.html" target="_blank" rel="noopener">FasterCapital</a>。</p>
+          </section>
+
+          <!-- ================= 6 批评 ================= -->
+          <section id="compare">
+            <div class="sec-head"><span class="sec-no">07</span><h2>同类与相关理论对比：引爆点与注意力经济</h2></div>
+            <p class="sec-sub">定位、蓝海、颠覆式创新的对照在下一节；这里补齐此前缺的两条线——一条有硬互引证据，一条只有逻辑同构、无直接来源，必须分清。</p>
+
+            <h3>紫牛 vs《引爆点》：同年平行，随后直接对话<sup class="tag tag-third">第三方</sup></h3>
+            <p><strong>谁先谁后：</strong>Gladwell《The Tipping Point》Little, Brown，2000 年 3 月初版（ISBN 0-316-31696-2），思想前身是其 1996 年《纽约客》同名文章；Godin 的《Unleashing the Ideavirus》免费电子书 2000 年发布（纸版 Hyperion 2001 年，ISBN 0-7868-8717-6，引用时须区分电子书与纸版年份）；《Purple Cow》正式版 2003 年。结论：不是单向师承，是同年平行发展、随后对话。</p>
+            <p><strong>互引是硬证据：</strong>Gladwell 亲自为《Unleashing the Ideavirus》作序，称把「想法像病毒一样传染」用于商业沟通是 powerful and practical advice；Godin 在该书 sneezers 一节明文归功：「Gladwell 称之为 Law of the Few，并把关键传播者分为 Connectors、Mavens、Salesmen」，并借 Paul Revere 与 William Dawes 之例说明 Revere 是 sneezer、Dawes 是孤行者。反向——Gladwell 在《引爆点》正文引用 Godin——<strong>未能核实</strong>，且时间上不可能引用 2000 年下半年的 ideavirus，不应声称。</p>
+            <div class="tbl-scroll"><table>
+              <thead><tr><th style="width:20%">维度</th><th style="width:34%">Gladwell《引爆点》(2000)</th><th style="width:28%">Godin：ideavirus → 紫牛</th><th>关系</th></tr></thead>
+              <tbody>
+                <tr><td><b>个别人物法则</b></td><td>少数人驱动流行，分三型：Connectors 跨圈层连接者、Mavens 信息专家、Salesmen 说服者</td><td>Sneezers 是更可能传播 ideavirus 的人总称，并直接采用 Gladwell 三分法解释</td><td><b>重叠最深</b>：sneezers ≈ 该法则的营销版；区别在 Gladwell 做类型学（谁在传），Godin 做投放策略（先找哪群人、在哪个 hive 里传）</td></tr>
+                <tr><td><b>附着力因素</b></td><td>信息/产品本身须 memorable，微小改动可大幅改变黏性</td><td>Remarkable 要求谈论点内建于产品本身（设计阶段），而非包装阶段</td><td>部分重叠、落点不同：stickiness 偏「信息如何呈现」，remarkable 偏「产品如何被造出来」——紫牛把附着力前移到产品层</td></tr>
+                <tr><td><b>环境威力法则</b></td><td>行为受情境细节支配（破窗、150 人法则等）</td><td>紫牛没有对应法则；最接近的是 hive、扩散曲线位置与先攻小众，那是受众选择，不是情境决定论</td><td><b>明显区别/缺位</b>：不要把 hive 硬等同于 Power of Context</td></tr>
+                <tr><td><b>分析对象</b></td><td>社会流行通论（犯罪、时尚、疾病皆可），偏事后解释</td><td>营销/产品，偏事前处方：企业如何主动制造可传播的产品</td><td>「解释 vs 处方」分工见于第三方总结；<b>学界正式二书对比论文未能核实</b></td></tr>
+              </tbody>
+            </table></div>
+            <p>共同祖先提醒：两人都借流行病学隐喻与 Rogers 扩散曲线传统，相似有相当部分来自共同来源，不能全记为互相借鉴。来源：<a href="https://en.wikipedia.org/wiki/The_Tipping_Point" target="_blank" rel="noopener">Wikipedia《The Tipping Point》书目</a>、<a href="https://www.litcharts.com/lit/the-tipping-point/summary" target="_blank" rel="noopener">LitCharts 三大法则总结</a>、<a href="https://web.stanford.edu/class/symbsys205/tipping_point.html" target="_blank" rel="noopener">斯坦福课程页</a>、<a href="https://www.hypebot.com/content/files/www-bardscrier-com/eBooks/ideavirusreadandshare.pdf" target="_blank" rel="noopener">《Unleashing the Ideavirus》全文（Gladwell 序）</a>。</p>
+
+            <h3>紫牛 vs 注意力经济：前提同构，层级不同<sup class="tag tag-third">第三方/学界</sup></h3>
+            <div class="timeline">
+              <div class="tl-row"><div class="tl-year">1971</div><div class="tl-dot"></div><div class="tl-body"><b>Herbert A. Simon：稀缺命题</b><span>《Designing Organizations for an Information-Rich World》：「a wealth of information creates a poverty of attention（信息的丰富造成注意力的贫乏）」。同行评审综述称几乎所有注意力经济论述都以此为出发点。Simon 是否铸造 “attention economy” 一词本身，各来源说法不一，本页只确认命题、不确认铸词。</span></div></div>
+              <div class="tl-row"><div class="tl-year">1997</div><div class="tl-dot"></div><div class="tl-body"><b>Michael H. Goldhaber：命名/推广</b><span>《The Attention Economy and the Net》，First Monday 2(4)，DOI 10.5210/fm.v2i4.519。《纽约时报》2021 年专文称其帮助 popularize 了该词。</span></div></div>
+              <div class="tl-row"><div class="tl-year">2001</div><div class="tl-dot"></div><div class="tl-body"><b>Davenport &amp; Beck：组织管理议程</b><span>《The Attention Economy》，Harvard Business School Press，ISBN 1-57851-441-X：「Today, attention is the real currency of businesses and individuals」，议程是如何获得并分配注意力。</span></div></div>
+              <div class="tl-row hl"><div class="tl-year">2003</div><div class="tl-dot"></div><div class="tl-body"><b>Godin 紫牛：产品层处方</b><span>原书《The Death of the TV-Industrial Complex》《Awareness Is Not the Point》等节论证：过载下消费者没时间、广告被回避，只能造值得被谈论的东西，让注意力自愿流过来。</span></div></div>
+            </div>
+            <div class="callout warn"><p class="c-title">一句流行判断，必须降格标注</p><p>「紫牛是注意力经济在营销产品层面的一个解法」——逻辑自洽、可作分析框架，但<strong>本轮定向检索未找到学界论文、财经媒体或 Davenport/Goldhaber 本人作过这一明确表述，也未找到 Godin 在原书中引用 Simon/Goldhaber/Davenport 的证据</strong>。故本页将其标为<strong>本页诠释</strong>，不写成「学界认为」。这与上一节 ideavirus ↔《引爆点》有硬互引形成对照：那条有证据，这条没有。弱二手书摘（如 PulseRevOps 称紫牛论证于 “an attention-scarce market”）不足以支撑共识说法。</p></div>
+            <p class="src">来源：<a href="https://www.tandfonline.com/doi/full/10.1080/09515089.2025.2502428" target="_blank" rel="noopener">Philosophical Psychology 2025 综述（Tandfonline）</a>、<a href="https://firstmonday.org/ojs/index.php/fm/article/download/519/440?inline=1" target="_blank" rel="noopener">Goldhaber 1997 原文（First Monday）</a>、<a href="https://ubiquity.acm.org/article.cfm?id=376626" target="_blank" rel="noopener">Davenport &amp; Beck 第一章（ACM Ubiquity）</a>。</p>
+          </section>
+
+          <section id="critique">
+            <div class="sec-head"><span class="sec-no">08</span><h2>批评、局限与辩护</h2></div>
+            <p class="sec-sub">紫牛最持久的弱点，和它最持久的影响，是同一件事：它重定义了营销的起点，却没给出可复制的路径。</p>
+
+            <div class="crit-list">
+              <div class="crit"><h4>1 · 宣言而非方法论</h4><p>2026 年面向销售者的总结直言此书是「manifesto, not a methodology（宣言而非方法论）……讲清了为什么要非凡，几乎没讲怎么做」，称这是其主要弱点，最好与可操作的定位类文本搭配读。这与 Godin 自承「there is no plan」互为印证。来源：<a href="https://pulserevops.com/sales-book-summaries/bs0169" target="_blank" rel="noopener">PulseRevOps</a></p></div>
+              <div class="crit"><h4>2 · 幸存者偏差</h4><p>一篇 2009 年书评明确指其落入管理类作者通病——「把随机结果解释成非随机，是典型的幸存者偏差：只学赢家，不计做同样事却失败的人」，并希望书中有同样多的失败案例；同时引 Godin 自承：回望时总能说「那当然会成功」。来源：<a href="https://churn-news.blogspot.com/2009/01/are-you-being-fooled-by-random-purple.html" target="_blank" rel="noopener">Are You Being Fooled by Random Purple Cows?（2009）</a></p></div>
+              <div class="crit"><h4>3 · 被注意到 ≠ 卖得掉</h4><p>Small Business Trends 系站点评论提出：remarkable 只带来注意，还需可信、能解决问题；「只求非凡会沦为为噱头而噱头（a stunt for stunt's sake）」，应追求「非凡地有用（remarkably useful）」。且当人人都紫，紫牛也会被看不见；最吸引人的紫牛最易被抄袭、回报递减。来源：<a href="https://smallbizclub.com/run-and-grow/innovation/seth-godin-was-wrong-the-trouble-with-remarkable/" target="_blank" rel="noopener">SmallBizClub</a></p></div>
+              <div class="crit"><h4>4 · 紫牛会褪色</h4><p>被模仿后即变回棕牛，必须不断造下一头——原书「魔术循环」与 Godin 自身论述已承认此点，批评者据此指出其不可持续的成本。</p></div>
+              <div class="crit"><h4>5 · 忽视基本功与分发——营销科学的反证</h4><p>Byron Sharp《How Brands Grow》（2010）基于 Ehrenberg-Bass 的实证规律主张：品牌增长主要靠渗透率、心理可得性与实体可得性（mental &amp; physical availability），靠「可辨识性（distinctiveness）而非差异化（differentiation）」，且增长来自轻度/非购买者而非一小群忠诚重度用户。这与紫牛的「小众痴迷者＋强差异」路径存在张力：对大众品类而言，只做紫牛而不做可得性与广泛触达，可能恰恰长不大。<strong>须注明：Sharp 并非在该书中逐条批驳 Godin，此为基于其框架的对照分析。</strong>来源：<a href="https://www.furtherance.com.au/papers/Series20_02_Evidence_Based_Marketing_BW.pdf" target="_blank" rel="noopener">Furtherance 证据型营销工作论文</a></p></div>
+              <div class="crit"><h4>6 · 连贯性</h4><p>见第 01 节：《Publishers Weekly》同期评价其「不完全连贯、像意识流独白」。</p></div>
+            </div>
+
+            <h3>辩护一侧：连辩护一起看<sup class="tag tag-book">原书</sup><sup class="tag tag-later">Godin 后续</sup></h3>
+            <p><strong>原书内部已预先回应。</strong>对「没有方法论/幸存者偏差」，Godin 在《The Process and the Plan》自己先说：有没有每次必成的万无一失之法？「Of course not. There is no plan.」并明说事后看「of course that worked」很容易。他给的是 process（go for the edges），不是 plan。批评博客《Are You Being Fooled by Random Purple Cows?》也承认并引用了这一段，但认为「承认了仍不够，应补失败案例」——这是目前能查到的批评—回应最完整对话样本，批评方为独立博客、非学界，强度须注明。</p>
+            <p><strong>对「只是噱头」：</strong>原书区分 remarkable 与 outrageous（《Do You Have to Be Outrageous to Be Remarkable?》），并以《The Problem with Cheap》等节限定：边缘必须有财务模型支撑，不是为怪而怪。后续「须 remarkably useful」之说，是对这一限定的重申而非反驳（提出该说的 Mirasee 文本身是批评文，引用时勿倒置立场）。</p>
+            <p><strong>后续补课即回应：</strong>补方法论 →《Free Prize Inside》（2004）给出 soft innovation＋edgecraft 流程＋champion 章程，且 Godin 在 Fast Company 同题文章中直接以读者三句抱怨开篇逐条作答，是最接近「直接回应批评」的 Godin 文章；补留存/组织 →《Permission Marketing》在先给承接、《Tribes》（2008）在后给领导；补受众/分发 →《This Is Marketing》（2018）用 smallest viable audience 把「先攻小众」变为可定义起点。<strong>但须诚实注明：Godin 体系始终把分发寄托于受众自传播，对付费渠道/零售分发的系统论述仍弱，「忽视分发」的批评并未被完全驳倒</strong>（见 REF 中 Glossier 教训）。</p>
+            <p><strong>未能核实：</strong>本轮未找到 Godin 以访谈/专文/博客逐条回应「幸存者偏差／忽视分发」的直接文本，不得虚构其「曾在某访谈中反驳」。支持者侧辩护多为二手总结，实质是降低文体预期——「紫牛是 manifesto 而非 methodology，目标读者更接近创始人而非 CMO」——与批评方形成文体之争，本页两边并陈、不裁决。</p>
+            <p class="src">来源：补充研究 §7；<a href="https://www.fastcompany.com/49509/best-things-life-are-free?partner=rss&amp%3Butm_source=rss&amp%3Butm_medium=feed&amp%3Butm_campaign=rss+fastcompany&amp%3Butm_content=rss" target="_blank" rel="noopener">Fast Company《The Best Things in Life Are Free》</a>、<a href="https://mirasee.com/blog/seth-godin-purple-cow/" target="_blank" rel="noopener">Mirasee 批评文</a>。</p>
+
+            <h3>与定位、蓝海、颠覆式创新的区别与重叠<sup class="tag tag-third">对照分析</sup></h3>
+            <div class="tbl-scroll">
+              <table>
+                <thead><tr><th style="width:20%">理论</th><th style="width:36%">重叠</th><th>区别</th></tr></thead>
+                <tbody>
+                  <tr><td><b>定位理论</b><span class="sub">Ries &amp; Trout, 1981</span></td><td>都反对同质化、都要在心智中与众不同。有第三方干脆称定位、紫牛、蓝海「说的是一回事：找到无人竞争的空间并占据心智」（Nebo 机构观点，非学术结论）。</td><td>定位的对象是<strong>心智中的位置/词语</strong>，产品可以不变、靠传播占位；紫牛的对象是<strong>产品本身</strong>，传播靠使用者口碑。定位偏传播策略，紫牛偏产品设计哲学。</td></tr>
+                  <tr><td><b>蓝海战略</b><span class="sub">Kim &amp; Mauborgne, 2005</span></td><td>都要摆脱血腥同质竞争；Shortform 在蓝海指南中直接注记紫牛是「另一种看待蓝海价值创新的方式」。</td><td>蓝海有系统的价值创新工具（剔除—减少—提升—创造、战略布局图），目标是<strong>开创新市场空间并同时降本增价值</strong>；紫牛无分析工具，可在原品类内只靠「值得谈论」取胜。时间上蓝海（2005）晚于紫牛（2003），不能说紫牛源于蓝海。</td></tr>
+                  <tr><td><b>颠覆式创新</b><span class="sub">Christensen, 1997</span></td><td>都重视被主流忽视的边缘/低端或小众起点。</td><td>颠覆讲<strong>技术/成本结构轨迹</strong>如何自下而上蚕食主流，有可检验的产业机制；紫牛讲<strong>注意力与谈论价值</strong>，与技术轨迹无关——紫牛可以是高价的（如 Aeron 椅），颠覆式产品初期则通常更差更便宜。二者不可混用。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="src">来源：<a href="https://www.neboagency.com/blog/?p=917&amp;page=138" target="_blank" rel="noopener">Nebo Blog</a>；<a href="https://mduan-shortform.netlify.app/blue-ocean-strategy" target="_blank" rel="noopener">Shortform 蓝海指南</a>。本表为基于各理论公开概括的对照分析。</p>
+          </section>
+<!-- ================= 7 中国与当下 ================= -->
+<section id="thoughtchain">
+<div class="sec-head"><span class="sec-no">09</span><h2>Godin 思想链：从紫牛到「最小可行受众」</h2></div>
+<p class="sec-sub">六个节点，年份与出版社均已核实。每本只答一句：它为紫牛补了什么。中间的《All Marketers Are Liars》（2005）、《The Dip》（2007）等亦相关，但不在本链展开，以免时间线失焦。</p>
+<div class="timeline">
+<div class="tl-row"><div class="tl-year">1999</div><div class="tl-dot"></div><div class="tl-body"><b>《Permission Marketing》— 补前提</b><span>Simon &amp; Schuster，1999-05-06，ISBN 0-684-85636-0。先区分打扰式 vs 许可式营销——紫牛之所以必要，是因为打扰已失效、注意力只能被「挣得」；传播之后还要靠许可承接对话。</span></div></div>
+<div class="tl-row"><div class="tl-year">2000</div><div class="tl-dot"></div><div class="tl-body"><b>《Unleashing the Ideavirus》— 补传播机制</b><span>电子书 Do You Zoom, Inc.（2000）；纸版 Hyperion（2001），ISBN 0-7868-8717-6；Gladwell 作序。给出 ideavirus、sneezers、hives——紫牛回答「造什么」，它回答「如何像病毒一样在顾客之间传」；紫牛中的 sneezers 直接源于此书。</span></div></div>
+<div class="tl-row hl"><div class="tl-year">2003</div><div class="tl-dot"></div><div class="tl-body"><b>《Purple Cow》— 本体</b><span>Portfolio，ISBN 1-59184-021-X（自出版 2002，Do You Zoom）。把营销前移到产品设计：remarkable 内建于产品，先攻有 otaku 的小众。</span></div></div>
+<div class="tl-row"><div class="tl-year">2004</div><div class="tl-dot"></div><div class="tl-body"><b>《Free Prize Inside!》— 补方法</b><span>Portfolio，2004-05-11，ISBN 1-59184-041-4；再版副题直接叫 How to Make a Purple Cow；《Forbes》2004 年度商业书。soft innovation＋edgecraft＋champion，正面回应「只有口号、没有做法」。</span></div></div>
+<div class="tl-row"><div class="tl-year">2008</div><div class="tl-dot"></div><div class="tl-body"><b>《Tribes》— 补组织与领导</b><span>Portfolio，2008-10-16，ISBN 978-1-59184-233-0。sneezers/hive 被组织化为 tribe，问题从「如何被传播」升级为「谁来领导这群人」——它是领导力书、不是产品书，勿把 tribe 倒灌进 2003 原书。</span></div></div>
+<div class="tl-row"><div class="tl-year">2018</div><div class="tl-dot"></div><div class="tl-body"><b>《This Is Marketing》— 补受众定义与伦理</b><span>Portfolio/Penguin，2018-11-13，ISBN 978-0-52554-083-0。smallest viable audience 把「先攻小众」量化为「能养活你的最小群体，先极致服务他们」，并加上许可、同理与「people like us do things like this」——是对紫牛最系统的总修订。</span></div></div>
+</div>
+<p class="src">来源：补充研究 §4；出版社信息见 <a href="https://penguinrandomhouselibrary.com/author/?authorid=107366" target="_blank" rel="noopener">Penguin Random House 官方作者页</a>、<a href="https://www.simonandschuster.com/books/Permission-Marketing/Seth-Godin/A-Gift-for-Marketers/9780684836331" target="_blank" rel="noopener">Simon &amp; Schuster 官方页</a>、<a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">Godin 官网 Free Prize Inside 凝缩版 PDF</a>。</p>
+</section>
+
+<section id="china">
+<div class="sec-head"><span class="sec-no">10</span><h2>中国语境与当下</h2></div>
+<p class="sec-sub">从 2005 年的期刊导读，到山姆中国的内部经营原则，再到短视频时代的再检验。</p>
+
+<h3>中文译本：至少两个系统，不可混引<sup class="tag tag-third">第三方 · 图书馆目录/豆瓣/Google Books</sup></h3>
+<p>简体与繁体并行、时间几乎重叠（繁体甚至更早），译者与 ISBN 均不同。引用中文译文时必须注明用的是哪一版——两版措辞不同，例如繁体版将 ideavirus 译作「創意病毒／熱迷疹」、sneezers 译作「噴嚏者」（据豆瓣所载繁体版内容简介转述，该页混排了简繁信息，须谨慎）。作者名中译亦不统一：简体作「赛斯·高汀」，繁体早期作「賽斯·高汀／高定」，图书馆目录有「作者改譯為高定」之注。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:18%">版本</th><th style="width:24%">书名</th><th>出版社 · 译者 · 年份 · ISBN</th></tr></thead>
+<tbody>
+<tr><td><b>简体初版</b></td><td>《紫牛》</td><td>中信出版社 · <b>施诺</b>译 · 2004-05 · ISBN-10 <b>7508601971</b><span class="sub">ISBN-13 9787508601977 仅见电商转录、未经出版社/图书馆目录二次确认，见未核实清单；定价 20.00 元据豆瓣。来源：豆瓣图书页</span></td></tr>
+<tr><td><b>简体新版</b></td><td>《紫牛（新版）：从默默无闻到与众不同》</td><td>中信出版社 · 施诺译（新版后记「新紫牛」由陈超译，见目录页注，未经中信官方页确认）· 2009-10 · <b>9787508616025</b> / 7508616022，296 页，定价 29.00 元<span class="sub">来源：Google Books 版本信息＋豆瓣标签页＋湖南大学图书馆 OPAC</span></td></tr>
+<tr><td><b>繁体初版</b></td><td>《紫牛：讓產品自己說故事》</td><td>商智文化（臺北），丛书 Business Point 28 · <b>梁曙娟</b>译 · 2003（民 92），世新馆藏作 2003.10 · <b>9867969596</b>，平装 NT$300<span class="sub">来源：世新大学、文藻外语大学图书馆目录</span></td></tr>
+<tr><td><b>繁体二版</b></td><td>同上</td><td>商智文化 · 梁曙娟译 · 2004（民 93），二版，282 面 · 同上；电子书作 9789867969590<span class="sub">来源：世新大学图书馆目录、Readmoo 书页</span></td></tr>
+</tbody></table></div>
+<p>附带一条：繁体还有续作单行本《紫牛2：免費力量大》（商智文化，2004，張美惠譯，ISBN 9867969790），实为《Free Prize Inside》中译——台湾市场把「如何做紫牛」当作「紫牛2」来卖，与思想链中「补方法论」正好对应。豆瓣同一书名下挂有 2004 版、2009 版及英文版等多个条目，引用豆瓣评分/评论须落到具体条目。</p>
+<p class="src">来源：<a href="https://book.douban.com/subject/1052642/blockquotes" target="_blank" rel="noopener">豆瓣《紫牛》书目页</a>、<a href="https://book.douban.com/subject/3575042/" target="_blank" rel="noopener">豆瓣 2009 版条目</a>、<a href="https://www.google.pl/books/edition/%E7%B4%AB%E7%89%9B/gUYpQwAACAAJ?hl=en&amp;sa=X&amp;ved=2ahUKEwiFiqmKoruXAxWXtYQIHQCWFn4QiqUDegQIDRAH" target="_blank" rel="noopener">Google Books 2009 版</a>、<a href="https://koha.shu.edu.tw/cgi-bin/koha/opac-detail.pl?biblionumber=148804&amp;shelfbrowse_itemnumber=323800" target="_blank" rel="noopener">世新大学图书馆目录</a>、<a href="https://libpac.wzu.edu.tw/record=b1136244" target="_blank" rel="noopener">文藻外语大学图书馆目录</a>、<a href="https://share.readmoo.com/book/235380" target="_blank" rel="noopener">Readmoo 繁体电子书页</a>。</p>
+
+<div class="timeline">
+<div class="tl-row"><div class="tl-year">2005</div><div class="tl-dot"></div><div class="tl-body"><b>中文系统介绍：《销售与管理》「名家导读」</b><span>导读认为紫牛对中国企业「有较强的针对性和现实意义」：当时相当多国内企业「以渠道和推广为中心，产品价值内涵及创意含量严重缺乏」，推广走「高举高打、撒大网捕鱼的老路」，并以国产手机短期增长后快速下滑为例。导读者另举「爱国者 U 盘、奇瑞 QQ 汽车」为国产紫牛之例——须注意，这是中文导读者的举例，不是 Godin 原书案例。来源：<a href="https://www.fx361.com/page/2005/0429/29698438.shtml" target="_blank" rel="noopener">参考网转载</a></span></div></div>
+<div class="tl-row"><div class="tl-year">近年</div><div class="tl-dot"></div><div class="tl-body"><b>山姆中国前总裁把紫牛列为经营原则（中欧国际工商学院报道）</b><span>山姆会员店中国区前总裁 Andrew Miles（2012–2025 年执掌山姆中国）在 Global EMBA 分享中，把「紫牛（Purple Cow）——源自 Seth Godin 的理念」列为其图标化沟通原则之一：见过普通奶牛后再见只会乏味，紫牛则会让人「驻足围观、拍照分享」，企业须让顾客主动向朋友推荐，「口碑传播的力量远超任何品牌营销」。这是紫牛作为内部经营原则（而非广告口号）在中国大型零售企业被公开援引的一个可核查实例。原报道页面未标注活动年份，仅记「4 月 14 日」，本页不擅自断定年份。来源：<a href="https://cn.ceibs.edu/media/news/gemba/26999" target="_blank" rel="noopener">CEIBS 报道</a></span></div></div>
+<div class="tl-row"><div class="tl-year">2025</div><div class="tl-dot"></div><div class="tl-body"><b>36 氪神译局编译文《「紫牛」营销术》</b><span>把紫牛概括为「创造独特、令人难忘且大胆的产品（或品牌）……吸引注意力并推动有机的口碑宣传」，并以 Oatly 为当代案例（见第 06 节核实表）。这反映中文自媒体的通行讲法：把紫牛简化为「差异化＋敢大胆＋口碑」，原书的 sneezers / otaku / 扩散曲线等机制多被省略。来源：<a href="https://36kr.com/p/3091667207452808" target="_blank" rel="noopener">36 氪，2025-01-05</a>（编译/二手）</span></div></div>
+</div>
+
+<div class="callout warn">
+<p class="c-title">中文网络引用警示</p>
+<p>中文网络上存在大量低质量「Godin 深度解析」类 SEO 页面，杜撰如「零许可营销」等 Godin 从未提出的概念并编造数据。本页未采用此类来源；在中文语境引用「Godin 提出……」时，应回溯英文原书/作者官网核对。</p>
+</div>
+
+<h3>在短视频 / 社交媒体 / 品牌出海时代，还成立吗？</h3>
+<p><strong>更成立的一面。</strong>算法推荐＋内容裂变使「值得被谈论」可被机器放大，sneezers 在今天有了制度化形态（达人/KOC/早期种子用户）。一项 2026 年发表的 TikTok 跨境研究（非紫牛研究，仅作环境证据）指出，TikTok 的「算法推荐＋内容裂变」打破传统流量垄断、为中小品牌提供低成本触达，差异化产品设计可提升毛利与溢价；亿邦动力 2024-07-23 的 TikTok 卖家报道亦强调达人合作与产品差异化。</p>
+<p><strong>被修正的一面。</strong>① 短视频时代人人都在做「紫牛式」钩子，正印证第 08 节的批评——紫色泛滥即变棕，注意力半衰期以天计，原书「挤奶后再造下一头」的循环被压缩到极限；② 平台流量可买、可投流，TV-industrial complex 并未死亡，而是变形为「信息流—工业复合体」，Godin「停止广告」的口号在实操中很少被字面执行，紫牛更多与投放/达人分发组合使用；③ 按 Sharp 的可得性框架，出海品牌最终仍拼渠道覆盖、履约与复购基本功，单靠一次爆红（紫牛时刻）不构成品牌资产。以上 ②③ 为基于第 08 节来源的分析判断，非某单一来源的原话。</p>
+<div class="callout purple">
+<p class="c-title">结论性判断</p>
+<p>紫牛在 2024–2026 年作为「产品与内容的设计原则」（先问是否值得被主动分享）依然成立且被广泛援引；作为「只要非凡就能自然扩散、无需分发与基本功」的完整增长理论，则从未成立——Godin 本人后续著作的补课（edgecraft、最小可行受众、许可资产）正是对这一点的默认修正。</p>
+</div>
+<p class="src">环境证据来源：<a href="https://pdf.hanspub.org/ecl_2318241.pdf" target="_blank" rel="noopener">唐儒雁《中小品牌 TikTok 跨境营销破局路径研究》，《电子商务评论》2026, 15(1)</a>；<a href="https://www.ebrun.com/20240723/554793.shtml" target="_blank" rel="noopener">亿邦动力，2024-07-23</a></p>
+</section>
+
+<!-- ================= 8 结论 ================= -->
+<section id="refcases">
+<div class="sec-head"><span class="sec-no">11</span><h2>实战案例印证 · REF</h2></div>
+<p class="sec-sub">书外案例：用紫牛出版之后的真实品牌事后印证理论。三例与紫牛的关联均为分析者事后诠释——没有任何一例有证据表明创始人读过《紫牛》后照此执行。且三例都出现了褪色/被模仿，恰好印证原书自己说的「紫牛会减速、会被抄走」。</p>
+
+<div class="crit-list">
+<div class="crit"><h4>Liquid Death（罐装水，美国，2019 年正式上市）<sup class="tag tag-third">第三方/学界案例 + 事后诠释</sup></h4><p><b>紫在哪里：</b>最同质化的品类（水）装进高罐啤酒式铝罐，配骷髅视觉与「Murder Your Thirst」口号，产品/包装本身即谈论点；以 #DeathToPlastic＋可回收铝罐立环保人设。ICMR 案例载其 2022 年销售额约 1.3 亿美元、覆盖约 9 万家门店。<b>传播机制：</b>先攻 punk rock／直缘（straight edge）亚文化人群（创始人观察到乐手在台上喝水）这一高 otaku 小众，再靠讽刺广告、社交内容与粉丝纹身换终身供水等可转述事件扩散——结构上正是「小众痴迷人群 → sneezers → 大众渠道」。<b>褪色/被模仿：</b>案例作者已把「能否持续势头、竞争加剧、盈利能力」列为待解问题，模式护城河不在水本身、复制门槛低；<b>截至本轮检索，未核实到其增长见顶/衰退的权威财报证据，不写其已褪色，只记风险已被提出。</b>来源：圣加仑大学案例（Schögel &amp; Grellmann，2024/2025）、ICMR 案例 MKTG459。</p></div>
+<div class="crit"><h4>Oatly（燕麦奶，瑞典；2012 改版、2016 进美国）<sup class="tag tag-third">第三方/学界案例 + 事后诠释</sup></h4><p><b>紫在哪里：</b>2012 年后把包装变成宣言——满版怪话、「It’s like milk but made for humans」、CEO 难听地唱歌的低成本广告（后登 2021 超级碗），在道歉式植物奶品类里以「怪」取胜。<b>传播机制：</b>教科书式先攻小众：美国/中国均先攻精品咖啡馆 barista（Intelligentsia 为美国首发伙伴；中国「三个一」：一座城上海、一个市场咖啡、一款产品 Barista Edition），barista 作质量守门人/sneezer，制造缺货与好奇后再进零售与星巴克——长江商学院案例载 2018 年底其 Barista 版在中国一度库存耗尽、价格飞涨。<b>褪色/被模仿：已明显褪色</b>——2020 年引入 Blackstone 投资引发核心粉丝「卖灵魂」抵制与信任危机；品类随后被星巴克自有供给、各大乳企与零售自有品牌模仿，Oatly 从品类创造者变为众多选项之一。注：本例同时出现在第 06 节——36 氪编译文称其为「经典紫牛案例」是编译者当代诠释，此处则以同行评审/商学院案例为据作 REF 印证，两处口径不同、勿混。来源：Wageningen 大学同行评审案例（IFAMR，2021）、长江商学院中国市场案例、Convosphere 社会聆听分析。</p></div>
+<div class="crit"><h4>Glossier（美妆 DTC，美国，2014）<sup class="tag tag-third">第三方/学界案例 + 事后诠释</sup></h4><p><b>紫在哪里：</b>产品未先行、社区先行——博客 Into The Gloss（2010）先聚起痴迷美妆的读者，粉色泡泡袋包装、极简「dewy」美学与产品本身（Boy Brow、Milky Jelly Cleanser 源于读者反馈）都为「被拍照、被谈论」而设计。创始人曾称约 90% 收入来自 peer-to-peer 推荐——<b>此为创始人自述、非第三方审计，引用须注明</b>。<b>传播机制：</b>读者即 sneezers：评论区共创产品 → 用户自发帖传播 → 官方 Rep 大使计划把口碑制度化。<b>褪色/被模仿：已褪色且打法被全行业抄走</b>——BoF 报道其美国销售额 2021 年跌约 26%，粉色美学变陈旧、「包容」叙事成行业标配；2022 年裁员 80+ 人（约 1/3 员工）、创始人 Emily Weiss 卸任 CEO，随后放弃 DTC-only、进驻 Sephora 批发——反证只靠口碑、忽视分发，紫牛也会失速。来源：Harvard Business School 案例（2017）、Forbes/Fast Company 报道、Business of Fashion 经 RetailWire 转述。</p></div>
+</div>
+<div class="tbl-scroll"><table>
+<thead><tr><th>案例</th><th>紫（内建谈论点）</th><th>先攻小众</th><th>传播者</th><th>褪色/被模仿</th></tr></thead>
+<tbody>
+<tr><td><b>Liquid Death</b></td><td>啤酒式罐＋骷髅＋「谋杀你的渴」</td><td>punk/直缘音乐人群</td><td>亚文化粉丝、社交内容</td><td>风险已被案例作者提出；衰退未核实</td></tr>
+<tr><td><b>Oatly</b></td><td>宣言式包装＋挑衅广告</td><td>精品咖啡馆 barista</td><td>barista → 咖啡客 → 零售</td><td>已褪色：Blackstone 信任危机＋品类模仿</td></tr>
+<tr><td><b>Glossier</b></td><td>粉色可晒包装＋社区共创产品</td><td>Into The Gloss 读者</td><td>读者 / Rep 大使</td><td>已褪色：2021 销售跌、2022 裁员、转批发</td></tr>
+</tbody></table></div>
+<p class="src">来源：<a href="https://alexandria.unisg.ch/entities/publication/642c25aa-8b5d-44a6-bf93-d881784a9681" target="_blank" rel="noopener">圣加仑大学案例条目</a>、<a href="https://www.icmrindia.org/case-study-details?casecode=MKTG459" target="_blank" rel="noopener">ICMR MKTG459</a>、<a href="https://edepot.wur.nl/557344" target="_blank" rel="noopener">Oatly Wageningen 案例（PDF）</a>、<a href="https://english.ckgsb.edu.cn/story/david-zhang-leads-oatly-oat-milk-to-success-in-the-chinese-market/" target="_blank" rel="noopener">长江商学院案例</a>、<a href="https://convosphere.com/how-social-listening-can-help-oatly-regain-its-prime-position/" target="_blank" rel="noopener">Convosphere</a>、<a href="https://retailwire.com/discussion/glossier-seeks-to-recapture-its-shine-after-a-tough-2021/" target="_blank" rel="noopener">RetailWire 转 BoF</a>。</p>
+</section>
+
+<section id="takeaways">
+<div class="sec-head"><span class="sec-no">12</span><h2>结论：5 条可操作要点</h2></div>
+<p class="sec-sub">紫牛理论不是一套可复制的增长公式，而是一份宣言。它的持久影响在于重定义了营销的起点——从推广成品变为设计产品。以下 5 条是把宣言落成动作的提炼。</p>
+
+<ol class="principles">
+<li><div><b>先过「转述测试」</b><span>让目标用户用一句话向朋友描述你——说不出独特之处，就是棕牛。先改产品/体验/包装，别先加广告预算。</span></div></li>
+<li><div><b>选一条边缘走到底</b><span>列出价格、包装、服务、速度、规格、渠道等各维度的「边缘」与竞品位置，只选一条推到极致，拒绝委员会折中。（edgecraft 为 2004 年后续命名）</span></div></li>
+<li><div><b>只瞄准最小人群＋sneezers</b><span>先定义能养活你的最小可行受众与其中有 otaku 的传播者，压倒性地服务他们，并给他们易传播的工具/素材。（术语为 2018 年后续系统化）</span></div></li>
+<li><div><b>把传播设计进使用过程</b><span>让产品在使用、开箱、交付的那一刻自带可拍照、可讲述的瞬间（Dutch Boy 式「改容器不改油漆」即此理），并在被打动时取得许可、沉淀可直达的私域/订阅资产。</span></div></li>
+<li><div><b>预设褪色，准备下一头</b><span>上线即监测模仿与谈论度衰减，盈利期「挤奶」但把利润再投下一代非凡点；同时守住可用性、质量与履约——非凡必须「非凡地有用」，噱头不算紫牛。</span></div></li>
+</ol>
+
+<div class="fit">
+<div class="fit-card yes">
+<h4>适用场景</h4>
+<ul>
+<li>新品类/新品牌冷启动，广告预算远小于头部竞品</li>
+<li>品类同质化严重、用户乐于分享的消费品/内容/生活方式产品</li>
+<li>有明确痴迷亚文化（otaku 人群）的利基市场，可小众起盘</li>
+<li>产品/体验/包装有一条可低成本推到极致的边缘</li>
+<li>创始人/团队能承受被批评、被一部分人讨厌</li>
+</ul>
+</div>
+<div class="fit-card no">
+<h4>不适用 / 慎用</h4>
+<ul>
+<li>强监管、强信任品类（药品、金融、婴幼儿安全等）：出格与极端化的合规与信任成本极高</li>
+<li>以渠道覆盖、价格与履约决定胜负的大宗/标品生意：应优先 Sharp 式可得性与基本功</li>
+<li>目标就是大众渗透率的成熟大品牌主业：紫牛适合做子品牌/新品线，不适合替代广泛触达</li>
+<li>产品基本功（质量、交付、售后）未过关时：紫牛只会加速差评扩散</li>
+<li>组织文化不容失败、凡事委员会共识：机制上造不出紫牛（原书自承障碍在「will」不在创意）</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================= 9 来源 ================= -->
+<section id="sources">
+<div class="sec-head"><span class="sec-no">13</span><h2>来源与未核实项</h2></div>
+
+<div class="open-q">
+<p class="c-title" style="font-weight:800;margin:0">未能核实（开放问题）</p>
+<ul>
+<li><b>原书逐字引文与页码</b>：未获得合法的原书全文逐页核对，仅通过图书馆目录、出版社文案与非官方全文转载核对目次与个别段落；本页所有「引文式」表述均已降为转述。</li>
+<li><b>「前两年售出 15 万册 / 23 次印刷」</b>：仅见 Wikipedia 二手转述，未见出版社原始披露。</li>
+<li><b>iPod 是否在原书正文中被提及</b>：目次无专章，未能证实亦未能完全证伪，正文提及与否存疑。</li>
+<li><b>CEIBS 山姆分享活动的具体年份</b>：页面仅记「4 月 14 日」与 Miles 任期（2012–2025），未标注年份。</li>
+<li><b>中国学者对紫牛的学术论文级解读</b>：检索到的中文材料以期刊导读（2005）、商学院活动报道与自媒体编译为主，未找到可核查的中文学术专论；本页未编造学者观点。</li>
+<li><b>「紫牛是注意力经济在产品层面的解法」无直接第三方/学界来源</b>：仅有弱二手书摘相近措辞；Godin 原书是否引用 Simon/Goldhaber/Davenport，未见证据（第 07 节）。</li>
+<li><b>学界对《引爆点》vs 紫牛的正式对比研究</b>：未检索到同行评审的二书对比论文；现有对比多为课程讲义、书摘站与博客。</li>
+<li><b>Gladwell 在《引爆点》书内引用 Godin</b>：未核实；互引证据只有 Gladwell 为 ideavirus 作序＋Godin 正文归功。</li>
+<li><b>Godin 直接回应幸存者偏差批评的访谈/专文</b>：未找到；其回应方式为原书预先声明＋后续著作补课＋Fast Company 答读者抱怨（第 08 节）。</li>
+<li><b>简体 2004 初版 ISBN-13 与 2009 新版「陈超译后记」</b>：ISBN-13 仅见电商转录；后记译者仅见转载目录页，均未经出版社/图书馆目录二次确认（第 10 节）。</li>
+<li><b>Liquid Death 是否已增长见顶/衰退</b>：无权威财报/财经媒体证据，只记案例作者提出的风险，不作衰退断言（第 11 节）。</li>
+<li><b>Glossier「90% 收入来自口碑」</b>：创始人自述、非审计数据（第 11 节）。<b>Simon 是否铸造 “attention economy” 一词</b>：来源说法不一，只确认其 1971 命题（第 07 节）。</li>
+</ul>
+</div>
+
+<div class="sources">
+<h3>原书与一手 / 出版社</h3>
+<ul>
+<li>Penguin Random House, Purple Cow New Edition 官方页 — <a href="https://www.penguinrandomhouse.com/books/292254/purple-cow-new-edition-by-seth-godin/" target="_blank" rel="noopener">penguinrandomhouse.com</a></li>
+<li>Seth's Blog 书目页 — <a href="https://seths.blog/books/" target="_blank" rel="noopener">seths.blog/books/</a></li>
+<li>Seth's Blog 2003 年存档与访谈转载 — <a href="https://seths.blog/2003/03/" target="_blank" rel="noopener">seths.blog/2003/03/</a>；<a href="https://seths.blog/2003/06/marketers_are_l/" target="_blank" rel="noopener">2003 年 Brand Equity 访谈转载</a></li>
+<li>Seth Godin, Free Prize Inside 精简版 — <a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">seths.blog PDF</a></li>
+<li>Alfaisal 大学图书馆 2009 年版目次 — <a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-detail.pl?biblionumber=486157&amp;shelfbrowse_itemnumber=15207" target="_blank" rel="noopener">libkoha.alfaisal.edu</a></li>
+<li>2003 年版目次与正文非官方转载 — <a href="https://anyflip.com/xlwn/etcw/basic" target="_blank" rel="noopener">AnyFlip</a>；<a href="https://www.sweetstudy.com/files/purple-cow-transform-your-business-by-being-remarkable-2003-pdf" target="_blank" rel="noopener">SweetStudy</a></li>
+</ul>
+<h3>二手总结与同期报道 / 书评</h3>
+<ul>
+<li>SuperSummary, Purple Cow Summary — <a href="https://www.supersummary.com/purple-cow/summary/" target="_blank" rel="noopener">supersummary.com</a></li>
+<li>Publishers Weekly 书评（2003-05-01）— <a href="https://www.publishersweekly.com/9781591840213" target="_blank" rel="noopener">publishersweekly.com</a></li>
+<li>ClickZ, The Remarkable Milk Carton（2003-10-10）— <a href="https://clickz.com/the-remarkable-milk-carton/84677/" target="_blank" rel="noopener">clickz.com</a></li>
+<li>PulseRevOps, Purple Cow Cliff Notes Summary — <a href="https://pulserevops.com/sales-book-summaries/bs0169" target="_blank" rel="noopener">pulserevops.com</a></li>
+<li>Inc., This Is Marketing 访谈 — <a href="https://www.inc.com/leigh-buchanan/seth-godin-marketing-advice-this-is-marketing.html?cid=hmside1" target="_blank" rel="noopener">inc.com</a></li>
+<li>Fast Company, Free Prize Inside / edgecraft — <a href="https://www.fastcompany.com/74564/best-things-life-are-free" target="_blank" rel="noopener">fastcompany.com</a></li>
+<li>Wikipedia — <a href="https://en.wikipedia.org/wiki/Purple_Cow:_Transform_Your_Business_by_Being_Remarkable" target="_blank" rel="noopener">Purple Cow</a>；<a href="https://en.wikipedia.org/wiki/Crossing_the_Chasm" target="_blank" rel="noopener">Crossing the Chasm</a></li>
+</ul>
+<h3>批评与对照</h3>
+<ul>
+<li>幸存者偏差书评（2009）— <a href="https://churn-news.blogspot.com/2009/01/are-you-being-fooled-by-random-purple.html" target="_blank" rel="noopener">churn-news.blogspot.com</a></li>
+<li>SmallBizClub, Seth Godin Was Wrong: The Trouble with Remarkable — <a href="https://smallbizclub.com/run-and-grow/innovation/seth-godin-was-wrong-the-trouble-with-remarkable/" target="_blank" rel="noopener">smallbizclub.com</a></li>
+<li>Furtherance, Evidence-Based Marketing（Sharp）— <a href="https://www.furtherance.com.au/papers/Series20_02_Evidence_Based_Marketing_BW.pdf" target="_blank" rel="noopener">furtherance.com.au（PDF）</a></li>
+<li>Nebo Blog（定位/紫牛/蓝海等同论，第三方观点）— <a href="https://www.neboagency.com/blog/?p=917&amp;page=138" target="_blank" rel="noopener">neboagency.com</a></li>
+</ul>
+<h3>补充研究（2026-11-23）：译本、引爆点、注意力经济、思想链与 REF 案例</h3>
+<ul>
+<li>豆瓣《紫牛》书目（简体 2004，施诺）— <a href="https://book.douban.com/subject/1052642/blockquotes" target="_blank" rel="noopener">book.douban.com</a>；2009 版条目 — <a href="https://book.douban.com/subject/3575042/" target="_blank" rel="noopener">book.douban.com</a>；Google Books 2009 版 — <a href="https://www.google.pl/books/edition/%E7%B4%AB%E7%89%9B/gUYpQwAACAAJ?hl=en&amp;sa=X&amp;ved=2ahUKEwiFiqmKoruXAxWXtYQIHQCWFn4QiqUDegQIDRAH" target="_blank" rel="noopener">google.pl/books</a></li>
+<li>世新大学图书馆目录（繁体商智版）— <a href="https://koha.shu.edu.tw/cgi-bin/koha/opac-detail.pl?biblionumber=148804&amp;shelfbrowse_itemnumber=323800" target="_blank" rel="noopener">koha.shu.edu.tw</a>；文藻外语大学图书馆目录 — <a href="https://libpac.wzu.edu.tw/record=b1136244" target="_blank" rel="noopener">libpac.wzu.edu.tw</a>；Readmoo — <a href="https://share.readmoo.com/book/235380" target="_blank" rel="noopener">readmoo.com</a></li>
+<li>Open Library, Purple Cow 版本与目录 — <a href="https://openlibrary.org/books/OL24754114M/Purple_cow" target="_blank" rel="noopener">openlibrary.org</a>；Penguin Random House 官方作者页 — <a href="https://penguinrandomhouselibrary.com/author/?authorid=107366" target="_blank" rel="noopener">penguinrandomhouselibrary.com</a>；Simon &amp; Schuster, Permission Marketing — <a href="https://www.simonandschuster.com/books/Permission-Marketing/Seth-Godin/A-Gift-for-Marketers/9780684836331" target="_blank" rel="noopener">simonandschuster.com</a></li>
+<li>The Tipping Point 书目 — <a href="https://en.wikipedia.org/wiki/The_Tipping_Point" target="_blank" rel="noopener">en.wikipedia.org</a>；LitCharts — <a href="https://www.litcharts.com/lit/the-tipping-point/summary" target="_blank" rel="noopener">litcharts.com</a>；斯坦福课程页 — <a href="https://web.stanford.edu/class/symbsys205/tipping_point.html" target="_blank" rel="noopener">web.stanford.edu</a>；Unleashing the Ideavirus 全文 — <a href="https://www.hypebot.com/content/files/www-bardscrier-com/eBooks/ideavirusreadandshare.pdf" target="_blank" rel="noopener">hypebot.com（PDF）</a></li>
+<li>Simon 1971 学界定位（Philosophical Psychology 2025 综述）— <a href="https://www.tandfonline.com/doi/full/10.1080/09515089.2025.2502428" target="_blank" rel="noopener">tandfonline.com</a>；Goldhaber 1997 — <a href="https://firstmonday.org/ojs/index.php/fm/article/download/519/440?inline=1" target="_blank" rel="noopener">firstmonday.org</a>；Davenport &amp; Beck 第一章 — <a href="https://ubiquity.acm.org/article.cfm?id=376626" target="_blank" rel="noopener">ubiquity.acm.org</a></li>
+<li>Fast Company 答读者抱怨 — <a href="https://www.fastcompany.com/49509/best-things-life-are-free?partner=rss&amp%3Butm_source=rss&amp%3Butm_medium=feed&amp%3Butm_campaign=rss+fastcompany&amp%3Butm_content=rss" target="_blank" rel="noopener">fastcompany.com</a>；Mirasee 批评文 — <a href="https://mirasee.com/blog/seth-godin-purple-cow/" target="_blank" rel="noopener">mirasee.com</a></li>
+<li>Liquid Death：圣加仑大学案例 — <a href="https://alexandria.unisg.ch/entities/publication/642c25aa-8b5d-44a6-bf93-d881784a9681" target="_blank" rel="noopener">alexandria.unisg.ch</a>；ICMR MKTG459 — <a href="https://www.icmrindia.org/case-study-details?casecode=MKTG459" target="_blank" rel="noopener">icmrindia.org</a></li>
+<li>Oatly：Wageningen 同行评审案例 — <a href="https://edepot.wur.nl/557344" target="_blank" rel="noopener">edepot.wur.nl（PDF）</a>；长江商学院案例 — <a href="https://english.ckgsb.edu.cn/story/david-zhang-leads-oatly-oat-milk-to-success-in-the-chinese-market/" target="_blank" rel="noopener">english.ckgsb.edu.cn</a>；Convosphere — <a href="https://convosphere.com/how-social-listening-can-help-oatly-regain-its-prime-position/" target="_blank" rel="noopener">convosphere.com</a></li>
+<li>Glossier 衰退（RetailWire 转 BoF）— <a href="https://retailwire.com/discussion/glossier-seeks-to-recapture-its-shine-after-a-tough-2021/" target="_blank" rel="noopener">retailwire.com</a></li>
+</ul>
+<h3>中文来源</h3>
+<ul>
+<li>《销售与管理》2005 年第 10 期「紫牛：亮眼产品哪里来？」参考网转载 — <a href="https://www.fx361.com/page/2005/0429/29698438.shtml" target="_blank" rel="noopener">fx361.com</a></li>
+<li>中欧国际工商学院，山姆会员店在中国市场打造零售品牌 — <a href="https://cn.ceibs.edu/media/news/gemba/26999" target="_blank" rel="noopener">cn.ceibs.edu</a></li>
+<li>36 氪神译局，「紫牛」营销术（2025-01-05）— <a href="https://36kr.com/p/3091667207452808" target="_blank" rel="noopener">36kr.com</a></li>
+<li>唐儒雁，TikTok 跨境营销破局路径研究，《电子商务评论》2026（仅作环境证据）— <a href="https://pdf.hanspub.org/ecl_2318241.pdf" target="_blank" rel="noopener">hanspub.org（PDF）</a></li>
+<li>亿邦动力，TikTok 打造爆品（2024-07-23）— <a href="https://www.ebrun.com/20240723/554793.shtml" target="_blank" rel="noopener">ebrun.com</a></li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本页内容整理自 2026-11-23 完成的一项带来源的深度研究：重要事实均标注来源并区分三类材料；存疑与未能核实项已在第 06、13 节明示。头图插画为本页绘制，用于呈现原书开篇比喻，非原书配图。</p>
+</footer>
+</main>
+</div>
+</div>
+
+<script>
+(function () {
+var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+var map = {};
+links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a;});
+var sections = Object.keys(map).map(function (id) { return document.getElementById(id);}).filter(Boolean);
+if (!('IntersectionObserver' in window) ||!sections.length) return;
+var obs = new IntersectionObserver(function (entries) {
+entries.forEach(function (e) {
+if (e.isIntersecting) {
+links.forEach(function (a) { a.classList.remove('active');});
+var link = map[e.target.id];
+if (link) link.classList.add('active');
+}
+});
+}, { rootMargin: '-12% 0px -70% 0px'});
+sections.forEach(function (s) { obs.observe(s);});
+})();
+</script>
+
+<script>
+/* 让播放器在进入视口时就加载元数据，未播放也显示总时长（不再全场 0:00） */
+(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
+document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
+</script>
+</body>
+</html>

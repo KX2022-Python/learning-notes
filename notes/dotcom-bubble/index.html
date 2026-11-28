@@ -5,11 +5,435 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>互联网泡沫复盘与AI泡沫预演</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>互联网泡沫复盘与AI泡沫预演 · 学习看板</title>
     <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3ec;
+        --surface: #fffdf8;
+        --surface-2: #f1ebdd;
+        --ink: #251d16;
+        --ink-2: #5d5142;
+        --ink-3: #8b7c66;
+        --line: #ddd2bd;
+        --red: #a8231c;
+        --red-deep: #7c1811;
+        --red-soft: #f9e8e2;
+        --taupe: #7a6248;
+        --taupe-soft: #efe4d2;
+        --steel: #43536a;
+        --steel-soft: #e4e9f0;
+        --good: #1e7a46;
+        --good-soft: #e2f2e7;
+        --warn: #96660a;
+        --warn-soft: #f6ecd0;
+        --bad: #b3352c;
+        --bad-soft: #f9e3e0;
+        --shadow: 0 1px 2px rgba(60, 45, 20, .06), 0 10px 28px -18px rgba(60, 45, 20, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161210;
+          --surface: #211a16;
+          --surface-2: #2a211b;
+          --ink: #ece3d3;
+          --ink-2: #b7a892;
+          --ink-3: #8d7f6a;
+          --line: #3d332a;
+          --red: #f08d7e;
+          --red-deep: #f6bcb0;
+          --red-soft: #40231d;
+          --taupe: #c4a87e;
+          --taupe-soft: #372b1f;
+          --steel: #a9bcd6;
+          --steel-soft: #26313f;
+          --good: #7fd6a2;
+          --good-soft: #1d3527;
+          --warn: #e8c268;
+          --warn-soft: #3d3016;
+          --bad: #f0958a;
+          --bad-soft: #40201c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+      img, svg, video, iframe, audio { max-width: 100%; }
+      pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        width: 100%; max-width: 100%; overflow-x: clip;
+        overflow-wrap: break-word;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--red); text-decoration: none; overflow-wrap: anywhere; }
+      a:hover { text-decoration: underline; }
+      p, li, td, th, h2, h3, h4, .tl-body, .ep-title, .cn-body { overflow-wrap: break-word; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+      .layout > * { min-width: 0; }
+      main { min-width: 0; max-width: 100%; }
+      section { min-width: 0; max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; letter-spacing: .14em; color: var(--red);
+        font-weight: 700;
+      }
+      .hero-kicker::before { content: ""; width: 26px; height: 2px; background: var(--red); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+        font-size: clamp(38px, 7vw, 58px);
+        line-height: 1.15; font-weight: 900; margin: 14px 0 6px; letter-spacing: .01em;
+      }
+      .hero-en { font-size: clamp(15px, 2.6vw, 19px); color: var(--ink-2); font-style: italic; margin: 0 0 18px; }
+      .hero-def {
+        font-size: clamp(17px, 2.8vw, 20px); line-height: 1.7; max-width: 46em; margin: 0 0 22px;
+      }
+      .hero-def strong { color: var(--red-deep); }
+      .hero-img {
+        width: 100%; height: auto; border-radius: 10px; display: block;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .hero-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 0; }
+      .factbar {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; margin: 26px 0 6px;
+      }
+      .factbar div { background: var(--surface); padding: 14px 16px; }
+      .factbar .k { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 2px; }
+      .factbar .v { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.45; }
+      .factbar .v small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+      @media (max-width: 640px) { .factbar { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 44px; margin-top: 40px; align-items: start; max-width: 100%; transition: grid-template-columns .38s cubic-bezier(.22, 1, .36, 1), gap .38s cubic-bezier(.22, 1, .36, 1); }
+      .layout.toc-collapsed { grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+      @media (max-width: 880px) {
+        .layout, .layout.toc-collapsed { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      }
+      .sidebar { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; overflow: hidden; }
+      .toc-toggle {
+        display: inline-flex; align-items: center; gap: 8px; flex: none;
+        width: 100%; min-height: 40px; padding: 7px 12px;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 8px; box-shadow: var(--shadow); cursor: pointer;
+        font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+        text-align: left; -webkit-tap-highlight-color: transparent;
+        transition: background .2s ease, border-color .2s ease, width .38s cubic-bezier(.22, 1, .36, 1), padding .38s cubic-bezier(.22, 1, .36, 1);
+      }
+      .toc-toggle:hover { background: var(--surface-2); }
+      .toc-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+      .toc-toggle-icon { display: inline-flex; flex: none; width: 18px; height: 18px; align-items: center; justify-content: center; color: var(--red); transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+      .toc-toggle-icon svg { width: 18px; height: 18px; display: block; }
+      .toc-toggle-text { white-space: nowrap; overflow: hidden; transition: opacity .2s ease; }
+      .layout.toc-collapsed .toc-toggle-icon { transform: rotate(180deg); }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed .toc-toggle { width: 40px; padding: 7px 0; justify-content: center; }
+        .layout.toc-collapsed .toc-toggle-text { display: none; }
+        .layout.toc-collapsed .sidebar { overflow: visible; }
+      }
+      nav.toc {
+        position: sticky; top: 18px; min-width: 0;
+        opacity: 1; visibility: visible; transform: translateX(0);
+        transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility .38s ease, max-height .38s cubic-bezier(.22, 1, .36, 1), margin .38s ease;
+      }
+      .layout.toc-collapsed nav.toc {
+        opacity: 0; visibility: hidden; transform: translateX(-14px);
+        pointer-events: none; max-height: 0; margin: 0; overflow: hidden;
+      }
+      @media (min-width: 881px) {
+        .layout.toc-collapsed nav.toc { max-height: none; }
+      }
+      @media (max-width: 880px) {
+        nav.toc { position: static; margin-bottom: 10px; max-height: 560px; }
+        .sidebar { margin-bottom: 6px; }
+        .layout.toc-collapsed .sidebar { margin-bottom: 14px; }
+        .toc-toggle { width: auto; align-self: flex-start; }
+      }
+      /* 桌面端：版面锁定在视口内——目录固定，右侧内容独立滚动（与紫牛看板同款） */
+      @media (min-width: 881px) {
+        .layout {
+          position: sticky; top: 0;
+          height: 100vh; height: 100dvh;
+          padding: 20px 0 24px;
+          align-items: stretch;
+        }
+        .sidebar { min-height: 0; height: 100%; }
+        nav.toc { position: static; overflow-y: auto; min-height: 0; padding-right: 4px; flex: 1 1 auto; }
+        .layout.toc-collapsed nav.toc { flex: 0 0 0; }
+        .layout main {
+          overflow-y: auto; overflow-x: hidden; min-height: 0;
+          overscroll-behavior: contain; scroll-behavior: smooth;
+          padding-right: 10px;
+          scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+        }
+        .layout main::-webkit-scrollbar { width: 8px; }
+        .layout main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+        section { scroll-margin-top: 4px; }
+      }
+      @media (min-width: 881px) and (prefers-reduced-motion: reduce) {
+        .layout main { scroll-behavior: auto; }
+      }
+      nav.toc .toc-title { font-size: 12px; letter-spacing: .14em; color: var(--ink-3); margin: 0 0 8px; font-weight: 700; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      nav.toc li { margin: 2px 0; }
+      nav.toc a {
+        display: flex; gap: 9px; align-items: baseline; color: var(--ink-2);
+        font-size: 14.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.4; min-height: 36px;
+      }
+      nav.toc a::before {
+        counter-increment: toc; content: counter(toc, decimal-leading-zero);
+        font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none;
+      }
+      nav.toc a:hover { background: var(--surface-2); text-decoration: none; }
+      nav.toc a.active { background: var(--red-soft); color: var(--red-deep); font-weight: 700; }
+      nav.toc a.active::before { color: var(--red); }
+      nav.toc a .pend { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0 5px; flex: none; }
+
+      section { margin: 0 0 54px; scroll-margin-top: 16px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; }
+      .sec-no { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+      h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(24px, 4.4vw, 31px); font-weight: 900; margin: 0; line-height: 1.3; }
+      .sec-sub { color: var(--ink-2); margin: 4px 0 18px; font-size: 15px; }
+      h3 { font-size: 18px; font-weight: 800; margin: 26px 0 8px; line-height: 1.45; }
+      p { margin: 0 0 12px; }
+      .src { font-size: 12.5px; color: var(--ink-3); }
+      .src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+      .callout {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow);
+      }
+      .callout .c-title { font-weight: 800; margin: 0 0 6px; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--warn-soft); border-color: transparent; }
+      .callout.red { background: var(--red-soft); border-color: transparent; }
+      .bigquote {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; line-height: 1.55;
+        margin: 20px 0; padding-left: 18px; border-left: 4px solid var(--red);
+      }
+      .bigquote .note { display: block; font-size: .68em; color: var(--ink-2); font-weight: 400; margin-top: 4px; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+
+      /* concept grid */
+      .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .concepts { grid-template-columns: 1fr; } }
+      .concept { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .concept .en-name { font-size: 12px; letter-spacing: .12em; color: var(--red); font-weight: 700; }
+      .concept h4 { margin: 2px 0 6px; font-size: 17px; }
+      .concept p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+      .concept .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+      .verdict.keep { background: var(--good-soft); color: var(--good); }
+      .verdict.pass { background: var(--steel-soft); color: var(--steel); }
+      .verdict.squeezed { background: var(--warn-soft); color: var(--warn); }
+      .verdict.pay { background: var(--bad-soft); color: var(--bad); }
+
+      /* crash chain */
+      .chain { margin: 18px 0 4px; }
+      .chain-node { display: flex; gap: 14px; }
+      .cn-left { display: flex; flex-direction: column; align-items: center; flex: none; width: 36px; }
+      .cn-dot {
+        width: 34px; height: 34px; border-radius: 50%; flex: none; z-index: 1;
+        background: var(--surface); border: 2px solid var(--taupe); color: var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 14.5px; font-variant-numeric: tabular-nums;
+      }
+      .chain-node.turn .cn-dot { border-color: var(--warn); }
+      .chain-node.fall .cn-dot { border-color: var(--red); color: var(--red-deep); }
+      .chain-node.fall.last .cn-dot { background: var(--red); border-color: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chain-node.fall.last .cn-dot { color: #2a130e; } }
+      .cn-line { width: 2px; flex: 1; background: var(--line); margin-top: 4px; min-height: 10px; }
+      .chain-node:last-child .cn-line { display: none; }
+      .cn-body { padding: 4px 0 20px; min-width: 0; }
+      .cn-body b { font-size: 16px; }
+      .cn-body span { display: block; color: var(--ink-2); font-size: 14.5px; margin-top: 1px; }
+      .cn-phase { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+      .cn-phase.build { background: var(--taupe-soft); color: var(--taupe); }
+      .cn-phase.turn { background: var(--warn-soft); color: var(--warn); }
+      .cn-phase.fall { background: var(--bad-soft); color: var(--bad); }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+      .steps.two { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 480px) { .steps.two { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); position: relative; }
+      .step .n {
+        width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .step .n { color: #2a130e; } }
+      .step h4 { margin: 0 0 4px; font-size: 15.5px; }
+      .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      .step .watch { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
+      .step .watch b { color: var(--red-deep); font-weight: 700; }
+
+      ol.principles { margin: 10px 0; padding-left: 0; list-style: none; counter-reset: pr; }
+      ol.principles li { counter-increment: pr; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      ol.principles li:last-child { border-bottom: none; }
+      ol.principles li::before {
+        content: counter(pr); flex: none; width: 28px; height: 28px; border-radius: 8px;
+        background: var(--red-soft); color: var(--red-deep); font-weight: 800;
+        display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 3px;
+      }
+      ol.principles b { display: block; font-size: 16px; }
+      ol.principles span { color: var(--ink-2); font-size: 14.5px; }
+
+      .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .fit { grid-template-columns: 1fr; } }
+      .fit-card { border-radius: 10px; padding: 18px 20px; }
+      .fit-card.yes { background: var(--good-soft); }
+      .fit-card.no { background: var(--bad-soft); }
+      .fit-card h4 { margin: 0 0 10px; font-size: 16.5px; }
+      .fit-card ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+      .fit-card li { margin: 6px 0; }
+
+      .crit-list { display: grid; gap: 12px; margin: 14px 0; }
+      .crit { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .crit h4 { margin: 0 0 4px; font-size: 16px; }
+      .crit p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+      .badge.ok { background: var(--good-soft); color: var(--good); }
+      .badge.pend { background: var(--warn-soft); color: var(--warn); }
+
+      /* pending panel */
+      .pending {
+        border: 1.5px dashed var(--line); border-radius: 10px; padding: 20px;
+        background: var(--surface); margin: 16px 0;
+      }
+      .pending .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+      .pending .p-head b { font-size: 16.5px; }
+      .pending p { font-size: 14.5px; color: var(--ink-2); }
+      .pending ul { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .pending li { margin: 5px 0; }
+
+      /* ---------- Audio ---------- */
+      .audio-block { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 8px; margin: 0 0 54px; box-shadow: var(--shadow); }
+      .audio-block .ab-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 4px; }
+      .audio-block .ab-head h2 { font-size: clamp(21px, 3.8vw, 26px); }
+      .audio-block .ab-meta { color: var(--ink-2); font-size: 14.5px; margin: 0 0 14px; }
+      .ep { padding: 14px 0 16px; border-top: 1px dashed var(--line); min-width: 0; max-width: 100%; }
+      .ep:first-of-type { border-top: none; padding-top: 4px; }
+      .ep-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+      .ep-top > * { min-width: 0; }
+      .ep-no { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--red-deep); background: var(--red-soft); border-radius: 6px; padding: 2px 8px; }
+      .ep-title { font-weight: 800; font-size: 16px; line-height: 1.45; }
+      .ep-orig { font-size: 13px; color: var(--ink-3); overflow-wrap: break-word; }
+      .ep-dur { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .audio-slot {
+        display: flex; align-items: center; gap: 12px;
+        border: 1.5px dashed var(--line); border-radius: 8px;
+        padding: 11px 14px; background: var(--surface-2); color: var(--ink-3);
+        font-size: 13.5px; line-height: 1.5;
+      }
+      .ep audio { width: 100%; display: block; margin: 2px 0 4px; }
+      .ep-group { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); margin: 20px 0 2px; }
+      .ep-group:first-of-type { margin-top: 6px; }
+
+      /* book notes points */
+      ul.points { margin: 8px 0 4px; padding-left: 0; list-style: none; }
+      ul.points li { position: relative; padding: 7px 0 7px 20px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      ul.points li:last-child { border-bottom: none; }
+      ul.points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+      ul.points li b { color: var(--red-deep); }
+      .audio-slot .play {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        border: 1.5px dashed var(--ink-3); color: var(--ink-3);
+        display: flex; align-items: center; justify-content: center; font-size: 12px;
+      }
+      .sec-audio {
+        display: flex; align-items: center; gap: 9px; margin-top: 20px;
+        font-size: 13.5px; color: var(--ink-3);
+        border-top: 1px dashed var(--line); padding-top: 12px;
+      }
+      .sec-audio a { font-weight: 700; }
+
+      .sources { font-size: 13.5px; color: var(--ink-2); }
+      .sources h3 { font-size: 15px; margin: 20px 0 6px; color: var(--ink); }
+      .sources ul { margin: 0; padding-left: 20px; }
+      .sources li { margin: 5px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+      /* ---------- Diagrams (inline SVG / CSS, no external images) ---------- */
+      .fig { margin: 18px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px 10px; box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+      .fig svg { display: block; width: 100%; height: auto; }
+      .fig-cap { font-size: 13px; color: var(--ink-3); margin: 8px 2px 2px; text-align: center; }
+      .fig .dt { fill: var(--ink); font-weight: 700; }
+      .fig .dt2 { fill: var(--ink-2); font-weight: 400; }
+      .fig .dtred { fill: var(--red-deep); font-weight: 800; }
+      .fig .dbox { fill: var(--surface-2); stroke: var(--line); }
+      .fig .dbox-red { fill: var(--red-soft); stroke: var(--red); }
+      .fig .dbox-steel { fill: var(--steel-soft); stroke: var(--steel); }
+      .fig .dline { stroke: var(--taupe); fill: none; }
+      .fig .darr { stroke: var(--red); fill: none; }
+      .mini-head { font-weight: 800; font-size: 15.5px; margin: 18px 0 2px; }
+
+      /* horizontal chain (CSS) */
+      .dchain { display: flex; align-items: stretch; margin: 4px 0 2px; }
+      .dchain .node { flex: 1 1 0; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; text-align: center; }
+      .dchain .node.last { background: var(--red-soft); border-color: var(--red); }
+      .dchain .node b { display: block; font-size: 15px; line-height: 1.4; }
+      .dchain .node span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+      .dchain .arr { flex: none; align-self: center; padding: 0 5px; color: var(--red); font-weight: 800; font-size: 16px; }
+      @media (max-width: 640px) {
+        .dchain { flex-direction: column; }
+        .dchain .arr { transform: rotate(90deg); padding: 2px 0; }
+      }
+
+      /* six-step bar (CSS) */
+      .stepbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 2px; }
+      .stepbar .sb { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 6px; text-align: center; min-width: 0; }
+      .stepbar .sb .no { display: block; font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: .08em; margin-bottom: 2px; }
+      .stepbar .sb b { display: block; font-size: 13.5px; line-height: 1.4; }
+      @media (max-width: 760px) { .stepbar { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 420px) { .stepbar { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- Mobile overflow hardening (≤880px only) ---------- */
+      @media (max-width: 880px) {
+        html, body { overflow-x: clip; }
+        .wrap { padding: 0 16px 64px; }
+        .layout main, .layout nav.toc { min-width: 0; max-width: 100%; width: 100%; }
+        .factbar div, .concept, .callout, .crit, .step, .fit-card,
+        .audio-block, .pending { min-width: 0; max-width: 100%; }
+        .factbar .v { overflow-wrap: break-word; }
+        ol.principles li > div { min-width: 0; }
+        .sec-head { flex-wrap: wrap; row-gap: 2px; }
+        .sec-head h2 { min-width: 0; }
+        .audio-block { padding: 16px 14px 4px; }
+        .ep-top { flex-wrap: wrap; }
+        .ep-orig { flex: 1 1 100%; order: 4; }
+        .ep-dur { margin-left: auto; }
+        .sources li, .src { overflow-wrap: anywhere; }
+        .cn-body { min-width: 0; }
+        .cn-phase { margin-left: 4px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding: 0 12px 56px; }
+        .audio-block { padding: 14px 12px 2px; }
+        .ep-title { font-size: 15.5px; }
+      }
+    </style>
+  
+<!-- 原看板样式（追加，冲突时以此为准） -->
+<style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
       :root {
@@ -110,13 +534,9 @@
       @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 
       /* ---------- nav ---------- */
-      nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 6px; }
-      nav.toc a {
-        color: var(--ink-2); text-decoration: none; font-size: 13.5px; font-weight: 500;
-        border: 1px solid var(--line); background: var(--surface); padding: 6px 13px; border-radius: 999px;
-        display: inline-flex; align-items: center;
-      }
-      nav.toc a:hover, nav.toc a:focus-visible { color: var(--red); border-color: var(--red); }
+      nav/* 已移除原 .toc 横排规则：与模板目录冲突 */
+      nav/* 已移除原 .toc a 药丸样式：与模板目录冲突 */
+      nav
 
       /* ---------- sections ---------- */
       section { margin-top: 52px; }
@@ -234,60 +654,34 @@
       footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
       footer p { margin: 0 0 6px; max-width: 60em; }
     </style>
-  </head>
-  <body>
-    <div class="wrap">
-
-      <header class="top">
-        <div class="dateline">
-          <span class="brand">泡沫复盘研究</span>
-          <span>2000 互联网泡沫全程复盘 × 2026 AI 周期预演</span>
-          <span class="mono">数据截至 2026-11-17</span>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="hero-kicker">泡沫复盘研究</span>
+<h1>互联网没死，死的是价格</h1>
+<p class="hero-en">互联网泡沫复盘与 AI 泡沫预演 — 2000 互联网泡沫全程复盘 × 2026 AI 周期预演 · 数据截至 2026-11-17</p>
+<p class="hero-def">2000 年那一轮，技术是真的，革命也是真的——错的只是买入的价格与杠杆的位置。这一轮 AI 同样如此：最该防的不是龙头归零，而是「买对公司、买错价格，然后死钱十年」。</p>
+<div class="factbar"><div><p class="k">核心数据</p><p class="v">纳指峰谷 −78%<small>5,048.62（2000-03-10）→ 1,114.11（2002-10-09），跌了整整 31 个月；约 15 年才收复前高</small></p></div><div><p class="k">复盘结构</p><p class="v">7 节<small>三十年一图、四段复盘、幸存者的代价、2000 vs 今天对照、十三条红旗、八条预演清单、落点</small></p></div><div><p class="k">当下对照</p><p class="v">CAPE 40.7<small>2026-10，对照 2000 年峰值 44.2；11 只幸存龙头峰谷跌幅中位数 −82%</small></p></div><div><p class="k">产出形态</p><p class="v">图文看板<small>无音频 · 三十年走势图为页面内绘制 · 数据截至 2026-11-17</small></p></div></div>
+<p class="note">总判断：中心是真赚钱的，杠杆在外围。今天龙头的盈利与现金流远胜 2000 年同行，但集中度与资本开支强度已越过当年——所以策略不是清仓逃命，而是趁平静时把弹药、标签、哨兵和触发规则全部预先写死，真破裂那天只执行、不发明。</p>
+</header>
+<div class="layout" id="layout">
+<div class="sidebar">
+          <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="true" aria-controls="tocNav" aria-label="收起目录" title="收起目录">
+            <span class="toc-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
+            <span class="toc-toggle-text">收起目录</span>
+          </button>
+          <nav class="toc" id="tocNav" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <ol><li><a href="#chart">三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</a></li><li><a href="#four-stages">四段复盘：膨胀、破裂、救市、慢牛</a></li><li><a href="#survivors">幸存者的代价：活下来，也要先跌八成</a></li><li><a href="#comparison">对照表：2000 年 vs 今天，哪些更糟、哪些更好</a></li><li><a href="#red-flags">十三条红旗：把 2000 年的顶部信号做成清单</a></li><li><a href="#precheck">预演清单：现在就要开始的八件事</a></li><li><a href="#landing">落点：不动是今天的动作，规则是明天的命</a></li></ol>
+          </nav>
         </div>
-        <h1>互联网没死，<span class="accent">死的是价格</span>：<br />互联网泡沫复盘与 AI 泡沫预演</h1>
-        <p class="lede">
-          2000 年那一轮，技术是真的，革命也是真的——错的只是买入的价格与杠杆的位置。
-          这一轮 AI 同样如此：<strong>最该防的不是龙头归零，而是「买对公司、买错价格，然后死钱十年」。</strong>
-          本页把 1995–2025 的完整周期拆成四段，再逐项对照今天，最后落成八条现在就要写死的预演规则。
-        </p>
-      </header>
 
-      <div class="verdict">
-        <div class="vlabel">总判断</div>
-        <p>中心是真赚钱的，杠杆在外围。<span class="thin">今天龙头的盈利与现金流远胜 2000 年同行，但集中度与资本开支强度已越过当年——所以策略不是清仓逃命，而是趁平静时把弹药、标签、哨兵和触发规则全部预先写死，真破裂那天只执行、不发明。</span></p>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="num red">−78%</div>
-          <div class="cap">纳指 5,048.62（2000-03-10）→ 1,114.11（2002-10-09），跌了整整 31 个月</div>
-        </div>
-        <div class="stat">
-          <div class="num">约 15 年</div>
-          <div class="cap">纳指价格收复 2000 年前高所需时间（2015 年 4 月才重新站上 5,048）</div>
-        </div>
-        <div class="stat">
-          <div class="num red">−82%</div>
-          <div class="cap">11 只活下来的龙头，峰值到谷底跌幅的中位数——活下来≠少亏</div>
-        </div>
-        <div class="stat">
-          <div class="num">40.7</div>
-          <div class="cap">当前 CAPE（2026-10），对照 2000 年峰值 44.2；前十大占标普 38–41%，已超当年的 26–27%</div>
-        </div>
-      </div>
-
-      <nav class="toc" aria-label="本页目录">
-        <a href="#chart">① 三十年走势</a>
-        <a href="#phases">② 四段复盘</a>
-        <a href="#survivors">③ 幸存者的代价</a>
-        <a href="#compare">④ 2000 vs 今天</a>
-        <a href="#flags">⑤ 十三条红旗</a>
-        <a href="#playbook">⑥ 八条预演清单</a>
-      </nav>
-
-      <!-- ============ 1 chart ============ -->
-      <section id="chart">
-        <div class="sec-head"><span class="sec-no">01</span><h2>三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</h2></div>
+        
+<main>
+<section id="chart">
+<div class="sec-head"><span class="sec-no">01</span><h2>三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</h2></div>
+</div>
         <p class="sec-sub">纳斯达克综合指数 1995–2025（对数刻度，关键锚点为真实收盘值）。注意两件事：泡沫顶到谷底只用了 31 个月，而价格收复前高用了约 15 年——慢牛是真的，但它是从废墟里长出来的。</p>
         <div class="chart-box">
           <svg id="ndxChart" viewBox="0 0 960 430" role="img" aria-label="纳斯达克综合指数1995至2025年走势图：2000年3月见顶5048点，2002年10月跌至1114点，2015年收复前高，2021年见16057点，2022年回调后2025年约23000点"></svg>
@@ -299,54 +693,62 @@
           </div>
           <p class="chart-note">锚点取各阶段关键收盘值连线示意，非逐月行情。关键值：2000-03-10 收盘 5,048.62；2002-10-09 收盘 1,114.11；2015-04-23 收盘 5,056.06（首次收复）；2021-11-19 收盘 16,057.44；2022 年 10 月低点约 10,300。</p>
         </div>
-      </section>
+      
 
       <!-- ============ 2 phases ============ -->
-      <section id="phases">
-        <div class="sec-head"><span class="sec-no">02</span><h2>四段复盘：膨胀、破裂、救市、慢牛</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">02</span>
+</section>
+<section id="four-stages">
+<div class="sec-head"><span class="sec-no">02</span><h2>四段复盘：膨胀、破裂、救市、慢牛</h2></div>
+</div>
 
         <div class="phases">
-          <article class="phase">
+          
             <div class="when">1995 – 2000.03 · 膨胀</div>
             <h3>叙事先行，杠杆随后</h3>
             <p>网景 1995 年上市点火，「.com」成为万能叙事：无盈利公司批量 IPO、首日翻倍成常态，估值从市盈率改口叫「市梦率」。电信与光纤商借巨债抢铺网络，厂商融资（设备商借钱给客户买自己设备）把需求做成了循环。</p>
             <p>顶部信号其实齐全：CAPE 冲到 44.2 的历史极值、纳指100远期市盈率约 60 倍、内部人减持与解禁供给堆积——只是当时没人愿意看。</p>
             <div class="figures"><span>纳指 750 → 5,048</span><span>CAPE 44.2</span><span>远期PE ≈60×</span></div>
             <p class="lesson"><b>借鉴：</b>膨胀段的危险不在龙头贵，而在「无现金流也能融资」——融资窗口对烂公司敞开之日，就是风险定价失效之时。</p>
-          </article>
+          
 
-          <article class="phase">
+          
             <div class="when">2000.03 – 2002.10 · 破裂</div>
             <h3>不是一根阴线，是 31 个月的阴跌</h3>
             <p>没有单一爆雷日。先是 IPO 窗口关闭、烧钱公司续命失败，然后厂商融资坏账（朗讯、北电）与电信债务（世通破产，当时史上最大）连环引爆，盈利下修一轮接一轮。纳指 −78%、标普 −49.1%，中途多次「抄底反弹」全部夭折。</p>
             <p>最残酷的是幸存者：亚马逊 −93%、思科 −89.3%，11 只活下来的龙头跌幅中位数约 −82%——公司活着，股价照样腰斩再腰斩。</p>
             <div class="figures"><span>纳指 −78%</span><span>标普 −49.1%</span><span>世通破产 2002</span></div>
             <p class="lesson"><b>借鉴：</b>破裂是资金链事件的序列，不是估值回归的一次性动作。用 −20% 做压力测试的人，会在 −50% 时被迫改剧本。</p>
-          </article>
+          
 
-          <article class="phase">
+          
             <div class="when">2001 – 2007 · 救市与出清</div>
             <h3>降息救流动性，救不回烧钱的命</h3>
             <p>美联储 2001 年连降 11 次、共 475 个基点，联邦基金利率从 6.5% 砍到 1.75%，2003 年进一步到 1%。但纳指在首次降息后又跌了 21 个月才见底——货币宽松托住的是金融系统，不是过剩产能与烂商业模式。</p>
             <p>出清靠的是时间与破产程序：过剩光纤被廉价拍卖，反而补贴了下一轮赢家；活下来的公司被迫学会正现金流。宽松的钱转头吹大了房地产，为 2008 埋雷。</p>
             <div class="figures"><span>2001 年降息 475bp</span><span>利率 6.5% → 1%</span><span>见底在首降后 21 个月</span></div>
             <p class="lesson"><b>借鉴：</b>第一次降息不是买点。真正的信号是信用利差见顶回落——剧本里「等利差转向再动手」必须对所有情形一视同仁。</p>
-          </article>
+          
 
-          <article class="phase">
+          
             <div class="when">2009 – 2025 · 二十年慢牛</div>
             <h3>赢家是租废墟的人，不是铺废墟的人</h3>
             <p>泡沫后最大的赢家不是当年铺光纤的电信商，而是租下便宜带宽与基础设施的人：Google 2004 年才上市，亚马逊把闲置算力做成 AWS。幸存龙头靠真实盈利逐年消化估值，纳指 2015 年收复前高，此后十年走成慢牛。</p>
             <p>但「收复」对个人账户极不友好：微软含分红也要 14.6 年才回到 2000 年高点，思科的价格直到 2025 年 12 月才越过当年峰值。时间成本才是泡沫最贵的账单。</p>
             <div class="figures"><span>纳指收复 2015-04</span><span>微软总回报收复 14.6 年</span><span>思科价格收复 2025-12</span></div>
             <p class="lesson"><b>借鉴：</b>破裂后的名单要提前列：买「用便宜基础设施赚钱的应用层」，而不是只盯着打折的「基础设施房东」。</p>
-          </article>
+          
         </div>
-      </section>
+      
 
       <!-- ============ 3 survivors ============ -->
-      <section id="survivors">
-        <div class="sec-head"><span class="sec-no">03</span><h2>幸存者的代价：活下来，也要先跌八成</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">03</span>
+</section>
+<section id="survivors">
+<div class="sec-head"><span class="sec-no">03</span><h2>幸存者的代价：活下来，也要先跌八成</h2></div>
+</div>
         <p class="body">下面是当年最优质的一批公司——全部活到了今天，多数还是行业龙头。但在 2000–2002 年，它们的股东先经历了什么：</p>
         <div class="card">
           <div class="dd-row">
@@ -380,11 +782,15 @@
           <p class="body" style="margin-bottom:6px">① <b>崩盘前几周刚融到 6.72 亿美元</b>，弹药是在窗口关闭前拿的；② 暴跌开始后立刻裁员砍成本，把「增长叙事」换成「现金流纪律」；③ 营收一直在真实增长，跌的是估值倍数，不是生意本身。</p>
           <p class="body" style="margin-bottom:0">对照今天给个股贴标签就用这三条：<span class="hl">自由现金流为正、净现金、24 个月内不依赖再融资</span>——三条全中是「只减不清空」，一条不中就是「先砍名单」。</p>
         </div>
-      </section>
+      
 
       <!-- ============ 4 compare ============ -->
-      <section id="compare">
-        <div class="sec-head"><span class="sec-no">04</span><h2>对照表：2000 年 vs 今天，哪些更糟、哪些更好</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">04</span>
+</section>
+<section id="comparison">
+<div class="sec-head"><span class="sec-no">04</span><h2>对照表：2000 年 vs 今天，哪些更糟、哪些更好</h2></div>
+</div>
         <p class="sec-sub">结论先行：估值与集中度这一侧，今天已接近甚至超过 2000 年；盈利质量与杠杆位置这一侧，今天明显更健康。泡沫的「引信」不在同一个地方。</p>
         <table class="cmp">
           <thead>
@@ -435,11 +841,15 @@
             </tr>
           </tbody>
         </table>
-      </section>
+      
 
       <!-- ============ 5 flags ============ -->
-      <section id="flags">
-        <div class="sec-head"><span class="sec-no">05</span><h2>十三条红旗：把 2000 年的顶部信号做成清单</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">05</span>
+</section>
+<section id="red-flags">
+<div class="sec-head"><span class="sec-no">05</span><h2>十三条红旗：把 2000 年的顶部信号做成清单</h2></div>
+</div>
         <p class="sec-sub">2000 年顶部时这些信号大多同时出现。今天的状态逐条标注——全亮 1 条、半亮 5 条、未亮 7 条，离「全套凑齐」还远，但资本开支与集中度两条正在单边恶化。</p>
         <div class="flag-summary">
           <div class="fs"><div class="n" style="color:var(--red)">1</div><div class="t">已触发</div></div>
@@ -461,11 +871,15 @@
           <li><span class="fno">12</span><div><div class="fname">内部人减持与解禁洪峰</div><div class="fdesc">2000 年顶部伴随内部人集中套现与解禁供给洪峰。今天未见成规模的同步行为。</div></div><span class="lamp off">未触发</span></li>
           <li><span class="fno">13</span><div><div class="fname">货币紧缩撞上高估值</div><div class="fdesc">1999–2000 年美联储加息 175bp 是刺破泡沫的手。今天政策路径未形成同类组合。</div></div><span class="lamp off">未触发</span></li>
         </ul>
-      </section>
+      
 
       <!-- ============ 6 playbook ============ -->
-      <section id="playbook">
-        <div class="sec-head"><span class="sec-no">06</span><h2>预演清单：现在就要开始的八件事</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">06</span>
+</section>
+<section id="precheck">
+<div class="sec-head"><span class="sec-no">06</span><h2>预演清单：现在就要开始的八件事</h2></div>
+</div>
         <p class="sec-sub">共同点：全部是「趁平静写规则」，没有一条是「现在卖」。2000 年活下来的人不是预测最准的，而是规则最先写好的。</p>
         <ol class="play">
           <li>
@@ -509,25 +923,73 @@
             <div class="rule">近期检验点已定：NVDA 指引是否下修、标普 7,416 守不守得住、VIX 是否站上 25——看到 11/19 收盘再定性。</div>
           </li>
         </ol>
-      </section>
+      
 
       <!-- ============ closing ============ -->
-      <section>
-        <div class="sec-head"><span class="sec-no">07</span><h2>落点：不动是今天的动作，规则是明天的命</h2></div>
+      
+        <div class="sec-head"><span class="sec-no">07</span>
+</section>
+<section id="landing">
+<div class="sec-head"><span class="sec-no">07</span><h2>落点：不动是今天的动作，规则是明天的命</h2></div>
+</div>
         <div class="closing">
           <p>复盘 2000 年，最容易得出的错误结论是「泡沫要躲」。正确的结论是：<b>泡沫的杀伤力主要来自价格与时间，而不是公司死亡</b>——最赚钱的公司之一微软，股东也要等 14.6 年；当年的市值第一思科，价格等了 25 年。</p>
           <p>对照今天：中心层盈利质量远胜当年，真正的雷在外围杠杆与资本开支强度。所以当下的最优解是仓位不动、规则先行——弹药量化、标签贴完、哨兵上线、触发冻结。等红旗从 1 全 5 半走向全套凑齐时，需要的只是执行力，不再需要判断力。</p>
-        </div>
-      </section>
+        
+      
 
       <footer>
         <p>口径说明：历史指数值、跌幅与收复时间取公开市场史料（纳指/标普收盘值、公司峰谷跌幅）；CAPE 为 2026 年 10 月读数；资本开支为四家 hyperscaler 2025 年合计与 2026 年指引口径；CoreWeave 债务约 $350 亿为 2026 年中分析师口径，会随财报变化。红旗状态为 2026-11-17 的编辑判断，非实时行情。本页为历史复盘与情景预演，不构成投资建议。</p>
         <p>数据截至 2026-11-17 · 互联网泡沫复盘与 AI 泡沫预演</p>
       </footer>
-
-    </div>
-
-    <script>
+</section>
+<footer>互联网泡沫复盘与AI泡沫预演 · 学习看板 — 7 节图文复盘 · 无音频，2026-11-28。</footer>
+</main>
+</div>
+</div>
+<script>
+      (function () {
+        var layout = document.getElementById('layout');
+        var toggle = document.getElementById('tocToggle');
+        if (layout && toggle) {
+          var text = toggle.querySelector('.toc-toggle-text');
+          toggle.addEventListener('click', function () {
+            var collapsed = layout.classList.toggle('toc-collapsed');
+            var expanded = !collapsed;
+            toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
+            toggle.setAttribute('title', collapsed ? '展开目录' : '收起目录');
+            if (text) text.textContent = collapsed ? '展开目录' : '收起目录';
+          });
+        }
+      })();
+    </script>
+<script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        var current = null;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              if (current) current.classList.remove('active');
+              current = map[e.target.id];
+              if (current) current.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+<script>
+/* 让播放器在进入视口时就加载元数据，未播放也显示总时长（不再全场 0:00） */
+(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
+document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
+</script>
+<script>
       (function () {
         /* ---- Nasdaq chart (log scale, anchored closes) ---- */
         var pts = [
@@ -602,5 +1064,43 @@
         }
       })();
     </script>
-  </body>
+<style>
+.toc-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line,#d8d2c4);background:var(--surface,#fff);color:var(--ink,#1c2733);display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(15,30,50,.22);cursor:pointer;padding:0}
+.toc-fab svg{width:24px;height:24px}
+@media (max-width:880px){.toc-fab.show{display:flex}}
+.toc-sheet{position:fixed;inset:0;z-index:80;display:none}
+.toc-sheet.open{display:block}
+.toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48)}
+.toc-sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--surface,#fff);border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.toc-sheet .panel .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}
+.toc-sheet .panel .hd b{font-size:16px;color:var(--ink,#1c2733)}
+.toc-sheet .panel .x{border:1px solid var(--line,#d8d2c4);background:transparent;color:var(--ink,#1c2733);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sheet .panel a{display:block;padding:11px 4px;color:var(--ink,#1c2733);text-decoration:none;font-size:15.5px;border-bottom:1px solid var(--line,#e5e0d0)}
+.toc-sheet .panel a:last-child{border-bottom:none}
+</style>
+<button class="toc-fab" id="tocFab" type="button" aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
+<script>
+(function(){
+  var fab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
+  var nav=document.getElementById('tocNav');
+  if(nav){ nav.querySelectorAll('a').forEach(function(a){ var c=a.cloneNode(true); linksBox.appendChild(c); }); }
+  function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
+  fab.addEventListener('click',function(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); });
+  sheet.querySelector('.bk').addEventListener('click',close);
+  sheet.querySelector('.x').addEventListener('click',close);
+  linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  var sb=document.querySelector('.sidebar');
+  if(sb && 'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(es){ es.forEach(function(en){
+      if(en.isIntersecting){ seen=true; fab.classList.remove('show'); }
+      else if(seen && en.boundingClientRect.bottom<0){ fab.classList.add('show'); }
+      else { fab.classList.remove('show'); }
+    }); },{rootMargin:'-8px 0px 0px 0px'}).observe(sb);
+  } else { fab.classList.add('show'); }
+})();
+</script>
+
+</body>
 </html>

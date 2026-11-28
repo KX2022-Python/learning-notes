@@ -1059,4 +1059,90 @@
             </ul>
           </section>
 
-          <footer>透视市场崩盘 · 学习看板 — 两批十二问文字版 ＋ 崩盘系列音频 6 集，2026-11-27；《见证逆潮》全书读书笔记于 2026-11-28 独立成册。
+          <footer>透视市场崩盘 · 学习看板 — 两批十二问文字版 ＋ 崩盘系列音频 6 集，2026-11-27；《见证逆潮》全书读书笔记于 2026-11-28 独立成册。</footer>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var layout = document.getElementById('layout');
+        var toggle = document.getElementById('tocToggle');
+        if (layout && toggle) {
+          var text = toggle.querySelector('.toc-toggle-text');
+          toggle.addEventListener('click', function () {
+            var collapsed = layout.classList.toggle('toc-collapsed');
+            var expanded = !collapsed;
+            toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
+            toggle.setAttribute('title', collapsed ? '展开目录' : '收起目录');
+            if (text) text.textContent = collapsed ? '展开目录' : '收起目录';
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        var current = null;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              if (current) current.classList.remove('active');
+              current = map[e.target.id];
+              if (current) current.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+  
+<script>
+/* 让播放器在进入视口时就加载元数据，未播放也显示总时长（不再全场 0:00） */
+(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
+document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
+</script>
+<style>
+.toc-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line,#d8d2c4);background:var(--surface,#fff);color:var(--ink,#1c2733);display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(15,30,50,.22);cursor:pointer;padding:0}
+.toc-fab svg{width:24px;height:24px}
+@media (max-width:880px){.toc-fab.show{display:flex}}
+.toc-sheet{position:fixed;inset:0;z-index:80;display:none}
+.toc-sheet.open{display:block}
+.toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48)}
+.toc-sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--surface,#fff);border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.toc-sheet .panel .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}
+.toc-sheet .panel .hd b{font-size:16px;color:var(--ink,#1c2733)}
+.toc-sheet .panel .x{border:1px solid var(--line,#d8d2c4);background:transparent;color:var(--ink,#1c2733);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.toc-sheet .panel a{display:block;padding:11px 4px;color:var(--ink,#1c2733);text-decoration:none;font-size:15.5px;border-bottom:1px solid var(--line,#e5e0d0)}
+.toc-sheet .panel a:last-child{border-bottom:none}
+</style>
+<button class="toc-fab" id="tocFab" type="button" aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
+<script>
+(function(){
+  var fab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
+  var nav=document.getElementById('tocNav');
+  if(nav){ nav.querySelectorAll('a').forEach(function(a){ var c=a.cloneNode(true); linksBox.appendChild(c); }); }
+  function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
+  fab.addEventListener('click',function(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); });
+  sheet.querySelector('.bk').addEventListener('click',close);
+  sheet.querySelector('.x').addEventListener('click',close);
+  linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  var sb=document.querySelector('.sidebar');
+  if(sb && 'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(es){ es.forEach(function(en){
+      if(en.isIntersecting){ seen=true; fab.classList.remove('show'); }
+      else if(seen && en.boundingClientRect.bottom<0){ fab.classList.add('show'); }
+      else { fab.classList.remove('show'); }
+    }); },{rootMargin:'-8px 0px 0px 0px'}).observe(sb);
+  } else { fab.classList.add('show'); }
+})();
+</script>
+</body>
+</html>
