@@ -535,7 +535,7 @@ html[data-theme="mocha"]{color-scheme:light;--bg:#F4ECE3;--surface:#FDFAF5;--sur
 html[data-theme="ocean"]{color-scheme:dark;--bg:#0E2540;--surface:#173656;--surface-2:#0B1E35;--ink:#E9EFF7;--ink-2:#B9C7D8;--ink-3:#8CA1B8;--line:#2A4A6E;--red:#3ED598;--red-deep:#8CF0C3;--red-soft:#123528;--taupe:#8FA3BC;--taupe-soft:#16283F;--steel:#7FB2F0;--steel-soft:#16283F;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#173656;--text:#E9EFF7;--muted:#93A5BB;--mint:#2FBF8F;--mint-soft:#B9F4D8;--deep:#A8C8EC;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#2FBF8F;--tp-ink:#06281B;--btn:#1D4E79}
 html[data-theme="nebula"]{color-scheme:dark;--bg:#20123C;--surface:#2C1C54;--surface-2:#1A0E33;--ink:#ECE7F8;--ink-2:#C4BAE0;--ink-3:#948AB5;--line:#413266;--red:#B79CED;--red-deep:#D3C2FA;--red-soft:#2A2148;--taupe:#A79BC4;--taupe-soft:#211A38;--steel:#93B4DC;--steel-soft:#211A38;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#2C1C54;--text:#ECE7F8;--muted:#ABA0C8;--mint:#B79CED;--mint-soft:#DCCFFA;--deep:#CDBFF5;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#B79CED;--tp-ink:#1E1430;--btn:#4E3596}
 html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surface-2:#1C0E04;--ink:#F2E7D8;--ink-2:#CDBBA6;--ink-3:#9C8871;--line:#4A3018;--red:#DFA96F;--red-deep:#F0C48D;--red-soft:#33220F;--taupe:#B49B7E;--taupe-soft:#2A1E12;--steel:#9FB6C9;--steel-soft:#241A10;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#301C0B;--text:#F2E7D8;--muted:#BFAE97;--mint:#DFA96F;--mint-soft:#F0D3A8;--deep:#F0C48D;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#DFA96F;--tp-ink:#2A1A08;--btn:#6E4525}
-.views button[aria-pressed="true"]{background:var(--btn,#0F2B4C)!important;color:#F4F8FF!important}
+.views button[aria-pressed="true"]{background:var(--btn)!important;color:#F4F8FF!important}
 .theme-panel{position:fixed;z-index:96;background:var(--surface,var(--card,#fff));border:1px solid var(--line,#ddd);border-radius:22px;box-shadow:0 16px 40px rgba(10,20,35,.25);padding:10px 11px;opacity:0;transform:translateY(6px) scale(.97);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
 .theme-panel.open{opacity:1;transform:none;pointer-events:auto}
 .theme-panel .sws{display:flex;flex-wrap:wrap;gap:8px;width:112px}
@@ -595,7 +595,7 @@ html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surf
 }
 </style>
 
-<style id="ln-scheme-fix">html[data-theme="ocean"],html[data-theme="nebula"],html[data-theme="cocoa"]{--panel:#1e1b16;--panel2:#26221b;--ink2:#b3a98f;--accent:#e08a4e;--accent2:#5cbfa3;--amber:#d9a93f;--blue:#7ba7d4;--chip:#2c2820;}
+<style id="ln-scheme-fix">html[data-theme="ocean"],html[data-theme="nebula"],html[data-theme="cocoa"]{--panel:var(--surface);--panel2:var(--surface-2);--ink2:var(--ink-2);--accent:var(--red);--accent2:var(--good);--amber:var(--warn);--blue:var(--steel);--chip:var(--surface-2);}
 html[data-theme="ocean"] .chain-node.fall.last .cn-dot,html[data-theme="nebula"] .chain-node.fall.last .cn-dot,html[data-theme="cocoa"] .chain-node.fall.last .cn-dot{color: #2a130e;}
 html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-theme="cocoa"] .step .n{color: #2a130e;}
 html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[data-theme="cocoa"] .chipbtn.on{color:#16130f}</style>
@@ -636,19 +636,10 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
       <li><b>这是一种「晴天方法」。</b>只做多、只在 Stage 2 与大盘上升期工作；熊市/震荡市假突破成簇，正确动作是空仓或大幅缩仓。它要求每日/每周主动监控，本质是交易，不是投资。</li>
       <li><b>对日股：逻辑可移植，工具链与标的池不可直接移植。</b>日本已有从业者把 Trend Template + VCP 用在东证 Prime，但须自建相对日经/TOPIX 的 RS、强化流动性过滤；未找到任何严谨的日股 VCP 回测，适用性目前只有轶事级证据。</li>
     </ol>
-  
-</header>
-
-
-
-
-
-<!-- ============ AUDIO ============ -->
-
-  <div class="ab-head"><span aria-hidden="true" style="font-size:22px">🎧</span>
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="audio">
-<div class="sec-head"><span class="sec-no">02</span><h2>语音讲解 · 全 5 集</h2></div>
+<div class="sec-head ab-head"><span class="sec-no">02</span><span aria-hidden="true" style="font-size:22px">🎧</span><h2>语音讲解 · 全 5 集</h2></div>
 
   <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文 · 共约 76 分钟。按第 1 → 5 集顺序收听，从新手入门到证据与边界，即可听完本页研究的全部内容；点击播放器即可播放，可暂停、可拖动进度。</p>
 
@@ -675,7 +666,7 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
   <div class="ep">
     <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">精通 · 证据与边界（收官）</span><span class="ep-orig">NotebookLM 原标题《VCP策略30%胜率的真相》</span><span class="ep-dur">14:03</span></div>
     <audio controls preload="metadata" src="assets/ep5-evidence.m4a">您的浏览器不支持音频播放。</audio>
-  
+  </div>
 
   <p class="ab-note">音频出自 NotebookLM 笔记本：<a href="https://notebook.google.com/notebook/312f6b48-7057-4773-aa2c-345750bbe3ff" target="_blank" rel="noopener">在 NotebookLM 打开本研究笔记本</a></p>
 
@@ -739,11 +730,15 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
   </div>
 
   <div class="tblwrap"><table>
+    <thead>
     <tr><th>收缩</th><th>高 → 低</th><th class="num">深度</th><th>成交量</th></tr>
+  </thead>
+  <tbody>
     <tr><td>T-1</td><td class="mono">$80.00 → $60.00</td><td class="num">−25%</td><td>最大</td></tr>
     <tr><td>T-2</td><td class="mono">$78.00 → $66.30</td><td class="num">−15%</td><td>减少</td></tr>
     <tr><td>T-3</td><td class="mono">$77.00 → $70.84</td><td class="num">−8%</td><td>更少</td></tr>
     <tr><td>T-4</td><td class="mono">$76.00 → $72.96</td><td class="num">−4%</td><td>约为 50 日均量一半（dry-up）</td></tr>
+  </tbody>
   </table></div>
   <p>Footprint（足迹）记法 <span class="mono">18W 25/4 4T</span> ＝ 基底 18 周、最深 25%、最浅 4%、4 次收缩，看点是首尾深度之比。本例以 1.6× 均量突破、$76.20 买入，止损 $72.90 → 单股风险 $3.30 ＝ 入场价的 <b>4.3%</b>；$50,000 账户、单笔风险 1%（$500）→ 约 150 股、仓位约 $11,400（23%）。涨到 +3R（$86.10）把止损移至保本。若突破量低于均量、或 T-4 比 T-3 更深 → 不合格，不交易。</p>
   <p class="src">来源：Quantum-Algo, <a href="https://www.quantum-algo.com/blog/guides/vcp-pattern/" target="_blank" rel="noopener">VCP Pattern Explained</a>（四收缩教材例）</p>
@@ -790,12 +785,16 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
   <h3>它站在谁的肩膀上</h3>
   <div class="tblwrap"><table>
+    <thead>
     <tr><th style="min-width:130px">前人</th><th>原创贡献</th><th>Minervini 继承/改造</th><th>区别</th></tr>
+  </thead>
+  <tbody>
     <tr><td><b>Richard Wyckoff</b><br><span class="src">1873–1934</span></td><td>供求、主力综合体、吸筹/派发、Spring、Sign of Strength</td><td>「成交量枯竭 ＝ 供给被吸收」的底层解释；每次收缩被解读为一次 supply test</td><td>Wyckoff 是底部吸筹的整体叙事；VCP 是上升趋势<b>中途</b>整理的量化序列。直接师承证据弱，更多是思想同源</td></tr>
     <tr><td><b>Nicolas Darvas</b><br><span class="src">《How I Made $2,000,000…》1960</span></td><td>Darvas Box：新高后横盘成箱体，突破箱顶买入、止损放箱内</td><td>Pivot 突破 + 预设止损的入场架构；只买创新高附近的强势股</td><td>Darvas 箱体上下沿大致等宽；VCP 要求振幅<b>逐级递减</b>（左宽右窄），且叠加趋势模板与基本面过滤</td></tr>
     <tr><td><b>William O'Neil</b><br><span class="src">IBD 创始人，1988</span></td><td>CAN SLIM、cup-with-handle / flat base、pivot buy point、放量突破 ≥40–50%、<b>−7%~−8% 无条件止损</b>、+20–25% 止盈、市场方向与 distribution days</td><td>Minervini 公开承认 O'Neil 是奠基性影响；VCP 的 pivot、止损、止盈骨架直接来自 O'Neil 体系</td><td>O'Neil 按「形状」定义基底；Minervini 按「收缩<b>序列</b>」定义——他本人在 IBD Live 中说：<b>「VCP 不是一个 pattern，而是一种 characteristic（特征）；cup-with-handle 是 VCP，平底的 handle 也是最后一次收缩。」</b>且对紧致度与止损距离要求更严</td></tr>
     <tr><td><b>Stan Weinstein</b><br><span class="src">1988</span></td><td>Stage Analysis 四阶段、30 周均线</td><td>Stage 2 only 的总开关；Trend Template 本质是把 Stage 2 翻译成日线均线清单（150 日 ≈ 30 周）</td><td>Weinstein 是周线阶段判断；Minervini 把它日线化、清单化，并叠加 RS 与基本面</td></tr>
     <tr><td><b>Jesse Livermore</b></td><td>趋势优先、pivotal point、金字塔加仓（只加赢家）</td><td>「趋势第一」、只向赢家 pyramiding、从不向下摊平</td><td>Minervini 把 Livermore 的直觉变成了可打勾的清单</td></tr>
+  </tbody>
   </table></div>
   <div class="note green"><b>一句话定位：</b>VCP ＝ Wyckoff 的供求解释 + Darvas/O'Neil 的 pivot 突破架构 + Weinstein 的阶段过滤 + O'Neil 的基本面选股，收紧成「逐级收缩」这一可测量序列。它是整合与精确化，不是凭空发明。</div>
   <p class="src">来源：<a href="https://kagels-trading.com/blog/mark-minervini/" target="_blank" rel="noopener">Kagels Trading, Mark Minervini</a> · <a href="https://momentumtradingstrategy.com/trading-articles/the-4-breakout-entry-architectures" target="_blank" rel="noopener">Momentum Trading Strategy, 四大突破入场架构</a> · <a href="https://www.quantum-algo.com/blog/guides/stage-analysis/" target="_blank" rel="noopener">Quantum-Algo, Stage Analysis</a></p>
@@ -807,7 +806,10 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 <div class="sec-head"><span class="sec-no">05</span><h2>完整选股标准：先过趋势与基本面，才轮到图形</h2></div>
 <h3>（a）Trend Template 八条——全部通过，pass/fail，不打分<span class="tag info">二手一致，多源逐字一致</span></h3>
   <div class="tblwrap"><table>
+    <thead>
     <tr><th style="width:44px">#</th><th>条件</th></tr>
+  </thead>
+  <tbody>
     <tr><td class="mono">1</td><td>现价 &gt; 150 日均线 <b>且</b> &gt; 200 日均线</td></tr>
     <tr><td class="mono">2</td><td>150 日均线 &gt; 200 日均线</td></tr>
     <tr><td class="mono">3</td><td>200 日均线至少上升 1 个月（理想 4–5 个月以上）</td></tr>
@@ -816,6 +818,7 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
     <tr><td class="mono">6</td><td>现价至少高于 52 周低点 <b>30%</b>（书中原值；许多转述误写 25%，强势龙头常高 100–300%）</td></tr>
     <tr><td class="mono">7</td><td>现价距 52 周高点在 <b>25% 以内</b>（越接近越好）</td></tr>
     <tr><td class="mono">8</td><td><b>RS Rating ≥ 70</b>，理想 80–90 多（IBD 的 1–99 百分位评级）</td></tr>
+  </tbody>
   </table></div>
   <div class="note"><b>两个提醒：</b>① 第 8 条的 RS Rating 是 <b>IBD 专有指标、公式不公开</b>，免费工具给出的都是近似（常用替代：个股 6–12 个月涨幅的全市场百分位，或 RS 线 ＝ 个股 ÷ 指数）；不要与 RSI 混淆。② Template 只是<b>股票池过滤器，不是买入信号</b>——通过者按构造都是「已经涨了很多」的股票，它永远不会给你一只便宜股。</div>
   <p class="src">来源：<a href="https://investingpaths.com/minervini-trend-template-screener" target="_blank" rel="noopener">InvestingPaths, Trend Template Screener</a> · Quantum-Algo VCP 指南</p>
@@ -873,7 +876,7 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
         <label for="cEntry">入场价（$，pivot 突破价）</label><input id="cEntry" type="number" value="76.20" min="0" step="0.01">
         <label for="cStop">止损价（$，末段低点下方）</label><input id="cStop" type="number" value="72.90" min="0" step="0.01">
       </div>
-      <div class="out">
+      <div class="out" aria-live="polite">
         <div class="row"><span>单股风险</span><span class="v" id="oPer">—</span></div>
         <div class="row"><span>止损距离（占入场价）</span><span class="v" id="oPct">—</span></div>
         <div class="row"><span>本笔可承受亏损</span><span class="v" id="oRiskAmt">—</span></div>
@@ -911,11 +914,15 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 <div class="sec-head"><span class="sec-no">07</span><h2>证据成色：比赛是真的，营销数字不是业绩</h2></div>
 <h3>（a）个人业绩：分层看</h3>
   <div class="tblwrap"><table>
+    <thead>
     <tr><th>数字</th><th style="width:110px">性质</th><th>说明</th></tr>
+  </thead>
+  <tbody>
     <tr><td><b>2021 年 +334.8%</b></td><td><span class="tag ok">已核实</span></td><td>美国投资锦标赛 $1M+ 股票组冠军，338 名参赛者；参赛者年初登记账户、主办方以经纪商对账单核实。此前纪录 119.1%（2020，Tkaczuk），2024 年被 J Law 的 +353.9% 超过。</td></tr>
     <tr><td><b>1997 年 +155%</b></td><td><span class="tag warn">夺冠已核实·数字自述</span></td><td>主办方确认夺冠，但未发布该数字；155% 与 $250,000 本金来自作者简介。</td></tr>
     <tr><td><b>5 年总回报 33,500%、年均约 220%</b></td><td><span class="tag bad">营销/自述</span></td><td>出版方/作者传记口径，无比赛或审计核实；且 220% 复利 5 年恰约等于该总数，像是由均值反推。<b>不能当作 track record 引用。</b></td></tr>
     <tr><td>2000–2020、2022 年后长期业绩</td><td><span class="tag bad">无公开数据</span></td><td>无审计报表、无 GIPS 复合业绩、无回撤/波动披露。比赛年是单年快照，不是 30 年记录；且比赛账户仓位集中度与风险承受与普通投资者不可比。</td></tr>
+  </tbody>
   </table></div>
   <p class="src">来源：<a href="https://www.businesswire.com/news/home/20220124005241/en/2021-United-States-Investing-Championship-Winners-Minervini-Smashes-Record" target="_blank" rel="noopener">BusinessWire（2022-01-24，主办方发布）</a> · <a href="https://financial-competitions.com/previousstandings?offset=1666297524022" target="_blank" rel="noopener">Financial Competitions 官方历史排名</a> · <a href="https://traderverified.com/mark-minervini-trading-strategy/" target="_blank" rel="noopener">TraderVerified（业绩证据分层）</a></p>
 
@@ -933,11 +940,15 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
   <h3>（c）其余回测与学术间接证据</h3>
   <div class="tblwrap"><table>
+    <thead>
     <tr><th>研究</th><th>样本与口径</th><th>结果</th><th>评注</th></tr>
+  </thead>
+  <tbody>
     <tr><td><b>Quantzee 量化定义测试</b></td><td>约 500 只流动性大/中盘股，2023–2024（量比测试 2023–2025，1,200+ 基底）</td><td>2 次收缩仅约 <b>34%</b> 形成持续走势；3–4 次收缩约 <b>52%</b> 至少维持 10 个交易日；突破量 &lt;1.0× 均量时约 <b>60% 在 5 日内失败</b>，≥1.4× 时失败率约减半</td><td>阈值是其在该样本上调出来的，有过拟合风险；样本期短且以牛市为主<span class="tag warn">厂商回测</span></td></tr>
     <tr><td><b>开源全系统编码回测（MIDAS）</b></td><td>837 只（S&amp;P 500+中盘），2021–2026，444 笔，TT+VCP 编码执行</td><td><b>胜率 30.63%，profit factor 1.10，平均每笔 +0.24%</b>；收益靠少数 +40%~+137% 的大赢家</td><td>一旦把主观识图变成机械规则，优势大幅缩水至近乎盈亏平衡；个人 GitHub 项目、非审计<span class="tag warn">从业者回测</span></td></tr>
     <tr><td>某开源扫描器小样本</td><td>80 只、2 年、47 个信号</td><td>ATR 追踪止损胜率 44.7% vs 固定 −7% 止损 31.9%</td><td>样本太小，只说明止损方式影响巨大，不能证明策略有效</td></tr>
     <tr><td>网上流传「胜率 58%、平均赢 +32%」</td><td>自称 2010–2024 美股回测</td><td>—</td><td><b>原文自注 “illustrative, not from a published dataset”（示意数字、非已发表数据）——营销内容，禁止当证据引用</b><span class="tag bad">非证据</span></td></tr>
+  </tbody>
   </table></div>
   <div class="grid2">
     <div class="card"><b>学术界支持的是「设定」，不是「图形」</b>
@@ -981,7 +992,10 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 <section id="comparison">
 <div class="sec-head"><span class="sec-no">09</span><h2>与买入持有价值投资、通用动量的区别</h2></div>
 <div class="tblwrap"><table>
+    <thead>
     <tr><th style="min-width:96px">维度</th><th>VCP / SEPA</th><th>买入持有价值投资</th><th>通用量化动量（12-1 因子）</th></tr>
+  </thead>
+  <tbody>
     <tr><td><b>买什么</b></td><td>已大涨、接近 52 周高点、高 P/E 的成长龙头</td><td>低于内在价值、常低 P/E/低关注的股票</td><td>全市场按过去收益排序的赢家组合（含做空输家）</td></tr>
     <tr><td><b>估值态度</b></td><td><b>明确拒绝用 P/E 选股</b>；贵不是卖出理由，趋势破位才是</td><td>估值是核心，贵即风险</td><td>不看估值，只看价格序列</td></tr>
     <tr><td><b>持有期</b></td><td><b>数周至数月</b>（赢家跟趋势，输家数天内砍掉）</td><td><b>数年</b></td><td>按月/季再平衡，单票数月</td></tr>
@@ -993,6 +1007,7 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
     <tr><td><b>时间投入</b></td><td><b>每天 30 分钟–数小时</b> + 财报季高强度</td><td>每季读财报即可，每周 &lt;1 小时</td><td>量化可自动化；买因子 ETF 近乎零投入</td></tr>
     <tr><td><b>收益来源主张</b></td><td>供给枯竭点的突破 + 截断亏损让利润奔跑</td><td>均值回归 + 企业盈利复利</td><td>动量异象的统计溢价（有学术共识，但拥挤与崩溃风险明确）</td></tr>
     <tr><td><b>可扩展性</b></td><td>差：依赖个人盘感与小容量标的</td><td>好</td><td>好（机构级容量）</td></tr>
+  </tbody>
   </table></div>
   <div class="note green"><b>核心差异一句话：</b>价值投资赚「定价错误纠正」的钱，量化动量赚「统计惯性」的钱，VCP 赚的是「在供给枯竭的精确点上、用不对称盈亏比下注趋势延续」的钱——代价是持续的人工执行。</div>
 
@@ -1003,12 +1018,16 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 <div class="sec-head"><span class="sec-no">10</span><h2>实操：工具与散户可执行的工作流</h2></div>
 <h3>筛选工具对比（价格为 2026 年厂商对比页口径，Deepvue 自家页面有立场偏向，仅作量级参考）</h3>
   <div class="tblwrap"><table>
+    <thead>
     <tr><th>工具</th><th>适合做什么</th><th>VCP / Template 支持</th><th style="min-width:110px">价格量级</th></tr>
+  </thead>
+  <tbody>
     <tr><td><b>MarketSurge</b>（原 MarketSmith，IBD）</td><td>原生 RS Rating、EPS/Composite Rating、自动形态识别、IBD 50 / Growth 250 名单</td><td>最「原装」：第 8 条 RS 只有这里是真值</td><td>约 $149.99/月</td></tr>
     <tr><td><b>Deepvue</b></td><td>CAN SLIM / Minervini 风格预设筛选（含 Code 33 预设）、watchlist→chart→仓位计算一条龙</td><td>预设最全，散户性价比路线</td><td>约 $41/月（年付）起</td></tr>
     <tr><td><b>TradingView</b></td><td>图表、社区 VCP/Trend Template 脚本、自设 alert、自算 RS 线（ticker/SPX）</td><td>无官方 VCP 检测器；Template 前 7 条可自搭筛选器</td><td>免费版可用，付费约 $12.95/月起</td></tr>
     <tr><td><b>Finviz</b></td><td>免费粗筛：均线之上、接近高点、流动性、涨幅</td><td>无 VCP 逻辑，只做漏斗第一层，之后逐张看图</td><td>免费；Elite 约 $39.50/月</td></tr>
     <tr><td>TC2000 / TrendSpider 等</td><td>快速扫描 / 自动形态</td><td>替代选项</td><td>—</td></tr>
+  </tbody>
   </table></div>
   <p class="src">来源：<a href="https://deepvue.com/compare/marketsurge-alternatives/" target="_blank" rel="noopener">Deepvue, MarketSurge Alternatives（厂商立场）</a></p>
 
@@ -1068,11 +1087,8 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
       <li><b>工具价格</b>：来自 Deepvue 自家对比页（2026 年抓取），有厂商立场，实际订阅价以各官网为准。</li>
     </ol>
   </div>
-
-
-
-
-<footer class="wrap">
+</section>
+<footer>
   <b>主要来源（均为 2026-11-16 读取）</b>
   <ul style="padding-left:20px;margin:8px 0">
     <li>一手/主办方：<a href="https://www.businesswire.com/news/home/20220124005241/en/2021-United-States-Investing-Championship-Winners-Minervini-Smashes-Record" target="_blank" rel="noopener">BusinessWire 2021 美国投资锦标赛结果</a> · <a href="https://financial-competitions.com/previousstandings?offset=1666297524022" target="_blank" rel="noopener">Financial Competitions 官方历史排名</a></li>
@@ -1081,9 +1097,8 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
     <li>工具与日股：<a href="https://deepvue.com/compare/marketsurge-alternatives/" target="_blank" rel="noopener">Deepvue 工具对比（厂商立场）</a> · <a href="https://note.com/kaki0/n/n3072c99a1c45" target="_blank" rel="noopener">Note, KAKIO 日股实践</a> · <a href="https://note.com/mii_swingtrader/n/n471e26bc6e25" target="_blank" rel="noopener">Note, 日本株スイング实践</a></li>
   </ul>
   <p>免责：本页为研究整理，不构成投资建议。VCP/SEPA 是高换手、高执行要求的主动交易方法，历史与回测表现不预示未来结果。</p>
+  <p>VCP 投资策略研究 · 学习看板 — 12 节文字总结 ＋ 语音讲解 5 集，2026-11-28。</p>
 </footer>
-</section>
-<footer>VCP 投资策略研究 · 学习看板 — 12 节文字总结 ＋ 语音讲解 5 集，2026-11-28。</footer>
 </main>
 </div>
 </div>
@@ -1129,9 +1144,69 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 (function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var a=en.target;a.preload='metadata';a.load();io.unobserve(a);}})},{rootMargin:'200px'}):null;
 document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if(io){io.observe(a);}else if(i<3){a.load();}});})();
 </script>
+<script>
+/* VCP 仓位计算器：按预设止损反推股数与仓位占比（原著/教材口径） */
+(function(){
+  try{
+    var elAcct=document.getElementById('cAcct'),
+        elRisk=document.getElementById('cRisk'),
+        elEntry=document.getElementById('cEntry'),
+        elStop=document.getElementById('cStop');
+    var oPer=document.getElementById('oPer'),
+        oPct=document.getElementById('oPct'),
+        oRiskAmt=document.getElementById('oRiskAmt'),
+        oShares=document.getElementById('oShares'),
+        oPos=document.getElementById('oPos'),
+        oR=document.getElementById('oR'),
+        oWarn=document.getElementById('oWarn');
+    if(!elAcct||!elRisk||!elEntry||!elStop||!oPer||!oWarn) return;
+    function fmtMoney(n){ return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function clearOut(msg){
+      oPer.textContent='—'; oPct.textContent='—'; oRiskAmt.textContent='—';
+      oShares.textContent='—'; oPos.textContent='—'; oR.textContent='—';
+      oWarn.textContent=msg||'';
+    }
+    function calc(){
+      try{
+        var acct=parseFloat(elAcct.value),
+            risk=parseFloat(elRisk.value),
+            entry=parseFloat(elEntry.value),
+            stop=parseFloat(elStop.value);
+        if(!isFinite(acct)||acct<=0){ clearOut('账户规模必须大于 0。'); return; }
+        if(!isFinite(risk)||risk<=0){ clearOut('单笔风险比例必须大于 0%。'); return; }
+        if(!isFinite(entry)||!isFinite(stop)||entry<=0||stop<0){ clearOut('请输入有效的入场价与止损价。'); return; }
+        if(entry<=stop){ clearOut('入场价必须高于止损价（entry ≤ stop 无法计算多头止损仓位）。'); return; }
+        var per=entry-stop;
+        var stopPct=(per/entry)*100;
+        var riskAmt=acct*(risk/100);
+        var shares=Math.floor(riskAmt/per);
+        var pos=shares*entry;
+        var posPct=(pos/acct)*100;
+        var r2=entry+2*per, r3=entry+3*per;
+        oPer.textContent=fmtMoney(per);
+        oPct.textContent=stopPct.toFixed(2)+'%';
+        oRiskAmt.textContent=fmtMoney(riskAmt);
+        oShares.textContent=shares.toLocaleString('en-US')+' 股';
+        oPos.textContent=fmtMoney(pos)+' / '+posPct.toFixed(1)+'%';
+        oR.textContent=fmtMoney(r2)+' / '+fmtMoney(r3);
+        var warns=[];
+        if(stopPct>8) warns.push('止损距离 '+stopPct.toFixed(2)+'% 超过 8%（VCP / O\x27Neil 警戒上限），基底偏松，建议放弃或等待更紧致的右侧收缩。');
+        if(risk>2.5) warns.push('单笔风险 '+risk+'% 超过建议上限 2.5%。');
+        if(posPct>100) warns.push('按风险反推的仓位占比超过 100%，无杠杆账户需按可用资金上限截断。');
+        oWarn.textContent=warns.join(' ');
+      }catch(err){ clearOut('计算异常，请检查输入数值。'); }
+    }
+    [elAcct,elRisk,elEntry,elStop].forEach(function(inp){
+      inp.addEventListener('input',calc);
+      inp.addEventListener('change',calc);
+    });
+    calc();
+  }catch(e){}
+})();
+</script>
 
 <style>
-.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;align-items:center;justify-content:center;width:31px;padding:12px 0;border:none;border-radius:0 14px 14px 0;background:var(--tp,#0F2B4C);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
+.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;align-items:center;justify-content:center;width:31px;padding:12px 0;border:none;border-radius:0 14px 14px 0;background:var(--tp);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
 .toc-tab.show{display:flex}
 .toc-tab svg{width:17px;height:17px;flex:none}
 .toc-tab.right{left:auto;right:0;border-radius:14px 0 0 14px;box-shadow:-2px 4px 16px rgba(15,43,76,.38)}

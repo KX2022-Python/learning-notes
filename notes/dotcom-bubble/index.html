@@ -414,7 +414,7 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
       :root {
-        --paper: #faf8f4;
+        --paper: var(--bg);
         --surface: #ffffff;
         --surface-2: #f2eee6;
         --ink: #1c1a16;
@@ -423,13 +423,13 @@
         --line: #e3ddd0;
         --red: #b3352b;
         --red-soft: #f7e8e5;
-        --amber: #a86a12;
-        --amber-soft: #f8efdd;
-        --green: #1e7a4f;
-        --green-soft: #e4f1e9;
-        --teal: #14635d;
-        --chart-grid: #ddd6c6;
-        --chart-line: #b3352b;
+        --amber: var(--warn);
+        --amber-soft: var(--warn-soft);
+        --green: var(--good);
+        --green-soft: var(--good-soft);
+        --teal: var(--steel);
+        --chart-grid: var(--line);
+        --chart-line: var(--red);
         --shadow: 0 1px 2px rgba(28,26,22,.05), 0 8px 24px -12px rgba(28,26,22,.12);
       }
       
@@ -442,7 +442,7 @@
       }
       body {
         margin: 0;
-        background: var(--paper);
+        background: var(--bg);
         color: var(--ink);
         font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
         font-size: 16px;
@@ -618,7 +618,7 @@ html[data-theme="mocha"]{color-scheme:light;--bg:#F4ECE3;--surface:#FDFAF5;--sur
 html[data-theme="ocean"]{color-scheme:dark;--bg:#0E2540;--surface:#173656;--surface-2:#0B1E35;--ink:#E9EFF7;--ink-2:#B9C7D8;--ink-3:#8CA1B8;--line:#2A4A6E;--red:#3ED598;--red-deep:#8CF0C3;--red-soft:#123528;--taupe:#8FA3BC;--taupe-soft:#16283F;--steel:#7FB2F0;--steel-soft:#16283F;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#173656;--text:#E9EFF7;--muted:#93A5BB;--mint:#2FBF8F;--mint-soft:#B9F4D8;--deep:#A8C8EC;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#2FBF8F;--tp-ink:#06281B;--btn:#1D4E79}
 html[data-theme="nebula"]{color-scheme:dark;--bg:#20123C;--surface:#2C1C54;--surface-2:#1A0E33;--ink:#ECE7F8;--ink-2:#C4BAE0;--ink-3:#948AB5;--line:#413266;--red:#B79CED;--red-deep:#D3C2FA;--red-soft:#2A2148;--taupe:#A79BC4;--taupe-soft:#211A38;--steel:#93B4DC;--steel-soft:#211A38;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#2C1C54;--text:#ECE7F8;--muted:#ABA0C8;--mint:#B79CED;--mint-soft:#DCCFFA;--deep:#CDBFF5;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#B79CED;--tp-ink:#1E1430;--btn:#4E3596}
 html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surface-2:#1C0E04;--ink:#F2E7D8;--ink-2:#CDBBA6;--ink-3:#9C8871;--line:#4A3018;--red:#DFA96F;--red-deep:#F0C48D;--red-soft:#33220F;--taupe:#B49B7E;--taupe-soft:#2A1E12;--steel:#9FB6C9;--steel-soft:#241A10;--good:#3ED598;--good-soft:#123528;--warn:#E3B341;--warn-soft:#38300F;--bad:#F0766B;--bad-soft:#3A1D1A;--shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -18px rgba(0,0,0,.35);--card:#301C0B;--text:#F2E7D8;--muted:#BFAE97;--mint:#DFA96F;--mint-soft:#F0D3A8;--deep:#F0C48D;--shadow-up:0 4px 8px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.12);--tp:#DFA96F;--tp-ink:#2A1A08;--btn:#6E4525}
-.views button[aria-pressed="true"]{background:var(--btn,#0F2B4C)!important;color:#F4F8FF!important}
+.views button[aria-pressed="true"]{background:var(--btn)!important;color:#F4F8FF!important}
 .theme-panel{position:fixed;z-index:96;background:var(--surface,var(--card,#fff));border:1px solid var(--line,#ddd);border-radius:22px;box-shadow:0 16px 40px rgba(10,20,35,.25);padding:10px 11px;opacity:0;transform:translateY(6px) scale(.97);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
 .theme-panel.open{opacity:1;transform:none;pointer-events:auto}
 .theme-panel .sws{display:flex;flex-wrap:wrap;gap:8px;width:112px}
@@ -678,8 +678,7 @@ html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surf
 }
 </style>
 
-<style id="ln-scheme-fix">html[data-theme="ocean"],html[data-theme="nebula"],html[data-theme="cocoa"]{--paper:#14120f;--amber:#dda544;--amber-soft:#382c18;--green:#4cb383;--green-soft:#1d2f26;--teal:#4fb3a9;--chart-grid:#37322a;--chart-line:#e0685e;}
-html[data-theme="ocean"] .chain-node.fall.last .cn-dot,html[data-theme="nebula"] .chain-node.fall.last .cn-dot,html[data-theme="cocoa"] .chain-node.fall.last .cn-dot{color: #2a130e;}
+<style id="ln-scheme-fix">html[data-theme="ocean"] .chain-node.fall.last .cn-dot,html[data-theme="nebula"] .chain-node.fall.last .cn-dot,html[data-theme="cocoa"] .chain-node.fall.last .cn-dot{color: #2a130e;}
 html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-theme="cocoa"] .step .n{color: #2a130e;}
 html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-theme="cocoa"] .lamp.on{color: #1c1210;}</style>
 
@@ -732,41 +731,41 @@ html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-t
 
 
         <div class="phases">
-          
+          <div class="phase">
             <div class="when">1995 – 2000.03 · 膨胀</div>
             <h3>叙事先行，杠杆随后</h3>
             <p>网景 1995 年上市点火，「.com」成为万能叙事：无盈利公司批量 IPO、首日翻倍成常态，估值从市盈率改口叫「市梦率」。电信与光纤商借巨债抢铺网络，厂商融资（设备商借钱给客户买自己设备）把需求做成了循环。</p>
             <p>顶部信号其实齐全：CAPE 冲到 44.2 的历史极值、纳指100远期市盈率约 60 倍、内部人减持与解禁供给堆积——只是当时没人愿意看。</p>
             <div class="figures"><span>纳指 750 → 5,048</span><span>CAPE 44.2</span><span>远期PE ≈60×</span></div>
             <p class="lesson"><b>借鉴：</b>膨胀段的危险不在龙头贵，而在「无现金流也能融资」——融资窗口对烂公司敞开之日，就是风险定价失效之时。</p>
-          
+          </div>
 
-          
+          <div class="phase">
             <div class="when">2000.03 – 2002.10 · 破裂</div>
             <h3>不是一根阴线，是 31 个月的阴跌</h3>
             <p>没有单一爆雷日。先是 IPO 窗口关闭、烧钱公司续命失败，然后厂商融资坏账（朗讯、北电）与电信债务（世通破产，当时史上最大）连环引爆，盈利下修一轮接一轮。纳指 −78%、标普 −49.1%，中途多次「抄底反弹」全部夭折。</p>
             <p>最残酷的是幸存者：亚马逊 −93%、思科 −89.3%，11 只活下来的龙头跌幅中位数约 −82%——公司活着，股价照样腰斩再腰斩。</p>
             <div class="figures"><span>纳指 −78%</span><span>标普 −49.1%</span><span>世通破产 2002</span></div>
             <p class="lesson"><b>借鉴：</b>破裂是资金链事件的序列，不是估值回归的一次性动作。用 −20% 做压力测试的人，会在 −50% 时被迫改剧本。</p>
-          
+          </div>
 
-          
+          <div class="phase">
             <div class="when">2001 – 2007 · 救市与出清</div>
             <h3>降息救流动性，救不回烧钱的命</h3>
             <p>美联储 2001 年连降 11 次、共 475 个基点，联邦基金利率从 6.5% 砍到 1.75%，2003 年进一步到 1%。但纳指在首次降息后又跌了 21 个月才见底——货币宽松托住的是金融系统，不是过剩产能与烂商业模式。</p>
             <p>出清靠的是时间与破产程序：过剩光纤被廉价拍卖，反而补贴了下一轮赢家；活下来的公司被迫学会正现金流。宽松的钱转头吹大了房地产，为 2008 埋雷。</p>
             <div class="figures"><span>2001 年降息 475bp</span><span>利率 6.5% → 1%</span><span>见底在首降后 21 个月</span></div>
             <p class="lesson"><b>借鉴：</b>第一次降息不是买点。真正的信号是信用利差见顶回落——剧本里「等利差转向再动手」必须对所有情形一视同仁。</p>
-          
+          </div>
 
-          
+          <div class="phase">
             <div class="when">2009 – 2025 · 二十年慢牛</div>
             <h3>赢家是租废墟的人，不是铺废墟的人</h3>
             <p>泡沫后最大的赢家不是当年铺光纤的电信商，而是租下便宜带宽与基础设施的人：Google 2004 年才上市，亚马逊把闲置算力做成 AWS。幸存龙头靠真实盈利逐年消化估值，纳指 2015 年收复前高，此后十年走成慢牛。</p>
             <p>但「收复」对个人账户极不友好：微软含分红也要 14.6 年才回到 2000 年高点，思科的价格直到 2025 年 12 月才越过当年峰值。时间成本才是泡沫最贵的账单。</p>
             <div class="figures"><span>纳指收复 2015-04</span><span>微软总回报收复 14.6 年</span><span>思科价格收复 2025-12</span></div>
             <p class="lesson"><b>借鉴：</b>破裂后的名单要提前列：买「用便宜基础设施赚钱的应用层」，而不是只盯着打折的「基础设施房东」。</p>
-          
+          </div>
         </div>
       
 
@@ -948,15 +947,13 @@ html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-t
         <div class="closing">
           <p>复盘 2000 年，最容易得出的错误结论是「泡沫要躲」。正确的结论是：<b>泡沫的杀伤力主要来自价格与时间，而不是公司死亡</b>——最赚钱的公司之一微软，股东也要等 14.6 年；当年的市值第一思科，价格等了 25 年。</p>
           <p>对照今天：中心层盈利质量远胜当年，真正的雷在外围杠杆与资本开支强度。所以当下的最优解是仓位不动、规则先行——弹药量化、标签贴完、哨兵上线、触发冻结。等红旗从 1 全 5 半走向全套凑齐时，需要的只是执行力，不再需要判断力。</p>
-        
-      
-
-      <footer>
-        <p>口径说明：历史指数值、跌幅与收复时间取公开市场史料（纳指/标普收盘值、公司峰谷跌幅）；CAPE 为 2026 年 10 月读数；资本开支为四家 hyperscaler 2025 年合计与 2026 年指引口径；CoreWeave 债务约 $350 亿为 2026 年中分析师口径，会随财报变化。红旗状态为 2026-11-17 的编辑判断，非实时行情。本页为历史复盘与情景预演，不构成投资建议。</p>
-        <p>数据截至 2026-11-17 · 互联网泡沫复盘与 AI 泡沫预演</p>
-      </footer>
+        </div>
 </section>
-<footer>互联网泡沫复盘与AI泡沫预演 · 学习看板 — 7 节图文复盘 · 无音频，2026-11-28。</footer>
+<footer>
+  <p>口径说明：历史指数值、跌幅与收复时间取公开市场史料（纳指/标普收盘值、公司峰谷跌幅）；CAPE 为 2026 年 10 月读数；资本开支为四家 hyperscaler 2025 年合计与 2026 年指引口径；CoreWeave 债务约 $350 亿为 2026 年中分析师口径，会随财报变化。红旗状态为 2026-11-17 的编辑判断，非实时行情。本页为历史复盘与情景预演，不构成投资建议。</p>
+  <p>数据截至 2026-11-17 · 互联网泡沫复盘与 AI 泡沫预演</p>
+  <p>互联网泡沫复盘与AI泡沫预演 · 学习看板 — 7 节图文复盘 · 无音频，2026-11-28。</p>
+</footer>
 </main>
 </div>
 </div>
@@ -1027,11 +1024,10 @@ document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if
           if (text != null) n.textContent = text;
           svg.appendChild(n); return n;
         }
-        var cs = getComputedStyle(document.documentElement);
-        var grid = cs.getPropertyValue("--chart-grid").trim() || "#ddd";
-        var line = cs.getPropertyValue("--chart-line").trim() || "#b3352b";
-        var ink2 = cs.getPropertyValue("--ink-2").trim() || "#666";
-        var ink3 = cs.getPropertyValue("--ink-3").trim() || "#999";
+        var grid = "var(--line)";
+        var line = "var(--red)";
+        var ink2 = "var(--ink-2)";
+        var ink3 = "var(--ink-2)";
         var bands = [
           [0, 5, "rgba(201,138,45,.10)"], [5, 8, "rgba(179,53,43,.10)"],
           [8, 15, "rgba(20,99,93,.08)"], [15, 23, "rgba(87,83,74,.06)"]
@@ -1078,7 +1074,7 @@ document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if
       })();
     </script>
 <style>
-.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;align-items:center;justify-content:center;width:31px;padding:12px 0;border:none;border-radius:0 14px 14px 0;background:var(--tp,#0F2B4C);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
+.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;align-items:center;justify-content:center;width:31px;padding:12px 0;border:none;border-radius:0 14px 14px 0;background:var(--tp);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
 .toc-tab.show{display:flex}
 .toc-tab svg{width:17px;height:17px;flex:none}
 .toc-tab.right{left:auto;right:0;border-radius:14px 0 0 14px;box-shadow:-2px 4px 16px rgba(15,43,76,.38)}
