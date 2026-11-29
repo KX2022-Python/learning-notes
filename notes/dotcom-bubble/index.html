@@ -35,31 +35,7 @@
         --bad-soft: #f9e3e0;
         --shadow: 0 1px 2px rgba(60, 45, 20, .06), 0 10px 28px -18px rgba(60, 45, 20, .35);
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #161210;
-          --surface: #211a16;
-          --surface-2: #2a211b;
-          --ink: #ece3d3;
-          --ink-2: #b7a892;
-          --ink-3: #8d7f6a;
-          --line: #3d332a;
-          --red: #f08d7e;
-          --red-deep: #f6bcb0;
-          --red-soft: #40231d;
-          --taupe: #c4a87e;
-          --taupe-soft: #372b1f;
-          --steel: #a9bcd6;
-          --steel-soft: #26313f;
-          --good: #7fd6a2;
-          --good-soft: #1d3527;
-          --warn: #e8c268;
-          --warn-soft: #3d3016;
-          --bad: #f0958a;
-          --bad-soft: #40201c;
-          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.7);
-        }
-      }
+      
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
       img, svg, video, iframe, audio { max-width: 100%; }
@@ -258,7 +234,7 @@
       .chain-node.turn .cn-dot { border-color: var(--warn); }
       .chain-node.fall .cn-dot { border-color: var(--red); color: var(--red-deep); }
       .chain-node.fall.last .cn-dot { background: var(--red); border-color: var(--red); color: #fff; }
-      @media (prefers-color-scheme: dark) { .chain-node.fall.last .cn-dot { color: #2a130e; } }
+      
       .cn-line { width: 2px; flex: 1; background: var(--line); margin-top: 4px; min-height: 10px; }
       .chain-node:last-child .cn-line { display: none; }
       .cn-body { padding: 4px 0 20px; min-width: 0; }
@@ -280,7 +256,7 @@
         width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff;
         display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 8px;
       }
-      @media (prefers-color-scheme: dark) { .step .n { color: #2a130e; } }
+      
       .step h4 { margin: 0 0 4px; font-size: 15.5px; }
       .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
       .step .watch { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
@@ -456,27 +432,7 @@
         --chart-line: #b3352b;
         --shadow: 0 1px 2px rgba(28,26,22,.05), 0 8px 24px -12px rgba(28,26,22,.12);
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #14120f;
-          --surface: #1e1b17;
-          --surface-2: #26221d;
-          --ink: #ece7dc;
-          --ink-2: #b3ac9d;
-          --ink-3: #7e7769;
-          --line: #37322a;
-          --red: #e0685e;
-          --red-soft: #3a2320;
-          --amber: #dda544;
-          --amber-soft: #382c18;
-          --green: #4cb383;
-          --green-soft: #1d2f26;
-          --teal: #4fb3a9;
-          --chart-grid: #37322a;
-          --chart-line: #e0685e;
-          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
-        }
-      }
+      
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -625,7 +581,7 @@
       .lamp.on { background: var(--red); color: #fff; }
       .lamp.half { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
       .lamp.off { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
-      @media (prefers-color-scheme: dark) { .lamp.on { color: #1c1210; } }
+      
       @media (max-width: 560px) { .flags li { grid-template-columns: 26px 1fr; } .flags .lamp { grid-column: 2; justify-self: start; } }
 
       /* ---------- playbook ---------- */
@@ -705,6 +661,10 @@ html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surf
   section{scroll-margin-top:14px}
 }
 </style>
+<style id="ln-scheme-fix">html[data-theme="ocean"],html[data-theme="nebula"],html[data-theme="cocoa"]{--paper:#14120f;--amber:#dda544;--amber-soft:#382c18;--green:#4cb383;--green-soft:#1d2f26;--teal:#4fb3a9;--chart-grid:#37322a;--chart-line:#e0685e;}
+html[data-theme="ocean"] .chain-node.fall.last .cn-dot,html[data-theme="nebula"] .chain-node.fall.last .cn-dot,html[data-theme="cocoa"] .chain-node.fall.last .cn-dot{color: #2a130e;}
+html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-theme="cocoa"] .step .n{color: #2a130e;}
+html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-theme="cocoa"] .lamp.on{color: #1c1210;}</style>
 
 </head>
 <body>
