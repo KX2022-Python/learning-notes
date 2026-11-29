@@ -1369,5 +1369,657 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 
 
 
+<style id="ln-audiobar-style">
+/* 吸底迷你播放条＋选集面板（纯主题变量，兼容 6 套明暗主题，z-index 位于正文之上、抽屉与主题面板之下） */
+html.ln-ab-on{scroll-padding-bottom:calc(var(--ln-ab-h,72px) + 16px)}
+body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
+.ln-ab-root{position:fixed;left:0;right:0;bottom:0;z-index:80;pointer-events:none;font-family:inherit}
+.ln-ab-root[hidden]{display:none}
+.ln-ab-bar{position:relative;width:100%;background:var(--surface,var(--card));color:var(--ink);border-top:1px solid var(--line);box-shadow:var(--shadow);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s linear .24s}
+.ln-ab-root.open .ln-ab-bar{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s}
+.ln-ab-in{max-width:980px;margin:0 auto;padding:8px 12px;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(160px,1fr) minmax(200px,1.25fr) auto;grid-template-areas:"ctrl info prog acts";align-items:center;gap:6px 12px}
+.ln-ab-ctrl{grid-area:ctrl;display:flex;align-items:center;gap:2px;flex:none}
+.ln-ab-info{grid-area:info;min-width:0;overflow:hidden;display:flex;align-items:center;gap:8px}
+.ln-ab-title{min-width:0;flex:1;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-ab-badge{flex:none;font-size:11.5px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:999px;background:var(--red-soft);color:var(--red-deep);white-space:nowrap}
+.ln-ab-badge[hidden]{display:none}
+.ln-ab-prog{grid-area:prog;min-width:0;display:flex;align-items:center;gap:8px}
+.ln-ab-time{flex:none;font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln-ab-range{flex:1;min-width:60px;width:100%;height:32px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation}
+.ln-ab-range:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.ln-ab-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--red) 0%,var(--red) var(--ln-p,0%),var(--line) var(--ln-p,0%),var(--line) 100%)}
+.ln-ab-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-4px;border-radius:50%;background:var(--red);border:none;box-shadow:var(--shadow)}
+.ln-ab-range::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+.ln-ab-range::-moz-range-progress{height:6px;border-radius:999px;background:var(--red)}
+.ln-ab-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:none;box-shadow:var(--shadow)}
+.ln-ab-acts{grid-area:acts;display:flex;align-items:center;gap:2px;flex:none}
+.ln-ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 8px;margin:0;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;flex:none;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.ln-ab-btn svg{width:20px;height:20px;flex:none;display:block}
+.ln-ab-btn:hover{background:var(--surface-2)}
+.ln-ab-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ln-ab-btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.ln-ab-btn[aria-disabled="true"]:hover{background:transparent}
+.ln-ab-play{background:var(--tp);color:var(--tp-ink);padding:0}
+.ln-ab-play:hover{background:var(--tp);opacity:.92}
+.ln-ab-listbtn[aria-expanded="true"]{background:var(--red-soft);color:var(--red-deep);border-color:var(--line)}
+.ln-ab-count{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.ln-ab-sheet{max-width:980px;margin:0 auto;padding:0 12px 8px;box-sizing:border-box;display:flex;justify-content:flex-end;pointer-events:none}
+.ln-ab-panel{width:min(100%,420px);max-height:min(56vh,380px);display:flex;flex-direction:column;background:var(--surface,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;pointer-events:auto;transform-origin:bottom right;transition:opacity .16s ease,transform .16s ease}
+.ln-ab-panel[hidden]{display:none}
+.ln-ab-phd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:700;flex:none}
+.ln-ab-phd-meta{font-size:12px;font-weight:600;color:var(--ink-2)}
+.ln-ab-items{list-style:none;margin:0;padding:6px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ln-ab-items li{margin:0;padding:0}
+.ln-ab-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;margin:0;border:none;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:14px;line-height:1.4;text-align:left;cursor:pointer;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ln-ab-item:hover{background:var(--surface-2)}
+.ln-ab-item:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.ln-ab-item.active{background:var(--red-soft);color:var(--red-deep);font-weight:700}
+.ln-ab-idx{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2)}
+.ln-ab-item.active .ln-ab-idx{background:var(--tp);color:var(--tp-ink)}
+.ln-ab-itext{min-width:0;flex:1;overflow-wrap:break-word}
+@media (max-width:719px){
+  .ln-ab-in{padding:6px 10px 8px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"info info acts" "ctrl prog prog";gap:2px 8px}
+  .ln-ab-prog{display:grid;grid-template-columns:1fr auto;grid-template-areas:"rng rng" "cur dur";gap:0 8px;align-items:center}
+  .ln-ab-range{grid-area:rng;height:26px}
+  .ln-ab-cur{grid-area:cur;justify-self:start;font-size:11.5px;line-height:1.1}
+  .ln-ab-dur{grid-area:dur;justify-self:end;font-size:11.5px;line-height:1.1}
+  .ln-ab-count{display:none}
+  .ln-ab-sheet{padding:0 10px 6px}
+  .ln-ab-panel{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ln-ab-bar,.ln-ab-btn,.ln-ab-panel{transition:none}
+}
+</style>
+<script id="ln-audiobar-script">
+(function(){
+  'use strict';
+  // 收集当前看板所有音频元素（优先 #audio 内，兼容无 #audio 容器的看板如 witness-nichao）
+  var sec = document.getElementById('audio');
+  var nodes = sec ? Array.prototype.slice.call(sec.querySelectorAll('audio')) : [];
+  if (!nodes.length) nodes = Array.prototype.slice.call(document.querySelectorAll('audio'));
+  if (!nodes.length) return;
+
+  // 提取看板 slug（用于隔离 localStorage 续播记忆键）
+  function getSlug() {
+    var p = (location.pathname || '').replace(/\/index\.html?$/i, '').replace(/\/+$/, '');
+    var seg = p.split('/').filter(Boolean).pop() || 'note';
+    return seg.replace(/\.html?$/i, '') || 'note';
+  }
+  var slug = getSlug();
+
+  // 解析每集标题：优先 audio 的 aria-label，缺失时回退最近的 .ep-no/.ep-num 与 .ep-title
+  var tracks = nodes.map(function(audio, idx) {
+    var aria = (audio.getAttribute('aria-label') || '').trim();
+    var box = audio.closest('.ep, .episode') || audio.parentElement;
+    var numEl = box ? box.querySelector('.ep-no, .ep-num') : null;
+    var titleEl = box ? box.querySelector('.ep-title') : null;
+    var numText = numEl ? numEl.textContent.trim() : '';
+    var titleText = titleEl ? titleEl.textContent.trim() : '';
+    var label = aria;
+    if (!label) {
+      if (numText && titleText) label = numText + '：' + titleText;
+      else label = titleText || numText || ('第 ' + (idx + 1) + ' 集');
+    }
+    return {
+      idx: idx,
+      seq: idx + 1,
+      audio: audio,
+      label: label,
+      restored: false,
+      pendingRestore: false,
+      lastSaveAt: 0
+    };
+  });
+
+  // 续播记忆读写（键名：ln-pos:<看板slug>:<集序号>）
+  function posKey(seq) { return 'ln-pos:' + slug + ':' + seq; }
+  function readPos(seq) {
+    try {
+      var raw = localStorage.getItem(posKey(seq));
+      if (raw == null) return null;
+      var val = parseFloat(raw);
+      return (isFinite(val) && val > 0) ? val : null;
+    } catch (e) { return null; }
+  }
+  function writePos(seq, timeSec) {
+    if (!isFinite(timeSec) || timeSec <= 0) return;
+    try { localStorage.setItem(posKey(seq), String(Math.floor(timeSec * 10) / 10)); } catch (e) {}
+  }
+  function clearPos(seq) {
+    try { localStorage.removeItem(posKey(seq)); } catch (e) {}
+  }
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '--:--';
+    var total = Math.floor(sec);
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    var mm = (h > 0 && m < 10) ? ('0' + m) : String(m);
+    var ss = s < 10 ? ('0' + s) : String(s);
+    return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+  }
+
+  // 构建播放条与选集面板 DOM，并插在 #tocSheet 之前以保证同等 z-index:80 下严格位于抽屉之下
+  var ICON_PREV = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6V6zm3.5 6 8.5 6V6l-8.5 6z"/></svg>';
+  var ICON_NEXT = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z"/></svg>';
+  var ICON_PLAY = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
+  var ICON_PAUSE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 5.5h4v13h-4v-13zm7 0h4v13h-4v-13z"/></svg>';
+  var ICON_LIST = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+  var ICON_CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+  var root = document.createElement('div');
+  root.className = 'ln-ab-root';
+  root.id = 'lnAudioBarRoot';
+  root.hidden = true;
+
+  var sheet = document.createElement('div');
+  sheet.className = 'ln-ab-sheet';
+
+  var panel = document.createElement('div');
+  panel.className = 'ln-ab-panel';
+  panel.id = 'lnAbPanel';
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', '音频选集列表');
+  panel.hidden = true;
+
+  var phd = document.createElement('div');
+  phd.className = 'ln-ab-phd';
+  var phdTitle = document.createElement('span');
+  phdTitle.textContent = '选集播放';
+  var phdMeta = document.createElement('span');
+  phdMeta.className = 'ln-ab-phd-meta';
+  phdMeta.textContent = '共 ' + tracks.length + ' 集';
+  phd.appendChild(phdTitle);
+  phd.appendChild(phdMeta);
+
+  var listEl = document.createElement('ul');
+  listEl.className = 'ln-ab-items';
+  listEl.setAttribute('role', 'list');
+
+  var itemBtns = tracks.map(function(tr) {
+    var li = document.createElement('li');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ln-ab-item';
+    btn.dataset.idx = String(tr.idx);
+    var idxSpan = document.createElement('span');
+    idxSpan.className = 'ln-ab-idx';
+    idxSpan.textContent = String(tr.seq);
+    var textSpan = document.createElement('span');
+    textSpan.className = 'ln-ab-itext';
+    textSpan.textContent = tr.label;
+    btn.appendChild(idxSpan);
+    btn.appendChild(textSpan);
+    li.appendChild(btn);
+    listEl.appendChild(li);
+    return btn;
+  });
+
+  panel.appendChild(phd);
+  panel.appendChild(listEl);
+  sheet.appendChild(panel);
+
+  var bar = document.createElement('aside');
+  bar.className = 'ln-ab-bar';
+  bar.id = 'lnAudioBar';
+  bar.setAttribute('aria-label', '音频迷你播放条');
+
+  var inner = document.createElement('div');
+  inner.className = 'ln-ab-in';
+
+  var ctrl = document.createElement('div');
+  ctrl.className = 'ln-ab-ctrl';
+
+  var btnPrev = document.createElement('button');
+  btnPrev.type = 'button';
+  btnPrev.className = 'ln-ab-btn ln-ab-prev';
+  btnPrev.setAttribute('aria-label', '上一集');
+  btnPrev.innerHTML = ICON_PREV;
+
+  var btnPlay = document.createElement('button');
+  btnPlay.type = 'button';
+  btnPlay.className = 'ln-ab-btn ln-ab-play';
+  btnPlay.setAttribute('aria-label', '播放');
+  btnPlay.innerHTML = ICON_PLAY;
+
+  var btnNext = document.createElement('button');
+  btnNext.type = 'button';
+  btnNext.className = 'ln-ab-btn ln-ab-next';
+  btnNext.setAttribute('aria-label', '下一集');
+  btnNext.innerHTML = ICON_NEXT;
+
+  ctrl.appendChild(btnPrev);
+  ctrl.appendChild(btnPlay);
+  ctrl.appendChild(btnNext);
+
+  var info = document.createElement('div');
+  info.className = 'ln-ab-info';
+
+  var titleEl = document.createElement('div');
+  titleEl.className = 'ln-ab-title';
+
+  var badgeEl = document.createElement('span');
+  badgeEl.className = 'ln-ab-badge';
+  badgeEl.textContent = '已播完';
+  badgeEl.hidden = true;
+
+  info.appendChild(titleEl);
+  info.appendChild(badgeEl);
+
+  var prog = document.createElement('div');
+  prog.className = 'ln-ab-prog';
+
+  var curEl = document.createElement('span');
+  curEl.className = 'ln-ab-time ln-ab-cur';
+  curEl.textContent = '0:00';
+
+  var range = document.createElement('input');
+  range.type = 'range';
+  range.className = 'ln-ab-range';
+  range.min = '0';
+  range.max = '100';
+  range.step = '0.1';
+  range.value = '0';
+  range.setAttribute('aria-label', '播放进度');
+
+  var durEl = document.createElement('span');
+  durEl.className = 'ln-ab-time ln-ab-dur';
+  durEl.textContent = '--:--';
+
+  prog.appendChild(curEl);
+  prog.appendChild(range);
+  prog.appendChild(durEl);
+
+  var acts = document.createElement('div');
+  acts.className = 'ln-ab-acts';
+
+  var btnList = document.createElement('button');
+  btnList.type = 'button';
+  btnList.className = 'ln-ab-btn ln-ab-listbtn';
+  btnList.setAttribute('aria-label', '选集列表');
+  btnList.setAttribute('aria-expanded', 'false');
+  btnList.setAttribute('aria-controls', 'lnAbPanel');
+  btnList.innerHTML = ICON_LIST + '<span class="ln-ab-count">1/' + tracks.length + '</span>';
+  var countEl = btnList.querySelector('.ln-ab-count');
+
+  var btnClose = document.createElement('button');
+  btnClose.type = 'button';
+  btnClose.className = 'ln-ab-btn ln-ab-close';
+  btnClose.setAttribute('aria-label', '停止并关闭播放条');
+  btnClose.innerHTML = ICON_CLOSE;
+
+  acts.appendChild(btnList);
+  acts.appendChild(btnClose);
+
+  inner.appendChild(ctrl);
+  inner.appendChild(info);
+  inner.appendChild(prog);
+  inner.appendChild(acts);
+  bar.appendChild(inner);
+
+  root.appendChild(sheet);
+  root.appendChild(bar);
+
+  var tocSheet = document.getElementById('tocSheet');
+  if (tocSheet && tocSheet.parentNode) tocSheet.parentNode.insertBefore(root, tocSheet);
+  else document.body.appendChild(root);
+
+  // 状态变量
+  var activeIdx = -1;
+  var barVisible = false;
+  var panelOpen = false;
+  var isDragging = false;
+  var finishedLast = false;
+
+  function syncBarPadding() {
+    if (!barVisible) {
+      document.documentElement.classList.remove('ln-ab-on');
+      document.body.classList.remove('ln-ab-on');
+      document.documentElement.style.removeProperty('--ln-ab-h');
+      return;
+    }
+    var h = Math.ceil(bar.getBoundingClientRect().height || bar.offsetHeight || 72);
+    document.documentElement.style.setProperty('--ln-ab-h', h + 'px');
+    document.documentElement.classList.add('ln-ab-on');
+    document.body.classList.add('ln-ab-on');
+  }
+
+  function showBar() {
+    if (!barVisible) {
+      barVisible = true;
+      root.hidden = false;
+      // 触发重排以保证升起过渡生效
+      void bar.offsetHeight;
+      root.classList.add('open');
+      syncBarPadding();
+    } else {
+      syncBarPadding();
+    }
+  }
+
+  function setPanelOpen(open) {
+    panelOpen = !!open;
+    panel.hidden = !panelOpen;
+    btnList.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
+    if (panelOpen && activeIdx >= 0 && itemBtns[activeIdx]) {
+      try { itemBtns[activeIdx].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  function hideBar() {
+    setPanelOpen(false);
+    if (!barVisible) return;
+    barVisible = false;
+    root.classList.remove('open');
+    root.hidden = true;
+    syncBarPadding();
+  }
+
+  function setRangeVisual(cur, dur) {
+    var hasDur = isFinite(dur) && dur > 0;
+    var safeCur = (isFinite(cur) && cur >= 0) ? cur : 0;
+    if (hasDur) {
+      if (safeCur > dur) safeCur = dur;
+      range.disabled = false;
+      range.max = String(dur);
+      range.value = String(safeCur);
+      var pct = (safeCur / dur) * 100;
+      range.style.setProperty('--ln-p', pct.toFixed(2) + '%');
+      curEl.textContent = fmtTime(safeCur);
+      durEl.textContent = fmtTime(dur);
+      range.setAttribute('aria-valuetext', fmtTime(safeCur) + ' / ' + fmtTime(dur));
+    } else {
+      range.disabled = true;
+      range.max = '100';
+      range.value = '0';
+      range.style.setProperty('--ln-p', '0%');
+      curEl.textContent = fmtTime(safeCur);
+      durEl.textContent = '--:--';
+      range.setAttribute('aria-valuetext', fmtTime(safeCur));
+    }
+  }
+
+  function updateUI() {
+    if (activeIdx < 0 || !tracks[activeIdx]) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    titleEl.textContent = tr.label;
+    titleEl.title = tr.label;
+    badgeEl.hidden = !finishedLast;
+
+    var playing = !a.paused && !a.ended;
+    btnPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    btnPlay.setAttribute('aria-label', playing ? '暂停' : '播放');
+    btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+
+    btnPrev.setAttribute('aria-disabled', activeIdx <= 0 ? 'true' : 'false');
+    btnNext.setAttribute('aria-disabled', activeIdx >= tracks.length - 1 ? 'true' : 'false');
+    if (countEl) countEl.textContent = tr.seq + '/' + tracks.length;
+
+    itemBtns.forEach(function(b, i) {
+      var on = i === activeIdx;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+
+    if (!isDragging) setRangeVisual(a.currentTime, a.duration);
+    if (barVisible) syncBarPadding();
+  }
+
+  function pauseOthers(exceptIdx) {
+    tracks.forEach(function(tr, i) {
+      if (i !== exceptIdx && !tr.audio.paused) {
+        try { tr.audio.pause(); } catch (e) {}
+      }
+    });
+  }
+
+  // 尝试从 localStorage 恢复续播点（仅当存档严格落在 (5, duration - 10) 内）
+  function tryRestore(tr) {
+    if (tr.restored) return;
+    var a = tr.audio;
+    if (!isFinite(a.duration) || a.duration <= 0) {
+      tr.pendingRestore = true;
+      return;
+    }
+    tr.pendingRestore = false;
+    tr.restored = true;
+    var saved = readPos(tr.seq);
+    if (saved !== null && saved > 5 && saved < a.duration - 10 && a.currentTime < 5) {
+      try { a.currentTime = saved; } catch (e) {}
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    }
+  }
+
+  function switchTo(idx, autoPlay) {
+    if (idx < 0 || idx >= tracks.length) return;
+    pauseOthers(idx);
+    activeIdx = idx;
+    finishedLast = false;
+    var tr = tracks[idx];
+    var a = tr.audio;
+    if (a.ended) {
+      try { a.currentTime = 0; } catch (e) {}
+    }
+    showBar();
+    updateUI();
+    if (autoPlay) {
+      try {
+        var p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      } catch (e) {}
+    }
+  }
+
+  // 绑定所有原生 <audio> 事件，实现单一播放、自动连播、续播记忆与双向状态同步
+  // 同时防止页面既有预加载脚本在音频已播放/已加载元数据时再次调用 load() 中断播放并清零进度
+  var nativeLoad = HTMLMediaElement.prototype.load;
+  tracks.forEach(function(tr) {
+    var a = tr.audio;
+    if (typeof nativeLoad === 'function') {
+      a.load = function() {
+        if (!a.paused || a.readyState >= 1 || a.currentTime > 0) return;
+        return nativeLoad.apply(this, arguments);
+      };
+    }
+
+    a.addEventListener('play', function() {
+      pauseOthers(tr.idx);
+      activeIdx = tr.idx;
+      finishedLast = false;
+      tryRestore(tr);
+      tr.lastSaveAt = Date.now();
+      showBar();
+      updateUI();
+    });
+
+    a.addEventListener('pause', function() {
+      var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+      if (!a.ended && !nearEnd && a.currentTime > 0) {
+        writePos(tr.seq, a.currentTime);
+        tr.lastSaveAt = Date.now();
+      }
+      if (tr.idx === activeIdx) updateUI();
+    });
+
+    a.addEventListener('timeupdate', function() {
+      if (!a.paused && !a.ended && a.currentTime > 0) {
+        var now = Date.now();
+        if (now - tr.lastSaveAt >= 5000) {
+          var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+          if (!nearEnd) {
+            writePos(tr.seq, a.currentTime);
+            tr.lastSaveAt = now;
+          }
+        }
+      }
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    });
+
+    function onMeta() {
+      if (tr.pendingRestore && !a.paused) {
+        tryRestore(tr);
+      }
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    }
+    a.addEventListener('loadedmetadata', onMeta);
+    a.addEventListener('durationchange', onMeta);
+    a.addEventListener('canplay', onMeta);
+
+    a.addEventListener('seeked', function() {
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    });
+
+    a.addEventListener('ended', function() {
+      clearPos(tr.seq);
+      tr.restored = true;
+      tr.pendingRestore = false;
+      if (tr.idx !== activeIdx) return;
+      if (tr.idx + 1 < tracks.length) {
+        switchTo(tr.idx + 1, true);
+      } else {
+        finishedLast = true;
+        updateUI();
+      }
+    });
+  });
+
+  // 播放条交互事件
+  btnPlay.addEventListener('click', function() {
+    if (activeIdx < 0) {
+      switchTo(0, true);
+      return;
+    }
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (a.paused || a.ended) {
+      if (a.ended) {
+        try { a.currentTime = 0; } catch (e) {}
+      }
+      finishedLast = false;
+      try {
+        var p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      } catch (e) {}
+    } else {
+      try { a.pause(); } catch (e) {}
+    }
+  });
+
+  btnPrev.addEventListener('click', function() {
+    if (activeIdx <= 0) return;
+    switchTo(activeIdx - 1, true);
+  });
+
+  btnNext.addEventListener('click', function() {
+    if (activeIdx < 0 || activeIdx >= tracks.length - 1) return;
+    switchTo(activeIdx + 1, true);
+  });
+
+  btnList.addEventListener('click', function(e) {
+    e.stopPropagation();
+    setPanelOpen(!panelOpen);
+  });
+
+  listEl.addEventListener('click', function(e) {
+    var btn = e.target.closest('.ln-ab-item');
+    if (!btn) return;
+    var idx = parseInt(btn.dataset.idx, 10);
+    if (!isNaN(idx)) {
+      setPanelOpen(false);
+      switchTo(idx, true);
+    }
+  });
+
+  btnClose.addEventListener('click', function() {
+    tracks.forEach(function(tr) {
+      if (!tr.audio.paused) {
+        try { tr.audio.pause(); } catch (e) {}
+      }
+    });
+    hideBar();
+  });
+
+  // 进度条拖动与点击定位
+  function applySeek(saveNow) {
+    if (activeIdx < 0) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (!isFinite(a.duration) || a.duration <= 0) return;
+    var val = parseFloat(range.value);
+    if (!isFinite(val)) return;
+    if (val < 0) val = 0;
+    if (val > a.duration) val = a.duration;
+    setRangeVisual(val, a.duration);
+    try { a.currentTime = val; } catch (e) {}
+    tr.restored = true;
+    finishedLast = false;
+    badgeEl.hidden = true;
+    if (saveNow && val > 0 && val < a.duration - 0.5) {
+      writePos(tr.seq, val);
+      tr.lastSaveAt = Date.now();
+    }
+  }
+
+  range.addEventListener('pointerdown', function() { isDragging = true; });
+  range.addEventListener('mousedown', function() { isDragging = true; });
+  range.addEventListener('touchstart', function() { isDragging = true; }, { passive: true });
+  range.addEventListener('input', function() { applySeek(false); });
+  range.addEventListener('change', function() {
+    isDragging = false;
+    applySeek(true);
+  });
+  function endDrag() { isDragging = false; }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('touchend', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // 点击选集面板外部或按 Esc 自动收起
+  document.addEventListener('click', function(e) {
+    if (!panelOpen) return;
+    if (!panel.contains(e.target) && !btnList.contains(e.target)) {
+      setPanelOpen(false);
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && panelOpen) {
+      setPanelOpen(false);
+      try { btnList.focus(); } catch (err) {}
+    }
+  });
+
+  // 视口尺寸变化时同步 body 底部留白；页面离开前兜底保存正在播放的进度
+  window.addEventListener('resize', function() {
+    if (barVisible) syncBarPadding();
+  });
+  if ('ResizeObserver' in window) {
+    try {
+      new ResizeObserver(function() {
+        if (barVisible) syncBarPadding();
+      }).observe(bar);
+    } catch (e) {}
+  }
+  window.addEventListener('pagehide', function() {
+    if (activeIdx < 0) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (!a.paused && !a.ended && a.currentTime > 0) {
+      var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+      if (!nearEnd) writePos(tr.seq, a.currentTime);
+    }
+  });
+})();
+</script>
 </body>
 </html>
