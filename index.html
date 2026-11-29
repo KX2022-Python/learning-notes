@@ -74,15 +74,15 @@ h2{font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;fon
 
 /* list view */
 .grid.list{grid-template-columns:1fr;gap:12px}
-.grid.list .card{display:grid;grid-template-columns:15em minmax(0,1fr) auto;grid-template-areas:"title hook meta" "title tags meta";column-gap:28px;row-gap:8px;align-items:start;padding:20px 24px}
+.grid.list .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.3fr) minmax(0,1.3fr);grid-template-areas:"title hook meta" "title tags meta";column-gap:clamp(16px,2.2vw,28px);row-gap:clamp(6px,.8vw,10px);align-items:start;padding:clamp(18px,2.2vw,24px) clamp(20px,2.6vw,26px)}
 .grid.list h2{margin:0;font-size:19px}
 .grid.list .card .listtitle{grid-area:title;align-self:center}
 .grid.list .hook{grid-area:hook}
 .grid.list .cardtags{grid-area:tags;margin:0}
-.grid.list .meta{grid-area:meta;align-self:center;border:0;margin:0;padding:0}
+.grid.list .meta{grid-area:meta;align-self:center;justify-content:flex-end;border:0;margin:0;padding:0}
 .grid.list .facts{white-space:nowrap}
 @media (max-width:880px){
-.grid.list .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "hook" "tags" "meta";row-gap:8px;padding:18px 20px}
+.grid.list .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "hook" "tags" "meta";row-gap:clamp(6px,.8vw,10px);padding:clamp(16px,4vw,20px) clamp(18px,5vw,22px)}
 .grid.list .card .listtitle{align-self:start}
 .grid.list .meta{align-self:start;width:100%}
 }
