@@ -74,12 +74,18 @@ h2{font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;fon
 
 /* list view */
 .grid.list{grid-template-columns:1fr;gap:12px}
-.grid.list .card{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:18px;padding:18px 22px}
-.grid.list .top{margin:0;gap:12px}
+.grid.list .card{display:grid;grid-template-columns:15em minmax(0,1fr) auto;grid-template-areas:"title hook meta" "title tags meta";column-gap:28px;row-gap:8px;align-items:start;padding:20px 24px}
 .grid.list h2{margin:0;font-size:19px}
-.grid.list .hook{flex:1 1 260px}
-.grid.list .cardtags{margin:0}
-.grid.list .meta{border:0;margin:0;padding:0;margin-left:auto}
+.grid.list .card .listtitle{grid-area:title;align-self:center}
+.grid.list .hook{grid-area:hook}
+.grid.list .cardtags{grid-area:tags;margin:0}
+.grid.list .meta{grid-area:meta;align-self:center;border:0;margin:0;padding:0}
+.grid.list .facts{white-space:nowrap}
+@media (max-width:880px){
+.grid.list .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "hook" "tags" "meta";row-gap:8px;padding:18px 20px}
+.grid.list .card .listtitle{align-self:start}
+.grid.list .meta{align-self:start;width:100%}
+}
 
 /* deck view */
 .grid.deck{display:block;position:relative;height:clamp(470px,68dvh,580px);perspective:1400px}
