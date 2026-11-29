@@ -778,9 +778,7 @@ html[data-theme="forest"]{color-scheme:light;--bg:#EDF2EA;--surface:#FBFDF8;--su
 html[data-theme="rouge"]{color-scheme:light;--bg:#F8EFE9;--surface:#FFFBF6;--surface-2:#F3E3D8;--ink:#33201C;--ink-2:#6B4A42;--ink-3:#9A7B72;--line:#E7CFC2;--red:#B03A2E;--red-deep:#8C2B21;--red-soft:#FAE7E0;--taupe:#8A6A4F;--taupe-soft:#F1E4D2;--steel:#5D6B7A;--steel-soft:#E7EBEF;--good:#1E7A46;--good-soft:#E2F2E7;--warn:#96660A;--warn-soft:#F6ECD0;--bad:#B3352C;--bad-soft:#F9E3E0;--shadow:0 1px 2px rgba(51,32,28,.06),0 10px 28px -18px rgba(51,32,28,.35);--card:#FFFBF6;--text:#33201C;--muted:#7A5B53;--mint:#B03A2E;--mint-soft:#FAE0D8;--deep:#5B2333;--shadow-up:0 4px 8px rgba(51,32,28,.07),0 14px 34px rgba(51,32,28,.12);--tp:#5B2333;--tp-ink:#FAE0D8;--btn:#5B2333}
 html[data-theme="grape"]{color-scheme:light;--bg:#F0EDF8;--surface:#FCFBFF;--surface-2:#E5E0F2;--ink:#28203D;--ink-2:#554A75;--ink-3:#8A80A8;--line:#D8D0EA;--red:#6D4FC2;--red-deep:#4E3596;--red-soft:#E9E2FA;--taupe:#6E6390;--taupe-soft:#EAE6F4;--steel:#4A6FA5;--steel-soft:#E2EAF4;--good:#1E7A46;--good-soft:#E2F2E7;--warn:#96660A;--warn-soft:#F6ECD0;--bad:#B3352C;--bad-soft:#F9E3E0;--shadow:0 1px 2px rgba(40,32,61,.06),0 10px 28px -18px rgba(40,32,61,.35);--card:#FCFBFF;--text:#28203D;--muted:#6A6088;--mint:#6D4FC2;--mint-soft:#E4DBFA;--deep:#3B2A5D;--shadow-up:0 4px 8px rgba(40,32,61,.07),0 14px 34px rgba(40,32,61,.12);--tp:#3B2A5D;--tp-ink:#E4DBFA;--btn:#3B2A5D}
 .views button[aria-pressed="true"]{background:var(--btn,#0F2B4C)!important;color:#F4F8FF!important}
-.theme-btn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:96;width:47px;height:47px;border-radius:50%;border:1px solid rgba(127,127,127,.25);background:var(--tp,#0F2B4C);color:var(--tp-ink,#B9F4D8);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(10,20,35,.30);-webkit-tap-highlight-color:transparent}
-.theme-btn svg{width:23px;height:23px}
-.theme-panel{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:96;width:196px;background:var(--surface,var(--card,#fff));color:var(--ink,var(--text,#222));border:1px solid var(--line,#ddd);border-radius:16px;box-shadow:0 16px 40px rgba(10,20,35,.25);padding:8px;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.theme-panel{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:96;width:196px;background:var(--surface,var(--card,#fff));color:var(--ink,var(--text,#222));border:1px solid var(--line,#ddd);border-radius:16px;box-shadow:0 16px 40px rgba(10,20,35,.25);padding:8px;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .theme-panel.open{opacity:1;transform:none;pointer-events:auto}
 .theme-panel .th-hd{font-size:12px;letter-spacing:.14em;color:var(--ink-3,var(--muted,#888));padding:6px 10px 4px;font-weight:700}
 .theme-panel button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:none;background:transparent;color:inherit;font:inherit;font-size:14.5px;border-radius:10px;cursor:pointer;text-align:left}
@@ -789,9 +787,33 @@ html[data-theme="grape"]{color-scheme:light;--bg:#F0EDF8;--surface:#FCFBFF;--sur
 .theme-panel .ck{margin-left:auto;font-size:13px;color:var(--red,var(--mint,#2FBF8F));visibility:hidden}
 .theme-panel button.on .ck{visibility:visible}
 </style>
+.theme-row{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:7px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.theme-row svg{width:17px;height:17px;flex:none;color:var(--red)}
+.theme-row .tr-name{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--ink-3)}
+.theme-row:hover{background:var(--surface-2)}
+.layout.toc-collapsed .theme-row{display:none}
+.theme-tool{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--deep);cursor:pointer;flex:none}
+.theme-tool svg{width:20px;height:20px}
+
+<style id="ln-board-fix">
+.back-home{display:inline-flex;align-items:center;gap:5px;color:var(--red);text-decoration:none;font-size:14.5px;font-weight:600;padding:6px 2px;margin-bottom:4px;-webkit-tap-highlight-color:transparent}
+.back-home svg{width:15px;height:15px;flex:none}
+.back-home:hover{text-decoration:underline}
+@media (min-width:881px){
+  .layout{position:static;height:auto;padding:0;align-items:start}
+  .sidebar{height:auto;min-height:0;align-self:stretch;overflow:visible}
+  nav.toc{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow-y:auto;flex:none;padding-right:4px}
+  .layout.toc-collapsed nav.toc{max-height:0}
+  .layout main{overflow:visible;min-height:0;padding-right:0;overscroll-behavior:auto}
+  section{scroll-margin-top:14px}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
+      <a class="back-home" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>学习笔记</a>
+      
 <header class="hero">
 <span class="hero-kicker">营销理论研究 · Marketing Theory</span>
 <h1>紫牛理论</h1>
@@ -1411,14 +1433,12 @@ document.querySelectorAll('audio').forEach(function(a,i){a.preload='metadata';if
 </script>
 
 <style>
-.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;flex-direction:column;align-items:center;gap:6px;width:31px;padding:13px 0 14px;border:none;border-radius:0 14px 14px 0;background:var(--tp,#0F2B4C);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
+.toc-tab{position:fixed;left:0;top:38%;z-index:90;display:none;align-items:center;justify-content:center;width:31px;padding:12px 0;border:none;border-radius:0 14px 14px 0;background:var(--tp,#0F2B4C);color:var(--tp-ink,#B9F4D8);box-shadow:2px 4px 16px rgba(15,43,76,.38);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1)}
 .toc-tab.show{display:flex}
 .toc-tab svg{width:17px;height:17px;flex:none}
-.toc-tab .tt{writing-mode:vertical-rl;font-size:12.5px;font-weight:700;letter-spacing:.26em;line-height:1}
 .toc-tab.right{left:auto;right:0;border-radius:14px 0 0 14px;box-shadow:-2px 4px 16px rgba(15,43,76,.38)}
 .toc-tab.drag{transition:none;opacity:.88}
 body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
-@media (min-width:881px){.toc-tab{display:none!important}}
 .toc-sheet{position:fixed;inset:0;z-index:80;pointer-events:none}
 .toc-sheet .bk{position:absolute;inset:0;background:rgba(9,17,28,.48);opacity:0;transition:opacity .25s ease}
 .toc-sheet .panel{position:absolute;left:0;top:0;bottom:0;width:min(78vw,300px);overflow:auto;background:var(--surface,#fff);padding:14px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:8px 0 30px rgba(0,0,0,.25);transform:translateX(-103%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
@@ -1430,24 +1450,31 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 .toc-sheet .panel .x{border:1px solid var(--line,#d8d2c4);background:transparent;color:var(--ink,#1c2733);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
 .toc-sheet .panel a{display:block;padding:11px 4px;color:var(--ink,#1c2733);text-decoration:none;font-size:15.5px;border-bottom:1px solid var(--line,#e5e0d0)}
 .toc-sheet .panel a:last-child{border-bottom:none}
+.toc-sheet .pt-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 4px;background:none;border:none;border-bottom:1px solid var(--line,#e5e0d0);color:var(--ink,#1c2733);font:inherit;font-size:15.5px;cursor:pointer;text-decoration:none;text-align:left}
+.toc-sheet .pt-row svg{width:18px;height:18px;flex:none;color:var(--red,#0E7C7B)}
+.toc-sheet .pt-row .pt-cur{margin-left:auto;font-size:12.5px;color:var(--ink-3,#8b7c66)}
+.toc-sheet a.pt-row{font-weight:600;color:var(--red,#0E7C7B)}
 </style>
-<button class="toc-tab" id="tocFab" type="button" aria-label="打开或收起目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tt">目录</span></button>
-<div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
+<button class="toc-tab" id="tocFab" type="button" aria-label="打开或收起目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="toc-sheet" id="tocSheet" aria-hidden="true"><div class="bk"></div><div class="panel"><button class="pt-row" id="sheetTheme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-.8-.5-1.3-.5-2.1 0-.9.7-1.5 1.7-1.5H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.6 17.2 3 12 3Z"/><circle cx="7.2" cy="10.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="6.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>主题颜色</span><span class="pt-cur" id="sheetThemeName"></span></button><a class="pt-row" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>学习笔记 · 主页</span></a><div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭目录">✕</button></div><div class="links"></div></div></div>
 <script>
 (function(){
   var tab=document.getElementById('tocFab'), sheet=document.getElementById('tocSheet'), linksBox=sheet.querySelector('.links');
   var nav=document.getElementById('tocNav');
   if(nav){ nav.querySelectorAll('a').forEach(function(a){ linksBox.appendChild(a.cloneNode(true)); }); }
-  function open(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.classList.add('sheet-open'); }
+  var NAMES={mint:'薄荷米黄',paper:'宣纸暖白',ocean:'深海夜读',forest:'墨绿书房',rouge:'绛红书房',grape:'紫藤夜空'};
+  var nameEl=document.getElementById('sheetThemeName');
+  function syncName(){ if(nameEl) nameEl.textContent=NAMES[document.documentElement.getAttribute('data-theme')||'mint']||''; }
+  syncName();
+  function open(){ syncName(); sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.classList.add('sheet-open'); }
   function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); document.body.classList.remove('sheet-open'); }
   function toggle(){ sheet.classList.contains('open') ? close() : open(); }
   sheet.querySelector('.bk').addEventListener('click',close);
   sheet.querySelector('.x').addEventListener('click',close);
   linksBox.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
-  // restore saved position
+  document.getElementById('sheetTheme').addEventListener('click',function(e){ e.stopPropagation(); close(); if(window.__lnOpenTheme) window.__lnOpenTheme(); });
   var saved=null; try{ saved=JSON.parse(localStorage.getItem('tocTabPos')||'null'); }catch(e){}
   if(saved){ if(saved.side==='right') tab.classList.add('right'); if(saved.top!=null) tab.style.top=(saved.top*100)+'%'; }
-  // tap = toggle, drag = reposition (vertical position + left/right side)
   var drag=null;
   tab.addEventListener('pointerdown',function(e){
     drag={y:e.clientY, x:e.clientX, top:tab.getBoundingClientRect().top, moved:false};
@@ -1484,7 +1511,7 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 </script>
 
 
-<button class="theme-btn" id="themeBtn" type="button" aria-label="选择主题颜色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-.8-.5-1.3-.5-2.1 0-.9.7-1.5 1.7-1.5H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.6 17.2 3 12 3Z"/><circle cx="7.2" cy="10.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="6.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+
 <div class="theme-panel" id="themePanel" aria-hidden="true"><div class="th-hd">主题颜色</div>
 <button type="button" data-t="mint"><span class="dot" style="background:linear-gradient(135deg,#2FBF8F 50%,#0F2B4C 50%)"></span>薄荷米黄<span class="ck">✓</span></button>
 <button type="button" data-t="paper"><span class="dot" style="background:linear-gradient(135deg,#F1EBDD 50%,#A8231C 50%)"></span>宣纸暖白<span class="ck">✓</span></button>
@@ -1495,20 +1522,39 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 </div>
 <script>
 (function(){
-  var btn=document.getElementById('themeBtn'), panel=document.getElementById('themePanel');
-  function mark(){ var t=document.documentElement.getAttribute('data-theme')||'mint'; panel.querySelectorAll('button[data-t]').forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); }); }
+  var panel=document.getElementById('themePanel');
+  var NAMES={mint:'薄荷米黄',paper:'宣纸暖白',ocean:'深海夜读',forest:'墨绿书房',rouge:'绛红书房',grape:'紫藤夜空'};
+  var PALETTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-.8-.5-1.3-.5-2.1 0-.9.7-1.5 1.7-1.5H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.6 17.2 3 12 3Z"/><circle cx="7.2" cy="10.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="6.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg>';
+  function cur(){ return document.documentElement.getAttribute('data-theme')||'mint'; }
+  function mark(){
+    panel.querySelectorAll('button[data-t]').forEach(function(b){ b.classList.toggle('on', b.dataset.t===cur()); });
+    document.querySelectorAll('.tr-name').forEach(function(el){ el.textContent=NAMES[cur()]||''; });
+    var sn=document.getElementById('sheetThemeName'); if(sn) sn.textContent=NAMES[cur()]||'';
+  }
   function open(){ panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); mark(); }
   function close(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); }
-  btn.addEventListener('click',function(e){ e.stopPropagation(); panel.classList.contains('open')?close():open(); });
-  document.addEventListener('click',function(e){ if(panel.classList.contains('open') && !panel.contains(e.target)) close(); });
+  window.__lnOpenTheme=open;
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.theme-open')){ e.stopPropagation(); panel.classList.contains('open')?close():open(); return; }
+    if(panel.classList.contains('open') && !panel.contains(e.target)) close();
+  });
   panel.addEventListener('click',function(e){
     var b=e.target.closest('button[data-t]'); if(!b) return;
     document.documentElement.setAttribute('data-theme', b.dataset.t);
     try{ localStorage.setItem('ln-theme', b.dataset.t); }catch(err){}
     mark(); close();
   });
+  // boards: add a theme row under the TOC toggle in the sidebar
+  var sidebar=document.querySelector('.sidebar'), toggle=document.getElementById('tocToggle');
+  if(sidebar && toggle){
+    var row=document.createElement('button');
+    row.type='button'; row.className='theme-row theme-open';
+    row.innerHTML=PALETTE+'<span>主题颜色</span><span class="tr-name"></span>';
+    toggle.after(row);
+  }
   mark();
 })();
 </script>
+
 </body>
 </html>
