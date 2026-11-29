@@ -588,10 +588,17 @@ html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surf
 }
 
 @media (max-width:880px){
-  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
-  .tbl-scroll>table{margin:0;width:max-content;min-width:100%;max-width:none}
-  .tbl-scroll th,.tbl-scroll td{min-width:5.75rem}
-  .tbl-scroll th:first-child,.tbl-scroll td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);min-width:6.5rem;box-shadow:1px 0 0 var(--line)}
+  /* 手机端表格改卡片：一行一张卡，首列作标题，其余格以「列名＋值」上下排，免横滑 */
+  .tbl-scroll{max-width:100%;margin:.9rem 0}
+  .tbl-scroll>table{display:block;width:100%;min-width:0;max-width:100%;margin:0}
+  .tbl-scroll thead{display:none}
+  .tbl-scroll tbody{display:block}
+  .tbl-scroll tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;box-shadow:var(--shadow);padding:.3rem 1rem;margin:0 0 .8rem}
+  .tbl-scroll td,.tbl-scroll tbody th{display:block;width:auto;min-width:0;padding:.5rem 0;border-top:1px dashed var(--line);text-align:left}
+  .tbl-scroll tr td:first-child,.tbl-scroll tr th:first-child{border-top:none;font-weight:700;font-size:1.03rem}
+  .tbl-scroll td::before,.tbl-scroll tbody th::before{content:attr(data-label);display:block;color:var(--ink-2);font-size:.78rem;font-weight:600;margin-bottom:.15rem}
+  .tbl-scroll tr td:first-child::before,.tbl-scroll tr th:first-child::before{display:none}
+  .tbl-scroll td:empty{display:none}
 }
 </style>
 
@@ -1031,6 +1038,14 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 })();
 
   document.querySelectorAll('table').forEach(function(t){
+    var heads=[];
+    t.querySelectorAll('thead th, thead td').forEach(function(c){heads.push(c.textContent.trim());});
+    if(!heads.length){ var fr=t.querySelector('tr'); if(fr) fr.querySelectorAll('th').forEach(function(c){heads.push(c.textContent.trim());}); }
+    if(heads.length){
+      t.querySelectorAll('tbody tr').forEach(function(r){
+        r.querySelectorAll('td, th').forEach(function(c,i){ if(heads[i]) c.setAttribute('data-label', heads[i]); });
+      });
+    }
     if(t.parentElement && t.parentElement.classList.contains('tbl-scroll')) return;
     var w=document.createElement('div'); w.className='tbl-scroll';
     t.parentNode.insertBefore(w,t); w.appendChild(t);

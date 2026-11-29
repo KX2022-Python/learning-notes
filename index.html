@@ -437,6 +437,14 @@ html[data-theme="cocoa"]{color-scheme:dark;--bg:#211105;--surface:#301C0B;--surf
 })();
 
   document.querySelectorAll('table').forEach(function(t){
+    var heads=[];
+    t.querySelectorAll('thead th, thead td').forEach(function(c){heads.push(c.textContent.trim());});
+    if(!heads.length){ var fr=t.querySelector('tr'); if(fr) fr.querySelectorAll('th').forEach(function(c){heads.push(c.textContent.trim());}); }
+    if(heads.length){
+      t.querySelectorAll('tbody tr').forEach(function(r){
+        r.querySelectorAll('td, th').forEach(function(c,i){ if(heads[i]) c.setAttribute('data-label', heads[i]); });
+      });
+    }
     if(t.parentElement && t.parentElement.classList.contains('tbl-scroll')) return;
     var w=document.createElement('div'); w.className='tbl-scroll';
     t.parentNode.insertBefore(w,t); w.appendChild(t);
