@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>巴菲特股东信 · 1977–2026 全集精读</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      /* ================= 主题变量：6 套主题 =================
+         默认（无 data-theme）：纸面 / 系统深色时自动切深色。
+         点选主题后以 data-theme 为准（仅本次打开内有效）。 */
+      :root {
+        color-scheme: light;
+        --bg: #faf7f1;
+        --surface: #fffdf8;
+        --surface-2: #f1ebdf;
+        --ink: #23201b;
+        --ink-2: #5b554a;
+        --ink-3: #8d8474;
+        --line: #ddd3bf;
+        --accent: #274b73;
+        --accent-deep: #17334f;
+        --accent-soft: #e3ebf4;
+        --on-accent: #ffffff;
+        --brown: #8a5a3b;
+        --brown-soft: #f0e3d3;
+        --good: #1e7a46;
+        --good-soft: #e2f2e7;
+        --warn: #9a6a00;
+        --warn-soft: #f7ecd2;
+        --bad: #b3352c;
+        --bad-soft: #f9e3e0;
+        --shadow: 0 0.0625rem 0.125rem rgba(50, 42, 25, .06), 0 0.625rem 1.75rem -1.125rem rgba(50, 42, 25, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          color-scheme: dark;
+          --bg: #16130f;
+          --surface: #201b16;
+          --surface-2: #292219;
+          --ink: #ece4d3;
+          --ink-2: #b7ab93;
+          --ink-3: #8d8069;
+          --line: #3d3427;
+          --accent: #a9c6e8;
+          --accent-deep: #c9dcf4;
+          --accent-soft: #26313f;
+          --on-accent: #16222f;
+          --brown: #c99a72;
+          --brown-soft: #3a2b1f;
+          --good: #7fd6a2;
+          --good-soft: #1d3527;
+          --warn: #e8c268;
+          --warn-soft: #3d3016;
+          --bad: #f0958a;
+          --bad-soft: #40201c;
+          --shadow: 0 0.0625rem 0.125rem rgba(0,0,0,.4), 0 0.625rem 1.75rem -1.125rem rgba(0,0,0,.7);
+        }
+      }
+      /* 1 纸面（浅） */
+      [data-theme="paper"] {
+        color-scheme: light;
+        --bg: #faf7f1; --surface: #fffdf8; --surface-2: #f1ebdf;
+        --ink: #23201b; --ink-2: #5b554a; --ink-3: #8d8474; --line: #ddd3bf;
+        --accent: #274b73; --accent-deep: #17334f; --accent-soft: #e3ebf4; --on-accent: #ffffff;
+        --brown: #8a5a3b; --brown-soft: #f0e3d3;
+        --good: #1e7a46; --good-soft: #e2f2e7;
+        --warn: #9a6a00; --warn-soft: #f7ecd2;
+        --bad: #b3352c; --bad-soft: #f9e3e0;
+        --shadow: 0 0.0625rem 0.125rem rgba(50, 42, 25, .06), 0 0.625rem 1.75rem -1.125rem rgba(50, 42, 25, .35);
+      }
+      /* 2 米纸（浅 · 暖） */
+      [data-theme="parchment"] {
+        color-scheme: light;
+        --bg: #f3ead6; --surface: #fbf4e1; --surface-2: #eadfc4;
+        --ink: #2e2415; --ink-2: #66563c; --ink-3: #97835f; --line: #d8c69c;
+        --accent: #8c3b1b; --accent-deep: #612708; --accent-soft: #f3ddc4; --on-accent: #ffffff;
+        --brown: #7a5230; --brown-soft: #eddcbc;
+        --good: #2c7038; --good-soft: #e0eed6;
+        --warn: #96690a; --warn-soft: #f4e5bd;
+        --bad: #a82e24; --bad-soft: #f6dcd2;
+        --shadow: 0 0.0625rem 0.125rem rgba(80, 60, 20, .07), 0 0.625rem 1.75rem -1.125rem rgba(80, 60, 20, .35);
+      }
+      /* 3 墨绿（浅 · 账簿绿） */
+      [data-theme="ledger"] {
+        color-scheme: light;
+        --bg: #f1f5ef; --surface: #fcfffa; --surface-2: #e2ecdd;
+        --ink: #1d2620; --ink-2: #4f5d52; --ink-3: #7f8f82; --line: #c9d8c4;
+        --accent: #1e6b4f; --accent-deep: #0f4a34; --accent-soft: #d9eee2; --on-accent: #ffffff;
+        --brown: #7d5a34; --brown-soft: #eee4cd;
+        --good: #1e7a46; --good-soft: #dff0e2;
+        --warn: #946a08; --warn-soft: #f5ecc9;
+        --bad: #b3352c; --bad-soft: #f8e2de;
+        --shadow: 0 0.0625rem 0.125rem rgba(30, 60, 40, .07), 0 0.625rem 1.75rem -1.125rem rgba(30, 60, 40, .35);
+      }
+      /* 4 藏青（浅 · 冷） */
+      [data-theme="navy"] {
+        color-scheme: light;
+        --bg: #edf1f7; --surface: #f8fafd; --surface-2: #dde6f1;
+        --ink: #1b2431; --ink-2: #4c5a6d; --ink-3: #7e8ea3; --line: #c3d2e4;
+        --accent: #1d4e89; --accent-deep: #10355f; --accent-soft: #d7e6f6; --on-accent: #ffffff;
+        --brown: #84603c; --brown-soft: #ece0cc;
+        --good: #1c7350; --good-soft: #d9eee4;
+        --warn: #8f6405; --warn-soft: #f3e9c8;
+        --bad: #b03327; --bad-soft: #f7e0dc;
+        --shadow: 0 0.0625rem 0.125rem rgba(25, 45, 75, .07), 0 0.625rem 1.75rem -1.125rem rgba(25, 45, 75, .35);
+      }
+      /* 5 深色（深 · 暖） */
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #16130f; --surface: #201b16; --surface-2: #292219;
+        --ink: #ece4d3; --ink-2: #b7ab93; --ink-3: #8d8069; --line: #3d3427;
+        --accent: #a9c6e8; --accent-deep: #c9dcf4; --accent-soft: #26313f; --on-accent: #16222f;
+        --brown: #c99a72; --brown-soft: #3a2b1f;
+        --good: #7fd6a2; --good-soft: #1d3527;
+        --warn: #e8c268; --warn-soft: #3d3016;
+        --bad: #f0958a; --bad-soft: #40201c;
+        --shadow: 0 0.0625rem 0.125rem rgba(0,0,0,.4), 0 0.625rem 1.75rem -1.125rem rgba(0,0,0,.7);
+      }
+      /* 6 午夜（深 · 蓝） */
+      [data-theme="midnight"] {
+        color-scheme: dark;
+        --bg: #0c1320; --surface: #131e30; --surface-2: #1a2942;
+        --ink: #e3ebf7; --ink-2: #a5b6cc; --ink-3: #7588a1; --line: #2a3c5a;
+        --accent: #7fb0e8; --accent-deep: #a9cbf5; --accent-soft: #1d2f4d; --on-accent: #0e1a2c;
+        --brown: #cda87e; --brown-soft: #2c2a20;
+        --good: #6fd3a7; --good-soft: #14332a;
+        --warn: #ecc26e; --warn-soft: #38300f;
+        --bad: #f09a90; --bad-soft: #3c1f22;
+        --shadow: 0 0.0625rem 0.125rem rgba(0,0,0,.45), 0 0.625rem 1.75rem -1.125rem rgba(0,0,0,.75);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+      img, svg, video, iframe, audio { max-width: 100%; }
+      pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        width: 100%; max-width: 100%; overflow-x: clip;
+        overflow-wrap: break-word;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        transition: background .25s ease, color .25s ease;
+      }
+      .serif { font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif; }
+      a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+      a:hover { text-decoration: underline; }
+      p, li, td, th, h2, h3, h4, .tl-body, .ep-title { overflow-wrap: break-word; }
+      .wrap { width: 100%; max-width: 67.5rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+      .layout > * { min-width: 0; }
+      main { min-width: 0; max-width: 100%; }
+      section { min-width: 0; max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 2.75rem 0 0.5rem; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-size: 0.8125rem; letter-spacing: .14em; color: var(--accent);
+        font-weight: 700;
+      }
+      .hero-kicker::before { content: ""; width: 1.625rem; height: 0.125rem; background: var(--accent); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(2.125rem, 7vw, 3.375rem);
+        line-height: 1.18; font-weight: 900; margin: 0.875rem 0 0.375rem; letter-spacing: .01em;
+      }
+      .hero-en { font-size: clamp(0.9375rem, 2.6vw, 1.1875rem); color: var(--ink-2); font-style: italic; margin: 0 0 1.125rem; }
+      .hero-def {
+        font-size: clamp(1.0625rem, 2.8vw, 1.25rem); line-height: 1.7; max-width: 46em; margin: 0 0 1.375rem;
+      }
+      .hero-def strong { color: var(--accent-deep); }
+      .factbar {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.0625rem;
+        background: var(--line); border: 0.0625rem solid var(--line); border-radius: 0.625rem;
+        overflow: hidden; margin: 1.625rem 0 0.375rem;
+      }
+      .factbar div { background: var(--surface); padding: 0.875rem 1rem; }
+      .factbar .k { font-size: 0.75rem; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 0.125rem; }
+      .factbar .v { font-size: 1rem; font-weight: 700; margin: 0; line-height: 1.45; }
+      .factbar .v small { display: block; font-weight: 400; font-size: 0.78125rem; color: var(--ink-2); }
+      @media (max-width: 40rem) { .factbar { grid-template-columns: 1fr 1fr; } }
+      .src { font-size: 0.78125rem; color: var(--ink-3); }
+      .src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 0.125rem; }
+
+      /* ---------- 主题切换 ---------- */
+      .themebar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 0; }
+      .themebar .tb-label { font-size: 0.75rem; letter-spacing: .12em; color: var(--ink-3); font-weight: 700; margin-right: 0.125rem; }
+      .theme-btn {
+        display: inline-flex; align-items: center; gap: 0.4375rem;
+        min-height: 2.25rem; padding: 0.375rem 0.75rem;
+        border: 0.0625rem solid var(--line); border-radius: 999px;
+        background: var(--surface); color: var(--ink-2);
+        font: inherit; font-size: 0.8125rem; cursor: pointer;
+      }
+      .theme-btn .dot {
+        flex: none; width: 0.875rem; height: 0.875rem; border-radius: 50%;
+        border: 0.0625rem solid rgba(127, 127, 127, .45);
+      }
+      .theme-btn:hover { border-color: var(--accent); color: var(--ink); }
+      .theme-btn[aria-pressed="true"] {
+        border-color: var(--accent); color: var(--accent-deep); font-weight: 700;
+        box-shadow: inset 0 0 0 0.0625rem var(--accent);
+      }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.75rem; margin-top: 2.5rem; align-items: start; max-width: 100%; }
+      @media (max-width: 55rem) { .layout { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+      nav.toc { position: sticky; top: 1.125rem; }
+      @media (max-width: 55rem) { nav.toc { position: static; margin-bottom: 0.625rem; } }
+      @media (min-width: 55.0625rem) {
+        .layout {
+          position: sticky; top: 0;
+          height: 100vh; height: 100dvh;
+          padding: 1.25rem 0 1.5rem;
+          align-items: stretch;
+        }
+        nav.toc { position: static; overflow-y: auto; min-height: 0; padding-right: 0.25rem; }
+        .layout main {
+          overflow-y: auto; overflow-x: hidden; min-height: 0;
+          overscroll-behavior: contain; scroll-behavior: smooth;
+          padding-right: 0.625rem;
+          scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+        }
+        .layout main::-webkit-scrollbar { width: 0.5rem; }
+        .layout main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0.25rem; }
+        section { scroll-margin-top: 0.25rem; }
+      }
+      @media (min-width: 55.0625rem) and (prefers-reduced-motion: reduce) {
+        .layout main { scroll-behavior: auto; }
+      }
+      .toc-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; }
+      nav.toc .toc-title { font-size: 0.75rem; letter-spacing: .14em; color: var(--ink-3); margin: 0; font-weight: 700; }
+      .toc-toggle {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        min-height: 2.25rem; padding: 0.25rem 0.625rem;
+        border: 0.0625rem solid var(--line); border-radius: 0.5rem;
+        background: var(--surface); color: var(--ink-2);
+        font: inherit; font-size: 0.8125rem; cursor: pointer;
+      }
+      .toc-toggle .chev { display: inline-block; transition: transform .2s ease; font-size: 0.75rem; }
+      nav.toc.collapsed .toc-toggle .chev { transform: rotate(-90deg); }
+      nav.toc.collapsed ol { display: none; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      nav.toc li { margin: 0.125rem 0; }
+      nav.toc a {
+        display: flex; gap: 0.5625rem; align-items: baseline; color: var(--ink-2);
+        font-size: 0.90625rem; padding: 0.4375rem 0.625rem; border-radius: 0.375rem; line-height: 1.4; min-height: 2.25rem;
+      }
+      nav.toc a::before {
+        counter-increment: toc; content: counter(toc, decimal-leading-zero);
+        font-size: 0.71875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none;
+      }
+      nav.toc a:hover { background: var(--surface-2); text-decoration: none; }
+      nav.toc a.active { background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; }
+      nav.toc a.active::before { color: var(--accent); }
+
+      section { margin: 0 0 3.375rem; scroll-margin-top: 1rem; }
+      .sec-head { display: flex; align-items: baseline; gap: 0.875rem; margin: 0 0 0.375rem; }
+      .sec-no { font-size: 0.8125rem; font-weight: 700; color: var(--accent); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+      h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(1.5rem, 4.4vw, 1.9375rem); font-weight: 900; margin: 0; line-height: 1.3; }
+      .sec-sub { color: var(--ink-2); margin: 0.25rem 0 1.125rem; font-size: 0.9375rem; }
+      h3 { font-size: 1.125rem; font-weight: 800; margin: 1.625rem 0 0.5rem; line-height: 1.45; }
+      p { margin: 0 0 0.75rem; }
+
+      /* 要点列表：一 bullet 一个点 */
+      .pts { list-style: none; margin: 0.75rem 0; padding: 0; }
+      .pts li { position: relative; padding: 0.3125rem 0 0.3125rem 1.1875rem; }
+      .pts li::before {
+        content: ""; position: absolute; left: 0.0625rem; top: 0.9375rem;
+        width: 0.4375rem; height: 0.4375rem; border-radius: 0.125rem; background: var(--accent);
+      }
+      .pts li b { font-weight: 800; }
+
+      .callout {
+        background: var(--surface); border: 0.0625rem solid var(--line); border-radius: 0.625rem;
+        padding: 1.125rem 1.25rem; margin: 1.125rem 0; box-shadow: var(--shadow);
+      }
+      .callout .c-title { font-weight: 800; margin: 0 0 0.375rem; font-size: 0.96875rem; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--warn-soft); border-color: transparent; }
+      .callout.accent { background: var(--accent-soft); border-color: transparent; }
+      .bigquote {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(1.1875rem, 3.4vw, 1.5rem); font-weight: 700; line-height: 1.55;
+        margin: 1.25rem 0; padding-left: 1.125rem; border-left: 0.25rem solid var(--accent);
+      }
+      .bigquote .en { display: block; font-size: .72em; color: var(--ink-2); font-style: italic; font-weight: 400; margin-top: 0.25rem; }
+      .bigquote .attr { display: block; font-size: .62em; color: var(--ink-3); font-weight: 400; margin-top: 0.375rem; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+
+      /* 双栏对照 */
+      .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin: 1rem 0; }
+      @media (max-width: 40rem) { .concepts { grid-template-columns: 1fr; } }
+      .concept { background: var(--surface); border: 0.0625rem solid var(--line); border-radius: 0.625rem; padding: 1rem 1.125rem; box-shadow: var(--shadow); }
+      .concept .en-name { font-size: 0.75rem; letter-spacing: .12em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+      .concept h4 { margin: 0.125rem 0 0.5rem; font-size: 1.0625rem; }
+      .concept ul { margin: 0; padding-left: 1.125rem; font-size: 0.90625rem; color: var(--ink-2); }
+      .concept ul li { margin: 0.375rem 0; }
+      .concept ul b { color: var(--ink); }
+
+      /* timeline */
+      .timeline { margin: 1.125rem 0 0.375rem; }
+      .tl-row { display: grid; grid-template-columns: 4rem 1.125rem 1fr; gap: 0 0.625rem; }
+      .tl-year { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; padding: 0.1875rem 0 1.125rem; font-size: 0.9375rem; }
+      .tl-dot { position: relative; display: flex; justify-content: center; }
+      .tl-dot::before { content: ""; width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: var(--bg); border: 0.1875rem solid var(--brown); margin-top: 0.4375rem; z-index: 1; }
+      .tl-dot::after { content: ""; position: absolute; top: 0; bottom: 0; width: 0.125rem; background: var(--line); }
+      .tl-row:last-child .tl-dot::after { display: none; }
+      .tl-row.hl .tl-dot::before { border-color: var(--accent); background: var(--accent); }
+      .tl-row.hl .tl-year { color: var(--accent); }
+      .tl-body { padding: 0.125rem 0 1.125rem; }
+      .tl-body b { font-size: 0.96875rem; }
+      .tl-body span { display: block; color: var(--ink-2); font-size: 0.875rem; }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 47.5rem) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 27.5rem) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 0.0625rem solid var(--line); border-radius: 0.625rem; padding: 1rem; box-shadow: var(--shadow); position: relative; }
+      .step .n {
+        width: 1.875rem; height: 1.875rem; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9375rem; margin-bottom: 0.5rem;
+      }
+      .step h4 { margin: 0 0 0.25rem; font-size: 0.96875rem; }
+      .step p { margin: 0; font-size: 0.84375rem; color: var(--ink-2); }
+
+      /* ---------- Audio ---------- */
+      .audio-block { background: var(--surface); border: 0.0625rem solid var(--line); border-radius: 0.625rem; padding: 1.25rem 1.25rem 0.5rem; margin: 0 0 3.375rem; box-shadow: var(--shadow); }
+      .audio-block .ab-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 0.25rem; }
+      .audio-block .ab-head h2 { font-size: clamp(1.3125rem, 3.8vw, 1.625rem); }
+      .audio-block .ab-meta { color: var(--ink-2); font-size: 0.90625rem; margin: 0 0 0.875rem; }
+      .ep { padding: 0.875rem 0 1rem; border-top: 0.0625rem dashed var(--line); min-width: 0; max-width: 100%; }
+      .ep:first-of-type { border-top: none; padding-top: 0.25rem; }
+      .ep-top { display: flex; align-items: baseline; gap: 0.625rem; flex-wrap: wrap; margin: 0 0 0.5rem; }
+      .ep-top > * { min-width: 0; }
+      .ep-no { flex: none; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; color: var(--accent-deep); background: var(--accent-soft); border-radius: 0.375rem; padding: 0.125rem 0.5rem; }
+      .ep-title { font-weight: 800; font-size: 1rem; line-height: 1.45; }
+      .ep-orig { font-size: 0.8125rem; color: var(--ink-3); overflow-wrap: break-word; }
+      .ep-dur { margin-left: auto; font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ep audio { width: 100%; max-width: 100%; min-width: 0; display: block; }
+
+      .sources { font-size: 0.84375rem; color: var(--ink-2); }
+      .sources h3 { font-size: 0.9375rem; margin: 1.25rem 0 0.375rem; color: var(--ink); }
+      .sources ul { margin: 0; padding-left: 1.25rem; }
+      .sources li { margin: 0.3125rem 0; overflow-wrap: anywhere; }
+      footer { margin-top: 3.75rem; padding-top: 1.125rem; border-top: 0.0625rem solid var(--line); font-size: 0.8125rem; color: var(--ink-3); }
+
+      /* ---------- Mobile overflow hardening ---------- */
+      @media (max-width: 55rem) {
+        html, body { overflow-x: clip; }
+        .wrap { padding: 0 1rem 4rem; }
+        .layout main, .layout nav.toc { min-width: 0; max-width: 100%; width: 100%; }
+        .factbar div, .concept, .callout, .step, .audio-block { min-width: 0; max-width: 100%; }
+        .factbar .v { overflow-wrap: break-word; }
+        .tl-row { grid-template-columns: 3.125rem 1rem minmax(0, 1fr); gap: 0 0.5rem; }
+        .tl-body { min-width: 0; overflow-wrap: break-word; }
+        .tl-body span { overflow-wrap: break-word; }
+        .sec-head { flex-wrap: wrap; row-gap: 0.125rem; }
+        .sec-head h2 { min-width: 0; }
+        .audio-block { padding: 1rem 0.875rem 0.25rem; }
+        .ep-top { flex-wrap: wrap; }
+        .ep-orig { flex: 1 1 100%; order: 4; }
+        .ep-dur { margin-left: auto; }
+        .sources li, .src { overflow-wrap: anywhere; }
+        .theme-btn { flex: 1 1 30%; justify-content: center; }
+      }
+      @media (max-width: 25rem) {
+        .wrap { padding: 0 0.75rem 3.5rem; }
+        .audio-block { padding: 0.875rem 0.75rem 0.125rem; }
+        .ep-title { font-size: 0.96875rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="hero-kicker">沃伦·巴菲特 · 致股东的信</span>
+        <h1>巴菲特股东信 · 1977–2026 全集精读</h1>
+        <p class="hero-en">The Letters to Shareholders of Berkshire Hathaway — Warren E. Buffett, 1977–2026 · Greg Abel, 2026</p>
+        <p class="hero-def">一句话定义：巴菲特写给伯克希尔股东的年度信全集（1977–2024），加上他最后三封公开信与接班人阿贝尔的首封 CEO 信——理解价值投资与伯克希尔的<strong>第一手教材</strong>。</p>
+        <div class="factbar">
+          <div><p class="k">信件原文</p><p class="v">52 封<small>1977–2024 年度信 48 封 ＋ 告别与接班 4 封</small></p></div>
+          <div><p class="k">深度音频</p><p class="v">6 集<small>总时长约 1 小时 48 分</small></p></div>
+          <div><p class="k">时间跨度</p><p class="v">1977–2026<small>近五十年，一家公司的一种声音</small></p></div>
+          <div><p class="k">来源</p><p class="v">伯克希尔·哈撒韦官网<small>公开档案 berkshirehathaway.com</small></p></div>
+        </div>
+        <p class="src">本板内容只依据伯克希尔·哈撒韦官网公开的股东信档案：1977–2024 年年度信，以及 2025 年 11 月感恩节信、2026 年 9 月荣誉主席信、2026 年 11 月最后一封感恩节信与格雷格·阿贝尔 2026 年 2 月的第一封 CEO 股东信。正文引文除极少数广为人知的原句外一律作转述，不冒充逐字引文；拿不准的细节宁可不写。</p>
+        <div class="themebar" role="group" aria-label="外观主题">
+          <span class="tb-label">主题</span>
+          <button type="button" class="theme-btn" data-set-theme="paper" aria-pressed="false"><span class="dot" style="background:#faf7f1"></span>纸面</button>
+          <button type="button" class="theme-btn" data-set-theme="parchment" aria-pressed="false"><span class="dot" style="background:#f3ead6"></span>米纸</button>
+          <button type="button" class="theme-btn" data-set-theme="ledger" aria-pressed="false"><span class="dot" style="background:#1e6b4f"></span>墨绿</button>
+          <button type="button" class="theme-btn" data-set-theme="navy" aria-pressed="false"><span class="dot" style="background:#1d4e89"></span>藏青</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false"><span class="dot" style="background:#16130f"></span>深色</button>
+          <button type="button" class="theme-btn" data-set-theme="midnight" aria-pressed="false"><span class="dot" style="background:#0c1320"></span>午夜</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="toc" id="toc" aria-label="目录">
+          <div class="toc-head">
+            <p class="toc-title">目录</p>
+            <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="true" aria-controls="tocList">折叠 <span class="chev" aria-hidden="true">▾</span></button>
+          </div>
+          <ol id="tocList">
+            <li><a href="#s1">总览：为什么读股东信</a></li>
+            <li><a href="#s2">早期（1977–1989）：从捡烟蒂到护城河</a></li>
+            <li><a href="#s3">中期（1990–1999）：所有者导向与必然如此的公司</a></li>
+            <li><a href="#s4">晚期上（2000–2014）：巨象时代与危机</a></li>
+            <li><a href="#s5">晚期下（2015–2024）：现金堡垒与最后的进化</a></li>
+            <li><a href="#s6">告别与传承</a></li>
+            <li><a href="#s7">五十年：不变与一直在变</a></li>
+            <li><a href="#s8">新手阅读路线</a></li>
+            <li><a href="#sources">来源与说明</a></li>
+          </ol>
+        </nav>
+
+        <main>
+          <!-- ================= 语音讲解 ================= -->
+          <section id="audio" class="audio-block" aria-label="语音讲解">
+            <div class="ab-head">
+              <span class="sec-no">AUDIO</span>
+              <h2>深度音频 · 6 集</h2>
+            </div>
+            <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文，共 6 集，总时长约 1 小时 48 分。每集只取专用笔记本《巴菲特股东信 · 学习板》中对应年份的信件生成，与下方章节一一对应，可直接播放、暂停、拖动进度。</p>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 1 集</span>
+                <span class="ep-title">总览：四十八年的合伙人通信</span>
+                <span class="ep-orig">基于全部 52 封信</span>
+                <span class="ep-dur">19:54</span>
+              </div>
+              <audio controls preload="none" src="assets/ep1.m4a"></audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 2 集</span>
+                <span class="ep-title">早期：从捡烟蒂到护城河</span>
+                <span class="ep-orig">基于 1977–1989 年 13 封信</span>
+                <span class="ep-dur">24:34</span>
+              </div>
+              <audio controls preload="none" src="assets/ep2.m4a"></audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 3 集</span>
+                <span class="ep-title">中期：所有者导向与必然如此的公司</span>
+                <span class="ep-orig">基于 1990–1999 年 10 封信</span>
+                <span class="ep-dur">11:57</span>
+              </div>
+              <audio controls preload="none" src="assets/ep3.m4a"></audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 4 集</span>
+                <span class="ep-title">晚期上：巨象时代与危机</span>
+                <span class="ep-orig">基于 2000–2014 年 15 封信</span>
+                <span class="ep-dur">17:14</span>
+              </div>
+              <audio controls preload="none" src="assets/ep4.m4a"></audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 5 集</span>
+                <span class="ep-title">晚期下：现金堡垒与最后的进化</span>
+                <span class="ep-orig">基于 2015–2024 年 10 封信</span>
+                <span class="ep-dur">14:59</span>
+              </div>
+              <audio controls preload="none" src="assets/ep5.m4a"></audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top">
+                <span class="ep-no">第 6 集</span>
+                <span class="ep-title">告别与传承：最后的信</span>
+                <span class="ep-orig">基于 2025/2026 年 3 封告别信 ＋ 阿贝尔首封 CEO 信</span>
+                <span class="ep-dur">19:26</span>
+              </div>
+              <audio controls preload="none" src="assets/ep6.m4a"></audio>
+            </div>
+          </section>
+
+          <!-- ================= 01 总览 ================= -->
+          <section id="s1">
+            <div class="sec-head"><span class="sec-no">01</span><h2>总览：为什么读股东信</h2></div>
+            <p class="sec-sub">五十二封信，一种合伙人式的沟通契约——先看他如何对待股东，再看他如何对待资本。</p>
+            <ul class="pts">
+              <li><b>合伙人定位。</b>从 1977 年的第一封信起，巴菲特就把股东当作合伙人：管理层是经营合伙人，股东是出资合伙人。信的口吻是合伙人之间的年度汇报，不是给市场的公关稿。</li>
+              <li><b>所有者导向。</b>报告的标准只有一条——如果位置互换，管理层想知道什么，就原样告诉股东什么。好消息与坏消息都由 CEO 本人直说，不经投资者关系部门润色；2023 年的信里，他还特意写下股东有权每年直接从 CEO 本人那里听到好与坏两方面的消息。</li>
+              <li><b>对所有人一视同仁。</b>伯克希尔不与分析师和大机构单独沟通，重要信息选在周六上午发布、让所有人有同样的时间消化——公平对待小股东被写进信的传统里。</li>
+              <li><b>坦承错误的写作传统。</b>买错公司、看错人、用错价格，他都写进信里并复盘；1989 年的信甚至专设一节，逐条回顾「前二十五年的错误」。自我检讨不是点缀，而是这套写作的骨架之一。</li>
+              <li><b>信的固定结构。</b>一封典型的年度信按同一套骨架展开：先报账面价值与经营利润的变化，再逐项讲保险承保与浮存金、主要子公司的经营、投资组合与资本配置，最后谈股息与回购立场、接班安排与股东大会。结构五十年基本不变，变的是内容。</li>
+              <li><b>亲自执笔。</b>信由巴菲特本人写作，语言平实、爱用比喻与幽默，把会计概念讲成普通人能懂的话；芒格在世时，信中常有两人共同立场的表达。</li>
+              <li><b>读信的收益。</b>信里不只有业绩，还有一套可迁移的判断框架——内在价值、经济商誉、浮存金、资本配置。读完全集，等于读完一部写了近五十年的经营教科书。</li>
+            </ul>
+            <div class="callout accent">
+              <p class="c-title">本章结论</p>
+              <p>股东信首先是治理文件，其次才是投资教材：它先证明这家公司如何对待把钱交给它的人，再展示这笔钱被如何使用。读信的顺序感错了，就会只捡到金句，捡不到制度。</p>
+            </div>
+          </section>
+
+          <!-- ================= 02 早期 ================= -->
+          <section id="s2">
+            <div class="sec-head"><span class="sec-no">02</span><h2>早期（1977–1989）：从捡烟蒂到护城河</h2></div>
+            <p class="sec-sub">从一家纺织厂的残局出发，资金来源与选股标准在八十年代双双转向，原则被逐条写成文字。</p>
+            <ul class="pts">
+              <li><b>1977 年的起点。</b>伯克希尔的主体仍是处境艰难的新英格兰纺织业务；真正的利润引擎是 1967 年收购的国民保险（National Indemnity）。保险浮存金——先收保费、后付赔款，中间可投资的钱——从一开始就是全局的支点。</li>
+              <li><b>纺织的教训。</b>他多年试图挽救衰败的纺织厂、不断追加投入，最终承认这是错误，纺织业务于 1985 年关闭。这段经历是他后来反复讲的「避开烂生意、不要给坏行业输血」的来源。</li>
+              <li><b>1983 年的立约之信。</b>这一年的信成文列出「与所有者相关的经营原则」（后来扩充为《股东手册》），并以附录形式系统讲解经济商誉与会计商誉的区别：一家公司的内在价值可以远高于账面价值，差额正是报表上记不出来的经济商誉。</li>
+              <li><b>收购转向：内布拉斯加家具城。</b>1983 年买下内布拉斯加家具城的多数股权，与创始人布鲁姆金夫人（Mrs. B）合作成为他最爱讲的案例——伟大的生意、出色的经理人、合理的价格，买下之后不换管理层、不干预经营。</li>
+              <li><b>收购转向：斯科特飞兹。</b>1986 年全资收购斯科特飞兹（Scott Fetzer），「以合理价格整体买下优质企业」自此成为固定打法，伯克希尔从炒股的合伙企业加速变成收购机器。</li>
+              <li><b>1987 年股灾。</b>道指单日暴跌逾两成，他在当年的信里说伯克希尔既没有买、也没有卖——不预测市场、不因恐慌行动，只在价格与价值明显背离时出手。</li>
+              <li><b>1989 年的坦白。</b>信中专设一节回顾头二十五年的错误清单，从买下伯克希尔纺织本身算起。同年前后，他大举买入可口可乐、吉列等消费品牌——「捡烟蒂」（买极便宜的平庸公司）正式让位于「以合理价格买伟大的公司」。</li>
+            </ul>
+            <div class="callout">
+              <p class="c-title">本章结论</p>
+              <p>早期十三年完成两次转向：资金来源从纺织转向保险浮存金，选股标准从便宜转向优质。「护城河」这个词后来才流行，但用浮存金买伟大公司的打法，在八十年代已经成型。</p>
+            </div>
+          </section>
+
+          <!-- ================= 03 中期 ================= -->
+          <section id="s3">
+            <div class="sec-head"><span class="sec-no">03</span><h2>中期（1990–1999）：所有者导向与必然如此的公司</h2></div>
+            <p class="sec-sub">九十年代：原则成册、持股集中、浮存金滚大——伯克希尔的治理与规模同时完成制度化。</p>
+            <ul class="pts">
+              <li><b>《股东手册》成册。</b>1996 年，巴菲特把与所有者相关的十三条经营原则单独编成《股东手册》（An Owner's Manual）随信发布——从「我们是合伙人」到分红、回购、股息政策，一次讲清，此后新股东入场先读手册。</li>
+              <li><b>集中持股与「必然如此的公司」。</b>组合高度集中于可口可乐、吉列这类公司：他称之为「必然如此的公司」（inevitables）——靠品牌与渠道占据消费者心智，十年后仍大概率坐在同一位置上的企业。集中不是冒险，是对能力圈内确定性的定价。</li>
+              <li><b>GEICO 全资化。</b>1996 年买下 GEICO 的剩余股份、完成全资收购（伯克希尔此前已持有约半数多年）——直销车险成为浮存金的另一台发动机。</li>
+              <li><b>浮存金扩张。</b>随着 GEICO 与再保险业务壮大，浮存金在九十年代末已达数百亿美元量级，而且承保纪律让这笔钱的成本长期低于零——等于别人付钱请伯克希尔投资。</li>
+              <li><b>1998 年通用再保险。</b>以约 220 亿美元的股票对价收购通用再保险（General Re），是当时伯克希尔最大的一笔收购。事后他在信中坦承：这家公司的问题比预想的更棘手，整合与清理花了好几年——大象级收购第一次让他交了学费。</li>
+              <li><b>1999 年对科技股狂热的态度。</b>在互联网泡沫最盛的一年，伯克希尔的业绩大幅跑输大盘。他在信中把责任揽到自己身上，但立场不变：只投自己能理解的生意，对看不懂的狂热宁可错过。</li>
+              <li><b>能力圈纪律。</b>「重要的不是能力圈有多大，而是知道边界在哪里」——九十年代的信反复回到这个主题：错过科技股不是判断失误，而是纪律的代价，他愿意付。</li>
+            </ul>
+            <div class="callout">
+              <p class="c-title">本章结论</p>
+              <p>中期十年做的是制度化：原则成册（手册）、持股集中化（必然如此的公司）、资金规模化（浮存金）。到 1999 年，伯克希尔的治理语言与资本结构都已定型，后三十年只是在更大的尺度上重复这套逻辑。</p>
+            </div>
+          </section>
+
+          <!-- ================= 04 晚期上 ================= -->
+          <section id="s4">
+            <div class="sec-head"><span class="sec-no">04</span><h2>晚期上（2000–2014）：巨象时代与危机</h2></div>
+            <p class="sec-sub">规模迫使他从买股票转向买整条产业链；2008 年的危机，则是这套纪律的公开考试。</p>
+            <ul class="pts">
+              <li><b>2002 年对衍生品的警告。</b>这一年的信里，他把衍生品称为「金融大规模杀伤性武器」：杠杆层层嵌套、对手方风险彼此传染，危险不在当下，而在危机时刻同时引爆。几年后的金融危机让这段话成为全集最著名的预警。</li>
+              <li><b>2008 年：危机之信。</b>他在信中逐项复盘危机当年的操作：在市场最恐慌时向高盛、通用电气注资，用高息优先股＋认股权证的结构下注；同时坦承在油价高位买入康菲石油是代价高昂的错误。危机的信不回避亏损，也不邀功。</li>
+              <li><b>伯灵顿北方圣太菲铁路（BNSF）。</b>2009 年宣布整体收购美国最大的铁路公司之一，交易总规模约 440 亿美元（含承接债务），他称之为对美国经济未来的「全押」。买的不再是股票，而是国家经济的血管。</li>
+              <li><b>路博润（Lubrizol）。</b>2011 年以约 90 亿美元收购特种化学品公司路博润——「大象级」全资收购成为常态，伯克希尔的资本配置单位从证券变成了整家企业。</li>
+              <li><b>回购政策成文。</b>2011 年首次推出股票回购授权：当股价不高于账面价值的 1.1 倍、且公司保留充足现金时可以回购；2012 年底，门槛上调至 1.2 倍。回购从「几乎不用」变成了有明文触发条件的工具。</li>
+              <li><b>对指数的立场。</b>这一时期他反复建议普通投资者买低成本标普 500 指数基金，并留下著名的十年赌局——用指数对赌一篮子对冲基金。信里讲给股东听的选股法，从不假装普通人能复制。</li>
+            </ul>
+            <p class="bigquote">「价格是你付出的，价值是你得到的。」<span class="en">Price is what you pay; value is what you get.</span><span class="attr">——2008 年致股东的信（本板唯一逐字引用的原句）</span></p>
+            <div class="callout warn">
+              <p class="c-title">本章结论</p>
+              <p>规模改变了猎物的大小，没有改变猎手的纪律：衍生品警告、危机注资、铁路收购与回购成文，背后是同一条线——只在价格明显低于价值、且不危及保险偿付能力时出手。</p>
+            </div>
+          </section>
+
+          <!-- ================= 05 晚期下 ================= -->
+          <section id="s5">
+            <div class="sec-head"><span class="sec-no">05</span><h2>晚期下（2015–2024）：现金堡垒与最后的进化</h2></div>
+            <p class="sec-sub">最后十年：他买下了曾经回避的科技巨头，现金堆成堡垒，并把接班的每一句话都提前写进信里。</p>
+            <ul class="pts">
+              <li><b>买入苹果的逻辑。</b>2016 年起建仓苹果，成为伯克希尔最大的上市持仓。他在信中的定位很明确：苹果不是科技股，而是一家消费品公司——用户黏性与品牌忠诚像当年的可口可乐，分析它靠的是消费者行为，不是技术路线图。2024 年大幅减持之后，苹果仍是最大持仓。</li>
+              <li><b>日本五大商社。</b>2020 年披露买入伊藤忠、丸红、三菱商事、三井物产、住友商事各逾 5% 的股份，此后数年持续增持至接近一成。他在信中称赞日本商社的资本纪律——分红、回购与理性配置——并表示打算长期持有、以日元融资对冲汇率。</li>
+              <li><b>现金堡垒。</b>伯克希尔的现金与短期国债在 2024 年末超过 3,000 亿美元。他在信中的定性一以贯之：现金是保险赔付与危机机会的弹药，宁可长期闲置，也不为出手而出手——找不到够大的猎物时，等待本身就是策略。</li>
+              <li><b>2018 年回购政策放宽。</b>取消 1.2 倍账面价值的硬门槛，改为：只要巴菲特与芒格共同判断股价低于内在价值、且回购后仍留有充足现金，即可回购。回购自此常态化，判断权明确交回给两个人对价值的估计。</li>
+              <li><b>纪念芒格。</b>芒格于 2023 年 11 月 28 日逝世，距百岁生日只差 33 天。2023 年的信以「查理·芒格——伯克希尔的建筑师」开篇：巴菲特自称只是施工队长，蓝图出自芒格；没有芒格「以合理价格买伟大公司」的纠正，就没有今天的伯克希尔。</li>
+              <li><b>接班交代。</b>最后几年的信反复确认：格雷格·阿贝尔将接任 CEO，投资与经营的接班人各就其位；同时强调伯克希尔的文化、承保纪律与资本配置原则不依赖任何个人，可以原样交接。</li>
+              <li><b>2024 年：最后一封完整年度信。</b>2024 年的信是巴菲特最后一封完整的年度股东信，仍按五十年不变的结构写完——业绩、保险、子公司、投资、回购与接班，一个环节不少。</li>
+            </ul>
+            <div class="callout">
+              <p class="c-title">本章结论</p>
+              <p>晚期下的「进化」都发生在应用层：标的可以换成苹果与日本商社，工具可以放宽回购，但安全边际、承保纪律与「不勉强出手」从未松动。最后的进化，其实是把公司改造成一台不依赖他的机器。</p>
+            </div>
+          </section>
+
+          <!-- ================= 06 告别与传承 ================= -->
+          <section id="s6">
+            <div class="sec-head"><span class="sec-no">06</span><h2>告别与传承</h2></div>
+            <p class="sec-sub">四封信完成交接：2025 年 11 月的感恩节信、2026 年的两封信，与阿贝尔的第一封 CEO 股东信。</p>
+            <ul class="pts">
+              <li><b>2025 年 11 月：感恩节信。</b>巴菲特宣布于年底卸任 CEO，并表示自己将「安静下来」（going quiet）：年度股东信改由阿贝尔撰写，他只保留在感恩节等场合偶尔写公开信的节奏。信中同时交代了捐赠股份的安排——把告别写成一份平静的交接文件，而不是告别演出。</li>
+              <li><b>2026 年 9 月：荣誉主席信。</b>以荣誉主席身份发表的公开信。本板只记录其发表与身份定位，具体内容以伯克希尔官网原文为准，不在此转述未逐项核实的细节。</li>
+              <li><b>2026 年 11 月：最后一封感恩节信。</b>巴菲特的最后一封公开信。本板同样只记录发表这一事实；读原文请走下方来源链接与官网档案。</li>
+              <li><b>阿贝尔首封 CEO 信（附录精读）。</b>2026 年 2 月随 2025 年年报发布。开篇先向巴菲特致意，称呼股东为「我的各位伯克希尔股东同仁」，反复强调文化与价值观不变、近 40 万名员工是公司的根基，并承诺对所有股东同时、同渠道坦诚沟通；他还自嘲不会像巴菲特那样连任 60 年 CEO。</li>
+              <li><b>文风异同：延续的部分。</b>所有者口吻不变，坦承承诺不变，叙述仍从经营者视角出发——先讲生意，再讲数字。</li>
+              <li><b>文风异同：变化的部分。</b>阿贝尔更偏运营与组织：着墨于各业务板块的经营细节与管理团队，少了巴菲特式的格言、幽默与个人回忆。差异是气质的，不是立场的。</li>
+            </ul>
+            <div class="callout accent">
+              <p class="c-title">本章结论</p>
+              <p>传承的检验不在文风像不像，而在纪律守不守。阿贝尔的首封信先谈文化与对股东的承诺、再谈业绩——这个顺序本身，就是给老股东的表态。</p>
+            </div>
+          </section>
+
+          <!-- ================= 07 五十年对照 ================= -->
+          <section id="s7">
+            <div class="sec-head"><span class="sec-no">07</span><h2>五十年：不变与一直在变</h2></div>
+            <p class="sec-sub">把五十二封信叠在一起看：左栏是五十年没有动过的地基，右栏是随规模与时代不断调整的上层建筑。</p>
+            <div class="concepts">
+              <div class="concept">
+                <span class="en-name">Constants</span>
+                <h4>不变的五条</h4>
+                <ul>
+                  <li><b>内在价值。</b>一切判断的原点：公司未来能取出的现金折现，其余指标都是它的影子。</li>
+                  <li><b>安全边际。</b>价格必须显著低于价值才出手，留出错的余地。</li>
+                  <li><b>保险浮存金。</b>资金来源五十年不变：先收钱、后赔付，承保纪律决定这笔钱的成本。</li>
+                  <li><b>坦承。</b>好坏消息都由 CEO 本人直说，错误写进信里复盘。</li>
+                  <li><b>资本配置纪律。</b>每一美元留存利润，都要为股东创造至少一美元价值，否则就该还回去。</li>
+                </ul>
+              </div>
+              <div class="concept">
+                <span class="en-name">Evolutions</span>
+                <h4>一直在变的五条</h4>
+                <ul>
+                  <li><b>标的规模。</b>从小盘股与纺织厂残局，到数百亿美元的整厂、整条铁路收购。</li>
+                  <li><b>从烟蒂股到伟大公司。</b>芒格的纠正：宁可以合理价格买伟大公司，不以极低价格买平庸公司。</li>
+                  <li><b>对科技股的态度。</b>从能力圈外回避，到以消费品逻辑重仓苹果——变的是标的，不变的是「只买看得懂的」。</li>
+                  <li><b>对回购的态度。</b>从几乎不用，到 2011 年成文设限，再到 2018 年放宽为价值判断——回购常态化。</li>
+                  <li><b>现金的角色。</b>从等待投资的余款，长成超过 3,000 亿美元的战略堡垒：弹药、保险与耐心本身。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout">
+              <p class="c-title">本章结论</p>
+              <p>五十年里变的全是「买什么、多大、用什么工具」，不变的全是「怎么判断、怎么对待股东、怎么约束自己」。这正是股东信值得按年顺读的原因：同一概念在不同年代的表述变化，就是这套思想的进化史。</p>
+            </div>
+          </section>
+
+          <!-- ================= 08 新手阅读路线 ================= -->
+          <section id="s8">
+            <div class="sec-head"><span class="sec-no">08</span><h2>新手阅读路线</h2></div>
+            <p class="sec-sub">五十二封不必一口气读完：先读九个节点建立骨架，再按四步读法往回补。</p>
+            <h3>推荐序列：九个节点</h3>
+            <div class="timeline">
+              <div class="tl-row hl">
+                <div class="tl-year">1977</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>起点之信</b><span>官网档案的第一封：纺织困境与国民保险，看清伯克希尔的原始地貌。</span></div>
+              </div>
+              <div class="tl-row hl">
+                <div class="tl-year">1983</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>立约之信</b><span>经营原则成文＋经济商誉附录，全集的思想地基。</span></div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-year">1989</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>错误清单</b><span>「前二十五年的错误」专节，学他如何复盘自己。</span></div>
+              </div>
+              <div class="tl-row hl">
+                <div class="tl-year">1996</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>《股东手册》发布</b><span>十三条原则单独成册，是读所有信件的总纲。</span></div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-year">2008</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>危机之信</b><span>金融危机当年的操作与认错，纪律在极端行情下的样子。</span></div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-year">2014</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>五十年回顾</b><span>信中附巴菲特与芒格各自的五十年复盘，一封信读完半部公司史。</span></div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-year">2023</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>芒格纪念信</b><span>「伯克希尔的建筑师」开篇，理解两人的分工与这段合伙关系。</span></div>
+              </div>
+              <div class="tl-row hl">
+                <div class="tl-year">2024</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>最后一封完整年度信</b><span>结构五十年不变的收官之作，与 1977 年对照着读。</span></div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-year">2025–26</div><div class="tl-dot"></div>
+                <div class="tl-body"><b>告别三信 ＋ 阿贝尔首信</b><span>交接的完整文本：看新任 CEO 如何接过同一支笔。</span></div>
+              </div>
+            </div>
+            <h3>四步读法</h3>
+            <div class="steps">
+              <div class="step"><div class="n">1</div><h4>先读手册，再读信</h4><p>先用 1996 年《股东手册》的十三条原则建坐标系，之后每封信都有了对照的标尺。</p></div>
+              <div class="step"><div class="n">2</div><h4>按年顺读胜过挑读</h4><p>金句挑读只得结论；顺读才能看到同一笔投资从买入、持有到复盘的完整弧线。</p></div>
+              <div class="step"><div class="n">3</div><h4>盯住三条线</h4><p>每封信只追三个数：账面价值、经营利润、保险浮存金——三条线连起来就是公司的体温表。</p></div>
+              <div class="step"><div class="n">4</div><h4>把错误段落做成清单</h4><p>他写错误从不含糊：逐条抄下来、标上年份，就是一份别人交过学费的避坑目录。</p></div>
+            </div>
+            <div class="callout warn">
+              <p class="c-title">读法提示</p>
+              <p>不要摘抄金句，要追踪同一概念五十年表述的变化：内在价值、浮存金、回购——每个词在 1977 年与 2024 年的信里各出现一次，对照着读，进化史就出来了。</p>
+            </div>
+          </section>
+
+          <!-- ================= 来源 ================= -->
+          <section id="sources" class="sources">
+            <div class="sec-head"><span class="sec-no">09</span><h2>来源与说明</h2></div>
+            <h3>一手来源（伯克希尔·哈撒韦官网）</h3>
+            <ul>
+              <li>股东信档案为官网公开文件，逐年可查，例如：<a href="https://berkshirehathaway.com/letters/1983.html" target="_blank" rel="noopener">1983 年信（HTML）</a>、<a href="https://berkshirehathaway.com/letters/1990.html" target="_blank" rel="noopener">1990 年信（HTML）</a>、<a href="https://www.berkshirehathaway.com/letters/2023ltr.pdf" target="_blank" rel="noopener">2023 年信（PDF）</a>。</li>
+              <li>接班文本：<a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" target="_blank" rel="noopener">阿贝尔首封 CEO 股东信（官网 PDF，随 2025 年年报发布）</a>；巴菲特 2025 年 11 月感恩节信、2026 年 9 月荣誉主席信与 2026 年 11 月最后一封感恩节信同见官网公开档案。</li>
+            </ul>
+            <h3>音频来源</h3>
+            <ul>
+              <li>6 集音频由 NotebookLM「深入探究」双人对谈生成，来源为专用笔记本《巴菲特股东信 · 学习板》，内含上述 52 封信原文；每集只勾选对应年份区间的信件，集与章一一对应。</li>
+            </ul>
+            <h3>引文与口径说明</h3>
+            <ul>
+              <li>全页以转述为主；唯一逐字引用的是 2008 年信中「价格是你付出的，价值是你得到的」一句，已在正文标注年份。</li>
+              <li>2026 年 9 月荣誉主席信与 2026 年 11 月最后一封感恩节信，本板只记录发表、身份与定位，不转述未逐项核实的内容，细节以官网原文为准。</li>
+              <li>金额与规模表述（如现金储备「超过 3,000 亿美元」、通用再保险收购对价）均为信中口径的约数转述，精确数字以各年信件原文为准。</li>
+            </ul>
+          </section>
+
+          <footer>巴菲特股东信 · 1977–2026 全集精读 —— 内容依据伯克希尔·哈撒韦官网公开股东信档案整理；音频由 NotebookLM 基于专用笔记本《巴菲特股东信 · 学习板》生成。</footer>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // 目录 scrollspy：桌面端 main 独立滚动时 root 取 main，移动端取视口。
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var sections = links
+          .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+          .filter(Boolean);
+        function setActive(id) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          if (map[id]) map[id].classList.add('active');
+        }
+        var desktop = window.matchMedia('(min-width: 55.0625rem)');
+        var mainEl = document.querySelector('.layout main');
+        var io = null;
+        function bind() {
+          if (io) io.disconnect();
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+          }, { root: desktop.matches ? mainEl : null, rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+          sections.forEach(function (s) { io.observe(s); });
+        }
+        bind();
+        if (desktop.addEventListener) desktop.addEventListener('change', bind);
+      })();
+    </script>
+    <script>
+      // 主题切换：只改 <html data-theme>，不做任何持久化存储。
+      (function () {
+        var root = document.documentElement;
+        var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+        function sync() {
+          var cur = root.getAttribute('data-theme');
+          if (!cur) {
+            cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
+          }
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-set-theme') === cur ? 'true' : 'false');
+          });
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            root.setAttribute('data-theme', b.getAttribute('data-set-theme'));
+            sync();
+          });
+        });
+        sync();
+      })();
+    </script>
+    <script>
+      // 目录折叠：切换 nav.toc.collapsed，aria-expanded 同步。
+      (function () {
+        var toc = document.getElementById('toc');
+        var btn = document.getElementById('tocToggle');
+        if (!toc || !btn) return;
+        btn.addEventListener('click', function () {
+          var collapsed = toc.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          btn.firstChild.textContent = collapsed ? '展开 ' : '折叠 ';
+        });
+      })();
+    </script>
+  <style id="ln-audiobar-style">
+/* 吸底迷你播放条＋选集面板（纯主题变量，兼容 6 套明暗主题，z-index 位于正文之上、抽屉与主题面板之下） */
+html.ln-ab-on{scroll-padding-bottom:calc(var(--ln-ab-h,72px) + 16px)}
+body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
+.ln-ab-root{position:fixed;left:0;right:0;bottom:0;z-index:80;pointer-events:none;font-family:inherit}
+.ln-ab-root[hidden]{display:none}
+.ln-ab-bar{position:relative;width:100%;background:var(--surface,var(--card));color:var(--ink);border-top:1px solid var(--line);box-shadow:var(--shadow);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s linear .24s}
+.ln-ab-root.open .ln-ab-bar{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s}
+.ln-ab-in{max-width:980px;margin:0 auto;padding:8px 12px;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(160px,1fr) minmax(200px,1.25fr) auto;grid-template-areas:"ctrl info prog acts";align-items:center;gap:6px 12px}
+.ln-ab-ctrl{grid-area:ctrl;display:flex;align-items:center;gap:2px;flex:none}
+.ln-ab-info{grid-area:info;min-width:0;overflow:hidden;display:flex;align-items:center;gap:8px}
+.ln-ab-title{min-width:0;flex:1;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-ab-badge{flex:none;font-size:11.5px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:999px;background:var(--red-soft);color:var(--red-deep);white-space:nowrap}
+.ln-ab-badge[hidden]{display:none}
+.ln-ab-prog{grid-area:prog;min-width:0;display:flex;align-items:center;gap:8px}
+.ln-ab-time{flex:none;font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln-ab-range{flex:1;min-width:60px;width:100%;height:32px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation}
+.ln-ab-range:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.ln-ab-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--red) 0%,var(--red) var(--ln-p,0%),var(--line) var(--ln-p,0%),var(--line) 100%)}
+.ln-ab-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-4px;border-radius:50%;background:var(--red);border:none;box-shadow:var(--shadow)}
+.ln-ab-range::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+.ln-ab-range::-moz-range-progress{height:6px;border-radius:999px;background:var(--red)}
+.ln-ab-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:none;box-shadow:var(--shadow)}
+.ln-ab-acts{grid-area:acts;display:flex;align-items:center;gap:2px;flex:none}
+.ln-ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 8px;margin:0;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;flex:none;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.ln-ab-btn svg{width:20px;height:20px;flex:none;display:block}
+.ln-ab-btn:hover{background:var(--surface-2)}
+.ln-ab-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ln-ab-btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.ln-ab-btn[aria-disabled="true"]:hover{background:transparent}
+.ln-ab-play{background:var(--tp);color:var(--tp-ink);padding:0}
+.ln-ab-play:hover{background:var(--tp);opacity:.92}
+.ln-ab-listbtn[aria-expanded="true"]{background:var(--red-soft);color:var(--red-deep);border-color:var(--line)}
+.ln-ab-count{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.ln-ab-sheet{max-width:980px;margin:0 auto;padding:0 12px 8px;box-sizing:border-box;display:flex;justify-content:flex-end;pointer-events:none}
+.ln-ab-panel{width:min(100%,420px);max-height:min(56vh,380px);display:flex;flex-direction:column;background:var(--surface,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;pointer-events:auto;transform-origin:bottom right;transition:opacity .16s ease,transform .16s ease}
+.ln-ab-panel[hidden]{display:none}
+.ln-ab-phd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:700;flex:none}
+.ln-ab-phd-meta{font-size:12px;font-weight:600;color:var(--ink-2)}
+.ln-ab-items{list-style:none;margin:0;padding:6px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ln-ab-items li{margin:0;padding:0}
+.ln-ab-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;margin:0;border:none;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:14px;line-height:1.4;text-align:left;cursor:pointer;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ln-ab-item:hover{background:var(--surface-2)}
+.ln-ab-item:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.ln-ab-item.active{background:var(--red-soft);color:var(--red-deep);font-weight:700}
+.ln-ab-idx{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2)}
+.ln-ab-item.active .ln-ab-idx{background:var(--tp);color:var(--tp-ink)}
+.ln-ab-itext{min-width:0;flex:1;overflow-wrap:break-word}
+@media (max-width:719px){
+  .ln-ab-in{padding:6px 10px 8px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"info info acts" "ctrl prog prog";gap:2px 8px}
+  .ln-ab-prog{display:grid;grid-template-columns:1fr auto;grid-template-areas:"rng rng" "cur dur";gap:0 8px;align-items:center}
+  .ln-ab-range{grid-area:rng;height:26px}
+  .ln-ab-cur{grid-area:cur;justify-self:start;font-size:11.5px;line-height:1.1}
+  .ln-ab-dur{grid-area:dur;justify-self:end;font-size:11.5px;line-height:1.1}
+  .ln-ab-count{display:none}
+  .ln-ab-sheet{padding:0 10px 6px}
+  .ln-ab-panel{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ln-ab-bar,.ln-ab-btn,.ln-ab-panel{transition:none}
+}
+</style>
+<script id="ln-audiobar-script">
+(function(){
+  'use strict';
+  // 收集当前看板所有音频元素（优先 #audio 内，兼容无 #audio 容器的看板如 witness-nichao）
+  var sec = document.getElementById('audio');
+  var nodes = sec ? Array.prototype.slice.call(sec.querySelectorAll('audio')) : [];
+  if (!nodes.length) nodes = Array.prototype.slice.call(document.querySelectorAll('audio'));
+  if (!nodes.length) return;
+
+  // 提取看板 slug（用于隔离 localStorage 续播记忆键）
+  function getSlug() {
+    var p = (location.pathname || '').replace(/\/index\.html?$/i, '').replace(/\/+$/, '');
+    var seg = p.split('/').filter(Boolean).pop() || 'note';
+    return seg.replace(/\.html?$/i, '') || 'note';
+  }
+  var slug = getSlug();
+
+  // 解析每集标题：优先 audio 的 aria-label，缺失时回退最近的 .ep-no/.ep-num 与 .ep-title
+  var tracks = nodes.map(function(audio, idx) {
+    var aria = (audio.getAttribute('aria-label') || '').trim();
+    var box = audio.closest('.ep, .episode') || audio.parentElement;
+    var numEl = box ? box.querySelector('.ep-no, .ep-num') : null;
+    var titleEl = box ? box.querySelector('.ep-title') : null;
+    var numText = numEl ? numEl.textContent.trim() : '';
+    var titleText = titleEl ? titleEl.textContent.trim() : '';
+    var label = aria;
+    if (!label) {
+      if (numText && titleText) label = numText + '：' + titleText;
+      else label = titleText || numText || ('第 ' + (idx + 1) + ' 集');
+    }
+    return {
+      idx: idx,
+      seq: idx + 1,
+      audio: audio,
+      label: label,
+      restored: false,
+      pendingRestore: false,
+      lastSaveAt: 0
+    };
+  });
+
+  // 续播记忆读写（键名：ln-pos:<看板slug>:<集序号>）
+  function posKey(seq) { return 'ln-pos:' + slug + ':' + seq; }
+  function readPos(seq) {
+    try {
+      var raw = localStorage.getItem(posKey(seq));
+      if (raw == null) return null;
+      var val = parseFloat(raw);
+      return (isFinite(val) && val > 0) ? val : null;
+    } catch (e) { return null; }
+  }
+  function writePos(seq, timeSec) {
+    if (!isFinite(timeSec) || timeSec <= 0) return;
+    try { localStorage.setItem(posKey(seq), String(Math.floor(timeSec * 10) / 10)); } catch (e) {}
+  }
+  function clearPos(seq) {
+    try { localStorage.removeItem(posKey(seq)); } catch (e) {}
+  }
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '--:--';
+    var total = Math.floor(sec);
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    var mm = (h > 0 && m < 10) ? ('0' + m) : String(m);
+    var ss = s < 10 ? ('0' + s) : String(s);
+    return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+  }
+
+  // 构建播放条与选集面板 DOM，并插在 #tocSheet 之前以保证同等 z-index:80 下严格位于抽屉之下
+  var ICON_PREV = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6V6zm3.5 6 8.5 6V6l-8.5 6z"/></svg>';
+  var ICON_NEXT = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z"/></svg>';
+  var ICON_PLAY = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
+  var ICON_PAUSE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 5.5h4v13h-4v-13zm7 0h4v13h-4v-13z"/></svg>';
+  var ICON_LIST = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+  var ICON_CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+  var root = document.createElement('div');
+  root.className = 'ln-ab-root';
+  root.id = 'lnAudioBarRoot';
+  root.hidden = true;
+
+  var sheet = document.createElement('div');
+  sheet.className = 'ln-ab-sheet';
+
+  var panel = document.createElement('div');
+  panel.className = 'ln-ab-panel';
+  panel.id = 'lnAbPanel';
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', '音频选集列表');
+  panel.hidden = true;
+
+  var phd = document.createElement('div');
+  phd.className = 'ln-ab-phd';
+  var phdTitle = document.createElement('span');
+  phdTitle.textContent = '选集播放';
+  var phdMeta = document.createElement('span');
+  phdMeta.className = 'ln-ab-phd-meta';
+  phdMeta.textContent = '共 ' + tracks.length + ' 集';
+  phd.appendChild(phdTitle);
+  phd.appendChild(phdMeta);
+
+  var listEl = document.createElement('ul');
+  listEl.className = 'ln-ab-items';
+  listEl.setAttribute('role', 'list');
+
+  var itemBtns = tracks.map(function(tr) {
+    var li = document.createElement('li');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ln-ab-item';
+    btn.dataset.idx = String(tr.idx);
+    var idxSpan = document.createElement('span');
+    idxSpan.className = 'ln-ab-idx';
+    idxSpan.textContent = String(tr.seq);
+    var textSpan = document.createElement('span');
+    textSpan.className = 'ln-ab-itext';
+    textSpan.textContent = tr.label;
+    btn.appendChild(idxSpan);
+    btn.appendChild(textSpan);
+    li.appendChild(btn);
+    listEl.appendChild(li);
+    return btn;
+  });
+
+  panel.appendChild(phd);
+  panel.appendChild(listEl);
+  sheet.appendChild(panel);
+
+  var bar = document.createElement('aside');
+  bar.className = 'ln-ab-bar';
+  bar.id = 'lnAudioBar';
+  bar.setAttribute('aria-label', '音频迷你播放条');
+
+  var inner = document.createElement('div');
+  inner.className = 'ln-ab-in';
+
+  var ctrl = document.createElement('div');
+  ctrl.className = 'ln-ab-ctrl';
+
+  var btnPrev = document.createElement('button');
+  btnPrev.type = 'button';
+  btnPrev.className = 'ln-ab-btn ln-ab-prev';
+  btnPrev.setAttribute('aria-label', '上一集');
+  btnPrev.innerHTML = ICON_PREV;
+
+  var btnPlay = document.createElement('button');
+  btnPlay.type = 'button';
+  btnPlay.className = 'ln-ab-btn ln-ab-play';
+  btnPlay.setAttribute('aria-label', '播放');
+  btnPlay.innerHTML = ICON_PLAY;
+
+  var btnNext = document.createElement('button');
+  btnNext.type = 'button';
+  btnNext.className = 'ln-ab-btn ln-ab-next';
+  btnNext.setAttribute('aria-label', '下一集');
+  btnNext.innerHTML = ICON_NEXT;
+
+  ctrl.appendChild(btnPrev);
+  ctrl.appendChild(btnPlay);
+  ctrl.appendChild(btnNext);
+
+  var info = document.createElement('div');
+  info.className = 'ln-ab-info';
+
+  var titleEl = document.createElement('div');
+  titleEl.className = 'ln-ab-title';
+
+  var badgeEl = document.createElement('span');
+  badgeEl.className = 'ln-ab-badge';
+  badgeEl.textContent = '已播完';
+  badgeEl.hidden = true;
+
+  info.appendChild(titleEl);
+  info.appendChild(badgeEl);
+
+  var prog = document.createElement('div');
+  prog.className = 'ln-ab-prog';
+
+  var curEl = document.createElement('span');
+  curEl.className = 'ln-ab-time ln-ab-cur';
+  curEl.textContent = '0:00';
+
+  var range = document.createElement('input');
+  range.type = 'range';
+  range.className = 'ln-ab-range';
+  range.min = '0';
+  range.max = '100';
+  range.step = '0.1';
+  range.value = '0';
+  range.setAttribute('aria-label', '播放进度');
+
+  var durEl = document.createElement('span');
+  durEl.className = 'ln-ab-time ln-ab-dur';
+  durEl.textContent = '--:--';
+
+  prog.appendChild(curEl);
+  prog.appendChild(range);
+  prog.appendChild(durEl);
+
+  var acts = document.createElement('div');
+  acts.className = 'ln-ab-acts';
+
+  var btnList = document.createElement('button');
+  btnList.type = 'button';
+  btnList.className = 'ln-ab-btn ln-ab-listbtn';
+  btnList.setAttribute('aria-label', '选集列表');
+  btnList.setAttribute('aria-expanded', 'false');
+  btnList.setAttribute('aria-controls', 'lnAbPanel');
+  btnList.innerHTML = ICON_LIST + '<span class="ln-ab-count">1/' + tracks.length + '</span>';
+  var countEl = btnList.querySelector('.ln-ab-count');
+
+  var btnClose = document.createElement('button');
+  btnClose.type = 'button';
+  btnClose.className = 'ln-ab-btn ln-ab-close';
+  btnClose.setAttribute('aria-label', '停止并关闭播放条');
+  btnClose.innerHTML = ICON_CLOSE;
+
+  acts.appendChild(btnList);
+  acts.appendChild(btnClose);
+
+  inner.appendChild(ctrl);
+  inner.appendChild(info);
+  inner.appendChild(prog);
+  inner.appendChild(acts);
+  bar.appendChild(inner);
+
+  root.appendChild(sheet);
+  root.appendChild(bar);
+
+  var tocSheet = document.getElementById('tocSheet');
+  if (tocSheet && tocSheet.parentNode) tocSheet.parentNode.insertBefore(root, tocSheet);
+  else document.body.appendChild(root);
+
+  // 状态变量
+  var activeIdx = -1;
+  var barVisible = false;
+  var panelOpen = false;
+  var isDragging = false;
+  var finishedLast = false;
+
+  function syncBarPadding() {
+    if (!barVisible) {
+      document.documentElement.classList.remove('ln-ab-on');
+      document.body.classList.remove('ln-ab-on');
+      document.documentElement.style.removeProperty('--ln-ab-h');
+      return;
+    }
+    var h = Math.ceil(bar.getBoundingClientRect().height || bar.offsetHeight || 72);
+    document.documentElement.style.setProperty('--ln-ab-h', h + 'px');
+    document.documentElement.classList.add('ln-ab-on');
+    document.body.classList.add('ln-ab-on');
+  }
+
+  function showBar() {
+    if (!barVisible) {
+      barVisible = true;
+      root.hidden = false;
+      // 触发重排以保证升起过渡生效
+      void bar.offsetHeight;
+      root.classList.add('open');
+      syncBarPadding();
+    } else {
+      syncBarPadding();
+    }
+  }
+
+  function setPanelOpen(open) {
+    panelOpen = !!open;
+    panel.hidden = !panelOpen;
+    btnList.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
+    if (panelOpen && activeIdx >= 0 && itemBtns[activeIdx]) {
+      try { itemBtns[activeIdx].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  function hideBar() {
+    setPanelOpen(false);
+    if (!barVisible) return;
+    barVisible = false;
+    root.classList.remove('open');
+    root.hidden = true;
+    syncBarPadding();
+  }
+
+  function setRangeVisual(cur, dur) {
+    var hasDur = isFinite(dur) && dur > 0;
+    var safeCur = (isFinite(cur) && cur >= 0) ? cur : 0;
+    if (hasDur) {
+      if (safeCur > dur) safeCur = dur;
+      range.disabled = false;
+      range.max = String(dur);
+      range.value = String(safeCur);
+      var pct = (safeCur / dur) * 100;
+      range.style.setProperty('--ln-p', pct.toFixed(2) + '%');
+      curEl.textContent = fmtTime(safeCur);
+      durEl.textContent = fmtTime(dur);
+      range.setAttribute('aria-valuetext', fmtTime(safeCur) + ' / ' + fmtTime(dur));
+    } else {
+      range.disabled = true;
+      range.max = '100';
+      range.value = '0';
+      range.style.setProperty('--ln-p', '0%');
+      curEl.textContent = fmtTime(safeCur);
+      durEl.textContent = '--:--';
+      range.setAttribute('aria-valuetext', fmtTime(safeCur));
+    }
+  }
+
+  function updateUI() {
+    if (activeIdx < 0 || !tracks[activeIdx]) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    titleEl.textContent = tr.label;
+    titleEl.title = tr.label;
+    badgeEl.hidden = !finishedLast;
+
+    var playing = !a.paused && !a.ended;
+    btnPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    btnPlay.setAttribute('aria-label', playing ? '暂停' : '播放');
+    btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+
+    btnPrev.setAttribute('aria-disabled', activeIdx <= 0 ? 'true' : 'false');
+    btnNext.setAttribute('aria-disabled', activeIdx >= tracks.length - 1 ? 'true' : 'false');
+    if (countEl) countEl.textContent = tr.seq + '/' + tracks.length;
+
+    itemBtns.forEach(function(b, i) {
+      var on = i === activeIdx;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+
+    if (!isDragging) setRangeVisual(a.currentTime, a.duration);
+    if (barVisible) syncBarPadding();
+  }
+
+  function pauseOthers(exceptIdx) {
+    tracks.forEach(function(tr, i) {
+      if (i !== exceptIdx && !tr.audio.paused) {
+        try { tr.audio.pause(); } catch (e) {}
+      }
+    });
+  }
+
+  // 尝试从 localStorage 恢复续播点（仅当存档严格落在 (5, duration - 10) 内）
+  function tryRestore(tr) {
+    if (tr.restored) return;
+    var a = tr.audio;
+    if (!isFinite(a.duration) || a.duration <= 0) {
+      tr.pendingRestore = true;
+      return;
+    }
+    tr.pendingRestore = false;
+    tr.restored = true;
+    var saved = readPos(tr.seq);
+    if (saved !== null && saved > 5 && saved < a.duration - 10 && a.currentTime < 5) {
+      try { a.currentTime = saved; } catch (e) {}
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    }
+  }
+
+  function switchTo(idx, autoPlay) {
+    if (idx < 0 || idx >= tracks.length) return;
+    pauseOthers(idx);
+    activeIdx = idx;
+    finishedLast = false;
+    var tr = tracks[idx];
+    var a = tr.audio;
+    if (a.ended) {
+      try { a.currentTime = 0; } catch (e) {}
+    }
+    showBar();
+    updateUI();
+    if (autoPlay) {
+      try {
+        var p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      } catch (e) {}
+    }
+  }
+
+  // 绑定所有原生 <audio> 事件，实现单一播放、自动连播、续播记忆与双向状态同步
+  // 同时防止页面既有预加载脚本在音频已播放/已加载元数据时再次调用 load() 中断播放并清零进度
+  var nativeLoad = HTMLMediaElement.prototype.load;
+  tracks.forEach(function(tr) {
+    var a = tr.audio;
+    if (typeof nativeLoad === 'function') {
+      a.load = function() {
+        if (!a.paused || a.readyState >= 1 || a.currentTime > 0) return;
+        return nativeLoad.apply(this, arguments);
+      };
+    }
+
+    a.addEventListener('play', function() {
+      pauseOthers(tr.idx);
+      activeIdx = tr.idx;
+      finishedLast = false;
+      tryRestore(tr);
+      tr.lastSaveAt = Date.now();
+      showBar();
+      updateUI();
+    });
+
+    a.addEventListener('pause', function() {
+      var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+      if (!a.ended && !nearEnd && a.currentTime > 0) {
+        writePos(tr.seq, a.currentTime);
+        tr.lastSaveAt = Date.now();
+      }
+      if (tr.idx === activeIdx) updateUI();
+    });
+
+    a.addEventListener('timeupdate', function() {
+      if (!a.paused && !a.ended && a.currentTime > 0) {
+        var now = Date.now();
+        if (now - tr.lastSaveAt >= 5000) {
+          var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+          if (!nearEnd) {
+            writePos(tr.seq, a.currentTime);
+            tr.lastSaveAt = now;
+          }
+        }
+      }
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    });
+
+    function onMeta() {
+      if (tr.pendingRestore && !a.paused) {
+        tryRestore(tr);
+      }
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    }
+    a.addEventListener('loadedmetadata', onMeta);
+    a.addEventListener('durationchange', onMeta);
+    a.addEventListener('canplay', onMeta);
+
+    a.addEventListener('seeked', function() {
+      if (tr.idx === activeIdx && !isDragging) {
+        setRangeVisual(a.currentTime, a.duration);
+      }
+    });
+
+    a.addEventListener('ended', function() {
+      clearPos(tr.seq);
+      tr.restored = true;
+      tr.pendingRestore = false;
+      if (tr.idx !== activeIdx) return;
+      if (tr.idx + 1 < tracks.length) {
+        switchTo(tr.idx + 1, true);
+      } else {
+        finishedLast = true;
+        updateUI();
+      }
+    });
+  });
+
+  // 播放条交互事件
+  btnPlay.addEventListener('click', function() {
+    if (activeIdx < 0) {
+      switchTo(0, true);
+      return;
+    }
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (a.paused || a.ended) {
+      if (a.ended) {
+        try { a.currentTime = 0; } catch (e) {}
+      }
+      finishedLast = false;
+      try {
+        var p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      } catch (e) {}
+    } else {
+      try { a.pause(); } catch (e) {}
+    }
+  });
+
+  btnPrev.addEventListener('click', function() {
+    if (activeIdx <= 0) return;
+    switchTo(activeIdx - 1, true);
+  });
+
+  btnNext.addEventListener('click', function() {
+    if (activeIdx < 0 || activeIdx >= tracks.length - 1) return;
+    switchTo(activeIdx + 1, true);
+  });
+
+  btnList.addEventListener('click', function(e) {
+    e.stopPropagation();
+    setPanelOpen(!panelOpen);
+  });
+
+  listEl.addEventListener('click', function(e) {
+    var btn = e.target.closest('.ln-ab-item');
+    if (!btn) return;
+    var idx = parseInt(btn.dataset.idx, 10);
+    if (!isNaN(idx)) {
+      setPanelOpen(false);
+      switchTo(idx, true);
+    }
+  });
+
+  btnClose.addEventListener('click', function() {
+    tracks.forEach(function(tr) {
+      if (!tr.audio.paused) {
+        try { tr.audio.pause(); } catch (e) {}
+      }
+    });
+    hideBar();
+  });
+
+  // 进度条拖动与点击定位
+  function applySeek(saveNow) {
+    if (activeIdx < 0) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (!isFinite(a.duration) || a.duration <= 0) return;
+    var val = parseFloat(range.value);
+    if (!isFinite(val)) return;
+    if (val < 0) val = 0;
+    if (val > a.duration) val = a.duration;
+    setRangeVisual(val, a.duration);
+    try { a.currentTime = val; } catch (e) {}
+    tr.restored = true;
+    finishedLast = false;
+    badgeEl.hidden = true;
+    if (saveNow && val > 0 && val < a.duration - 0.5) {
+      writePos(tr.seq, val);
+      tr.lastSaveAt = Date.now();
+    }
+  }
+
+  range.addEventListener('pointerdown', function() { isDragging = true; });
+  range.addEventListener('mousedown', function() { isDragging = true; });
+  range.addEventListener('touchstart', function() { isDragging = true; }, { passive: true });
+  range.addEventListener('input', function() { applySeek(false); });
+  range.addEventListener('change', function() {
+    isDragging = false;
+    applySeek(true);
+  });
+  function endDrag() { isDragging = false; }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('touchend', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // 点击选集面板外部或按 Esc 自动收起
+  document.addEventListener('click', function(e) {
+    if (!panelOpen) return;
+    if (!panel.contains(e.target) && !btnList.contains(e.target)) {
+      setPanelOpen(false);
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && panelOpen) {
+      setPanelOpen(false);
+      try { btnList.focus(); } catch (err) {}
+    }
+  });
+
+  // 视口尺寸变化时同步 body 底部留白；页面离开前兜底保存正在播放的进度
+  window.addEventListener('resize', function() {
+    if (barVisible) syncBarPadding();
+  });
+  if ('ResizeObserver' in window) {
+    try {
+      new ResizeObserver(function() {
+        if (barVisible) syncBarPadding();
+      }).observe(bar);
+    } catch (e) {}
+  }
+  window.addEventListener('pagehide', function() {
+    if (activeIdx < 0) return;
+    var tr = tracks[activeIdx];
+    var a = tr.audio;
+    if (!a.paused && !a.ended && a.currentTime > 0) {
+      var nearEnd = isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - 0.5;
+      if (!nearEnd) writePos(tr.seq, a.currentTime);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
