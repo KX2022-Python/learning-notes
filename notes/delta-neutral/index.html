@@ -9,7 +9,21 @@
     <title>币圈 Delta 中性完全指南 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -628,47 +642,70 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol><li><a href="#audio">语音讲解（从浅到深 · 全 5 段）</a></li><li><a href="#s1">一句话看懂：考试差分、卖保险，与「巨量流水」的真相</a></li><li><a href="#s2">第一性原理：Delta 是什么，中性是怎么搭出来的</a></li><li><a href="#s3">钱从哪里来：盈利引擎与流水放大器的全账</a></li><li><a href="#s4">八大实战流派全图谱</a></li><li><a href="#s5">2024–2026 的三个大变量</a></li><li><a href="#s6">绝非无风险：12 类致命风险与真实爆雷复盘</a></li><li><a href="#s7">硬门槛清单：大户与普通散户的六维差距</a></li><li><a href="#s8">实测活跃的开源项目精选</a></li><li><a href="#s9">必读论文、经典教材与一手研报索引</a></li><li><a href="#s10">术语速查辞典</a></li><li><a href="#s11">小白理性上手路线图</a></li><li><a href="#s12">调研口径与局限性声明</a></li></ol>
+          <ol><li><a href="#s11">导读 · 小白理性上手路线图</a></li><li><a href="#audio">音频导览</a></li><li><a href="#s1">一句话看懂：考试差分、卖保险，与「巨量流水」的真相</a></li><li><a href="#s2">第一性原理：Delta 是什么，中性是怎么搭出来的</a></li><li><a href="#s3">钱从哪里来：盈利引擎与流水放大器的全账</a></li><li><a href="#s4">八大实战流派全图谱</a></li><li><a href="#s5">2024–2026 的三个大变量</a></li><li><a href="#s6">绝非无风险：12 类致命风险与真实爆雷复盘</a></li><li><a href="#s7">硬门槛清单：大户与普通散户的六维差距</a></li><li><a href="#s8">实测活跃的开源项目精选</a></li><li><a href="#s9">必读论文、经典教材与一手研报索引</a></li><li><a href="#s10">术语速查辞典</a></li><li><a href="#s12">调研口径与局限性声明</a></li></ol>
           </nav>
         </div>
 
         
 <main>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 13 节（8%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 小白理性上手路线图</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+            <button type="button" class="fx-cta secondary" id="fxResumeAudio">▶ 续听第 1 段</button>
+          </div>
+        </div>
+<section id="s11">
+<div class="sec-head"><span class="sec-no">导读</span><h2>小白理性上手路线图</h2></div>
+<p>这份指南的立场写在前面：<strong>看懂这套玩法和靠它赚钱是两件事</strong>，中间隔着第 7 节的六维门槛。下面的路线按「先保命、再理解、后动手」排序。</p>
+<p><strong>第 0 步 · 识别骗局（先看这些红旗）</strong></p>
+<ul><li>宣称「无风险套利」「稳赚年化 50%+」并要求你把币转进某个平台或跟单账户的——对照第 6 节风险 6，xUSD 的持有人当初看到的也是类似话术。</li><li>让你交钱买「刷量脚本/积分代刷」的——风险 8 说明积分规则解释权在平台，代刷还叠加账号安全风险。</li><li>任何要你交出 API 提现权限、助记词的「托管套利」——风险 5 的 Galois 死于托管，你的版本只会死得更快。</li></ul>
+<p><strong>第 1 步 · 纸上理解（1–2 周）</strong></p>
+<ul><li>用第 3 节四个算例的口径，自己换数字重算一遍：把费率改成你真实账户的档位，把杠杆改成你敢用的倍数，看结论怎么变。</li><li>精读第 9 节的 Hayes 原文与 Coin Metrics 数据篇，再读 Ethena 官方风险清单——先读卖方自己写的风险，再读任何收益宣传。</li></ul>
+<p><strong>第 2 步 · 模拟观察（1–3 个月）</strong></p>
+<ul><li>在交易所测试网或用第 8 节的开源框架（Hummingbot 的 dry-run、Freqtrade 回测）跑一遍资金费套利的完整生命周期：建仓、收三期资金费、遇一次费率转负、平仓，全程记账。</li><li>只观察不动钱地跟踪一个积分期平台的规则变化，亲眼看一次结算与清洗公告，理解风险 8。</li></ul>
+<p><strong>第 3 步 · 程序员研究入口</strong></p>
+<ul><li>从 CCXT 统一接口入手读行情与资金费数据，再读 counterfactual5/funding-arb 这类把三种资金费打法写全的教学型仓库（第 8 节），最后再碰 NautilusTrader 这类生产级引擎。</li><li>回测务必把手续费、资金费、滑点三项都建模——第 3 节算例 2 说明，漏掉手续费的回测等于虚构。</li></ul>
+<p><strong>第 4 步 · 真金白银前的最后检查清单</strong></p>
+<ul><li>□ 我的费率档位下，这个策略的毛利覆盖成本几倍？（低于 2 倍直接放弃）</li><li>□ 逐仓安全垫按算例 3 算过吗？最坏单日波动下哪条腿先死？</li><li>□ 钱分散在几所？单所暴雷（风险 5）我亏多少？</li><li>□ 如果收益是积分：平台条款里有没有点名排除中性刷量？清洗先例如何？</li><li>□ 税务记录方案有了吗？（日本居住者先确认杂所得口径与最新改革的一手文件）</li><li>□ 这笔钱亏光，我的生活受影响吗？受影响就不要开始。</li></ul>
+<hr>
+</section>
 <section id="audio">
-<div class="sec-head"><span class="sec-no">01</span><h2>语音讲解（从浅到深 · 全 5 段）</h2></div>
-<p class="audio-lede">由 NotebookLM 基于本指南生成的语音解说，按从浅到深的顺序排列：第 1 段打概念地基，第 2 段讲钱从哪来，第 3 段算清真实账单，第 4 段过一遍八大实战流派，第 5 段讲透风险与上手路线。建议按顺序听完，再对照下方正文细读。</p>
+<div class="sec-head"><span class="sec-no">音频</span><h2>音频导览 · 全 5 段</h2></div>
 
     <div class="episode">
       <div class="episode-head"><span class="ep-num">第 1 段</span><span class="ep-title">概念入门：Delta 中性到底是什么</span></div>
-      <p class="ep-meta">NotebookLM 原标题《Delta中性赚资金费》 · 12:24</p>
+      <p class="ep-meta">时长 12:24</p>
       <audio controls preload="metadata" src="assets/audio-01.m4a" aria-label="第 1 段：概念入门，Delta 中性到底是什么"></audio>
     </div>
 
     <div class="episode">
       <div class="episode-head"><span class="ep-num">第 2 段</span><span class="ep-title">钱从哪来：八大盈利引擎</span></div>
-      <p class="ep-meta">NotebookLM 原标题《Delta中性策略赚谁的钱》 · 22:11</p>
+      <p class="ep-meta">时长 22:11</p>
       <audio controls preload="metadata" src="assets/audio-02.m4a" aria-label="第 2 段：钱从哪来，八大盈利引擎"></audio>
     </div>
 
     <div class="episode">
       <div class="episode-head"><span class="ep-num">第 3 段</span><span class="ep-title">算例与成本：五笔账算清</span></div>
-      <p class="ep-meta">NotebookLM 原标题《Delta中性套利真实账单》 · 12:12</p>
+      <p class="ep-meta">时长 12:12</p>
       <audio controls preload="metadata" src="assets/audio-03.m4a" aria-label="第 3 段：算例与成本，五笔账算清"></audio>
     </div>
 
     <div class="episode">
       <div class="episode-head"><span class="ep-num">第 4 段</span><span class="ep-title">流派图谱：八大实战流派</span></div>
-      <p class="ep-meta">NotebookLM 原标题《币圈Delta中性套利陷阱》 · 19:40</p>
+      <p class="ep-meta">时长 19:40</p>
       <audio controls preload="metadata" src="assets/audio-04.m4a" aria-label="第 4 段：流派图谱，八大实战流派"></audio>
     </div>
 
     <div class="episode">
       <div class="episode-head"><span class="ep-num">第 5 段</span><span class="ep-title">风险与上手：爆雷、门槛与路线图</span></div>
-      <p class="ep-meta">NotebookLM 原标题《为什么完美的对冲也会爆仓》 · 21:03</p>
+      <p class="ep-meta">时长 21:03</p>
       <audio controls preload="metadata" src="assets/audio-05.m4a" aria-label="第 5 段：风险与上手，爆雷、门槛与路线图"></audio>
     </div>
-
-    <p class="audio-total">全 5 段总时长约 1 小时 37 分。</p>
   
 
 
@@ -679,7 +716,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s1">
-<div class="sec-head"><span class="sec-no">02</span><h2>一句话看懂：考试差分、卖保险，与「巨量流水」的真相</h2></div>
+<div class="sec-head"><span class="sec-no">01</span><h2>一句话看懂：考试差分、卖保险，与「巨量流水」的真相</h2></div>
 <p>先用两个生活场景把全篇的骨架立住。</p>
 <p><strong>场景一：赌考试的分数差。</strong> 两个学生 A 和 B，你赌的是「A 比 B 高几分」，押注对象是分差本身。试卷难，全班一起低分；试卷易，全班一起高分——分差几乎不受试卷难度影响。你赚不赚钱，只取决于你对两人相对强弱的判断准不准。把「试卷难度」换成币价涨跌、「分差」换成两条仓位腿的相对表现，这就是 Delta 中性：<strong>同时持有等量的多头和空头，币价怎么涨跌，两条腿一赚一亏互相抵消，剩下的收益来自两条腿之间的结构差价。</strong></p>
 <p><strong>场景二：卖保险。</strong> 保险公司每天收保费，99 天风平浪静稳稳赚钱，第 100 天一场大事故赔出去一大笔。币圈里有一类玩家干的正是这个：他们持续卖出一种叫 Gamma 的东西（可以先理解成「价格大动的风险」），每天收一小笔「时间的钱」，胜率很高、单次赚得很少，一次单边大行情就能把几个月利润连本带利吐回去。高胜率、低盈亏比、长尾风险——这三个词是理解这类策略的钥匙。</p>
@@ -691,7 +728,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s2">
-<div class="sec-head"><span class="sec-no">03</span><h2>第一性原理：Delta 是什么，中性是怎么搭出来的</h2></div>
+<div class="sec-head"><span class="sec-no">02</span><h2>第一性原理：Delta 是什么，中性是怎么搭出来的</h2></div>
 <h3 id="s2-1">2.1 四个希腊字母，三个比喻</h3>
 <div class="table-wrap"><table><thead><tr><th>字母</th><th>大白话</th><th>比喻</th><th>谁最在乎它</th></tr></thead><tbody><tr><td><strong>Delta（Δ）</strong></td><td>价格涨 1 块钱，我的仓位赚亏多少</td><td>车速：你现在往哪个方向跑多快</td><td>所有人，这是对冲的主角</td></tr><tr><td><strong>Gamma（Γ）</strong></td><td>价格一动，Delta 跟着变多少</td><td>加速度：车速本身在变快还是变慢</td><td>卖期权的人、做 LP 的人</td></tr><tr><td><strong>Theta（Θ）</strong></td><td>每过一天，仓位自动赚亏多少</td><td>停车费/租金：时间本身在收费或付费</td><td>卖保险的一方每天收它</td></tr><tr><td><strong>Vega（ν）</strong></td><td>市场「慌的程度」（隐含波动率）变 1 点，仓位赚亏多少</td><td>天气预报的权重</td><td>期权做市商</td></tr></tbody></table></div>
 <p>（定义口径来源：Deribit 官方教育文《Introduction to Option Greeks》，<a href="https://insights.deribit.com/education/introduction-to-option-greeks/" target="_blank" rel="noopener noreferrer">https://insights.deribit.com/education/introduction-to-option-greeks/</a> ）</p>
@@ -712,7 +749,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s3">
-<div class="sec-head"><span class="sec-no">04</span><h2>钱从哪里来：盈利引擎与流水放大器的全账</h2></div>
+<div class="sec-head"><span class="sec-no">03</span><h2>钱从哪里来：盈利引擎与流水放大器的全账</h2></div>
 <h3 id="s3-1">3.1 八个真实的盈利引擎</h3>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>引擎</th><th>谁在付钱</th><th>典型形态</th></tr></thead><tbody><tr><td>1</td><td><strong>资金费</strong></td><td>永续多头（费率为正时）逐期付给空头</td><td>现货多 + 永续空，逐期收租</td></tr><tr><td>2</td><td><strong>基差</strong></td><td>买期货的人愿意付的升水</td><td>买现货 + 空季度合约，持有到到期收敛</td></tr><tr><td>3</td><td><strong>买卖价差</strong></td><td>急于成交的人付给挂单的人</td><td>做市商双边挂单</td></tr><tr><td>4</td><td><strong>Maker 返佣</strong></td><td>交易所从 taker 手续费里分给做市商</td><td>高等级做市账户 maker 费率为负数</td></tr><tr><td>5</td><td><strong>跨所价差/费率差</strong></td><td>定价慢的那家交易所的用户</td><td>A 所空、B 所多，吃差价</td></tr><tr><td>6</td><td><strong>LP 手续费</strong></td><td>在池子里换币的人</td><td>做 LP + 永续对冲掉方向</td></tr><tr><td>7</td><td><strong>积分与空投</strong></td><td>未发币平台的未来代币预算</td><td>对冲刷量攒积分，赌兑换</td></tr><tr><td>8</td><td><strong>期权时间价值与波动率溢价</strong></td><td>期权买方逐日支付的 Theta 与波动率溢价</td><td>卖出期权收 Theta/Vega，用永续对冲掉方向（算例 5）</td></tr></tbody></table></div>
 <p>前七个是市场内部的钱：有人判断错了相对价格、有人为即时成交付费、有人为保险和波动付费。第八个是平台的营销预算，本质是「平台花钱买流水数据」，规则解释权在平台手里。</p>
@@ -741,7 +778,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s4">
-<div class="sec-head"><span class="sec-no">05</span><h2>八大实战流派全图谱</h2></div>
+<div class="sec-head"><span class="sec-no">04</span><h2>八大实战流派全图谱</h2></div>
 <p>先看总矩阵，再逐个拆。难度与门槛为综合第 7 节费率/延迟数据后的定性评级。</p>
 <div class="table-wrap"><table><thead><tr><th>流派</th><th>收益引擎</th><th>资金占用</th><th>流水量级</th><th>费率门槛</th><th>延迟门槛</th><th>适合人群</th></tr></thead><tbody><tr><td>1 现货-永续资金费套利</td><td>资金费</td><td>双腿全额</td><td>低</td><td>低</td><td>低</td><td>入门研究、长持型</td></tr><tr><td>2 跨所费率/价差套利</td><td>费率差+价差</td><td>双所各一份</td><td>中高</td><td>中高</td><td>中</td><td>有开发能力的进阶玩家</td></tr><tr><td>3 Perp DEX 对冲刷量</td><td>积分/空投</td><td>保证金循环</td><td>极高</td><td>极高（要零费率）</td><td>低</td><td>风险自担的空投猎人</td></tr><tr><td>4 高频做市</td><td>价差+返佣</td><td>保证金+库存</td><td>最高</td><td>最高（要返佣档）</td><td>最高</td><td>专业团队</td></tr><tr><td>5 交割基差套利</td><td>基差</td><td>双腿全额锁到期</td><td>最低</td><td>低</td><td>低</td><td>大资金、低周转</td></tr><tr><td>6 协议化套利</td><td>打包净收益</td><td>申购资金</td><td>被动</td><td>协议承担</td><td>协议承担</td><td>买方（承担协议风险）</td></tr><tr><td>7 LP+永续对冲</td><td>LP 手续费−LVR</td><td>LP 本金+对冲保证金</td><td>中</td><td>中</td><td>中高</td><td>DeFi 熟手</td></tr><tr><td>8 期权 Delta 对冲</td><td>Theta/Vega</td><td>期权+对冲保证金</td><td>随 Gamma 变</td><td>中高</td><td>高</td><td>期权专业玩家</td></tr></tbody></table></div>
 <p><strong>流派 1 · 现货–永续资金费套利。</strong> 买现货、等额做空永续，逐期收资金费。结构最简单，真正的功夫在挑币和挑时机：费率持续性比费率高低重要，负费率反转是主要杀手（第 6 节风险 4）。Bybit 甚至把它做成了官方工具并明示「不保证盈利、仍有强平风险」（<a href="https://www.bybit.com/en/help-center/article/Arbitrage-Trading" target="_blank" rel="noopener noreferrer">https://www.bybit.com/en/help-center/article/Arbitrage-Trading</a> ）。</p>
@@ -756,7 +793,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s5">
-<div class="sec-head"><span class="sec-no">06</span><h2>2024–2026 的三个大变量</h2></div>
+<div class="sec-head"><span class="sec-no">05</span><h2>2024–2026 的三个大变量</h2></div>
 <p><strong>变量一：Perp DEX 与积分经济把「刷量」变成了独立流派。</strong> Hyperliquid 证明了链上永续可以做到接近中心化交易所的体验，随后 Lighter、Aster、Paradex、Backpack 等一批平台在积分期展开流水竞赛。2025 年 10 月单月 Perp DEX 交易量约 $1.2 万亿创纪录（CoinGecko 口径转引）。对中性策略的影响是结构性的：第一次出现了「交易本身不赚钱也值得做」的场景——收益在交易之外（空投），成本在交易之内（费率、资金费、滑点），两本账要分开算。</p>
 <p><strong>变量二：统一账户与组合保证金普及，中性仓的资金效率被重写。</strong> 三大所的口径对照：</p>
 <div class="table-wrap"><table><thead><tr><th></th><th>机制核心</th><th>准入</th><th>对中性仓的专属安排</th></tr></thead><tbody><tr><td>Binance 组合保证金</td><td>uniMMR 单一风险标尺，跨钱包合并算保证金</td><td>资产 &gt;$50,000 或 VIP1+；Pro 版合计 &gt;$1,000 万</td><td>对冲两腿合并看风险（官方 FAQ：<a href="https://www.binance.com/es-AR/support/faq/detail/ee2d73ec5efc4cd6b75c28a9f5a31026" target="_blank" rel="noopener noreferrer">https://www.binance.com/es-AR/support/faq/detail/ee2d73ec5efc4cd6b75c28a9f5a31026</a> ）</td></tr><tr><td>OKX 组合保证金</td><td>按标的合并风险单位，现货按 Delta 自动抵扣衍生品保证金</td><td>官方帮助页口径净值 ≥$10,000（与第三方指南的 VIP3+ 说法有冲突，以账户开通页为准）</td><td>三家里把「现货抵永续」写得最明确（<a href="https://www.okx.com/pt-pt/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge" target="_blank" rel="noopener noreferrer">https://www.okx.com/pt-pt/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge</a> ）</td></tr><tr><td>Bybit UTA+组合保证金</td><td>压力测试算最大损失，现货对冲需开 Spot Hedging</td><td>UTA 本身无资产门槛</td><td><strong>Delta Neutral Mode</strong>：VIP3+ 且净 Delta ≤0.05 的中性仓在 ADL 队列排序靠后（<a href="https://www.bybit.com/en/help-center/article/Introduction-to-Delta-Neutral-Mode" target="_blank" rel="noopener noreferrer">https://www.bybit.com/en/help-center/article/Introduction-to-Delta-Neutral-Mode</a> ）</td></tr></tbody></table></div>
@@ -765,7 +802,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s6">
-<div class="sec-head"><span class="sec-no">07</span><h2>绝非无风险：12 类致命风险与真实爆雷复盘</h2></div>
+<div class="sec-head"><span class="sec-no">06</span><h2>绝非无风险：12 类致命风险与真实爆雷复盘</h2></div>
 <p>中性策略的宣传页通常只写收益引擎。这一节把风险按「先杀谁」的顺序排好，每类都配真实事件。事件细节均有公开出处，少数只有二手转述的已逐项标注。</p>
 <h3 id="s6-1">风险 1 · ADL 自动减仓：赢家先被砍（2025-10-10 闪崩）</h3>
 <p>特朗普关税威胁引发全市场瀑布，BTC 从约 $122,000 跌至 $105,000 一带，约 <strong>$190 亿杠杆仓位被强平（史上最大）、约 162 万个账户被清算</strong>。Hyperliquid 触发运营两年多来首次全保证金 ADL：12 分钟内约 34,983 笔成交、19,337 个钱包、约 <strong>$21 亿仓位被强制平仓</strong>。ADL 的排序大体按「未实现收益率×杠杆」从高到低先砍（各所公式与触发条件并不相同）——暴跌里中性组合的空头腿正是最盈利的那批，砍完空头腿，现货多头在下跌中裸奔。Gauntlet 创始人 Tarun Chitra 的后续研究估算当时算法比「补缺口所需的最小削减」多砍了约 $4,500–5,170 万利润（arXiv:2512.01112，<a href="https://arxiv.org/abs/2512.01112" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2512.01112</a> ；事件全景见 Galaxy 复盘：<a href="https://www.galaxy.com/insights/research/10-10-anniversary-crypto-liquidation-19-billion-bitcoin-binance-hyperliquid-2026" target="_blank" rel="noopener noreferrer">https://www.galaxy.com/insights/research/10-10-anniversary-crypto-liquidation-19-billion-bitcoin-binance-hyperliquid-2026</a> ）</p>
@@ -797,7 +834,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s7">
-<div class="sec-head"><span class="sec-no">08</span><h2>硬门槛清单：大户与普通散户的六维差距</h2></div>
+<div class="sec-head"><span class="sec-no">07</span><h2>硬门槛清单：大户与普通散户的六维差距</h2></div>
 <p>第 3 节的算例已经给出结论：同一策略在不同费率档是两个物种。这一节把门槛逐项量化（费率查阅日期 2026-11-19，以各自账户费率页为准）。</p>
 <p><strong>费率基准总表（永续/期货，maker / taker）</strong></p>
 <div class="table-wrap"><table><thead><tr><th>场所</th><th>普通用户</th><th>顶档</th><th>备注</th></tr></thead><tbody><tr><td>Binance USDⓈ-M</td><td>0.020% / 0.050%</td><td>VIP9：0.000% / 0.017%</td><td>2026-03-19 起 VIP1 门槛降至 30 天量 $500 万、VIP2 降至 $1,000 万（官方公告：<a href="https://www.binance.com/en/support/announcement/detail/4f379b9ab6314eff8fe02babfe255825" target="_blank" rel="noopener noreferrer">https://www.binance.com/en/support/announcement/detail/4f379b9ab6314eff8fe02babfe255825</a> ）；做市计划返佣最高 −0.005%（期货）/−0.008%（现货）</td></tr><tr><td>OKX（主流币组）</td><td>0.020% / 0.050%</td><td>VIP9：−0.005% / 0.015%</td><td>VIP7 起 maker 转负（官方公告 2026-08-14 生效：<a href="https://www.okx.com/en-eu/help/important-notice-consolidation-of-token-pair-fee-groups-eea" target="_blank" rel="noopener noreferrer">https://www.okx.com/en-eu/help/important-notice-consolidation-of-token-pair-fee-groups-eea</a> ）；地区站费率表略有差异</td></tr><tr><td>Bybit</td><td>0.020% / 0.055%</td><td>Supreme VIP：0.000% / 0.030%</td><td>2026-09-01 起机构口径 Altcoin 组 maker 全档 0%、MM 返佣 −0.002%~−0.006%（官方公告）</td></tr></tbody></table></div>
@@ -807,7 +844,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s8">
-<div class="sec-head"><span class="sec-no">09</span><h2>实测活跃的开源项目精选</h2></div>
+<div class="sec-head"><span class="sec-no">08</span><h2>实测活跃的开源项目精选</h2></div>
 <p>入选红线（本指南统一口径，2026-11-19 用 GitHub API 逐仓实测）：仓库未归档（archived = false）、最近推送时间不早于 2026-05-19。不满足红线的知名项目在表后单独说明去向。</p>
 <p><strong>第一梯队 · 框架与基础设施（先学这些）</strong></p>
 <div class="table-wrap"><table><thead><tr><th>项目</th><th>最近推送</th><th>星标</th><th>许可证</th><th>用途与机制</th></tr></thead><tbody><tr><td><a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">ccxt/ccxt</a></td><td>2026-11-19</td><td>44,922</td><td>MIT</td><td>100+ 交易所统一 API 库，几乎所有套利机器人的底座；把各所接口归一化，Hyperliquid 是其认证交易所</td></tr><tr><td><a href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener noreferrer">nautechsystems/nautilus_trader</a></td><td>2026-11-19</td><td>31,682</td><td>LGPL-3.0</td><td>Rust 原生生产级交易引擎，回测与实盘同一套代码；适配器含 Hyperliquid、Lighter、Binance、Bybit、OKX（注意：正确路径是 nautechsystems，旧路径 nautilus-trader 已 404）</td></tr><tr><td><a href="https://github.com/freqtrade/freqtrade" target="_blank" rel="noopener noreferrer">freqtrade/freqtrade</a></td><td>2026-11-19</td><td>57,066</td><td>GPL-3.0</td><td>回测+参数优化+实盘一体，dry-run 与实盘同代码，适合先模拟后实盘的学习路径</td></tr><tr><td><a href="https://github.com/hummingbot/hummingbot" target="_blank" rel="noopener noreferrer">hummingbot/hummingbot</a></td><td>2026-11-19</td><td>21,292</td><td>Apache-2.0</td><td>做市框架，内置资金费率套利策略（双所永续反向建仓吃费率差）与跨所做市</td></tr><tr><td><a href="https://github.com/jesse-ai/jesse" target="_blank" rel="noopener noreferrer">jesse-ai/jesse</a></td><td>2026-11-17</td><td>8,822</td><td>MIT</td><td>主打无前视偏差回测的算法交易框架，带遗传参数优化</td></tr><tr><td><a href="https://github.com/Drakkar-Software/OctoBot" target="_blank" rel="noopener noreferrer">Drakkar-Software/OctoBot</a></td><td>2026-11-19</td><td>6,960</td><td>GPL-3.0</td><td>带图形界面的低代码机器人，插件式组合网格/做市策略（其 Hyperliquid 仅现货）</td></tr><tr><td><a href="https://github.com/bmoscon/cryptofeed" target="_blank" rel="noopener noreferrer">bmoscon/cryptofeed</a></td><td>2026-11-18</td><td>3,038</td><td>未声明（API 显示 NOASSERTION）</td><td>多所 WebSocket 行情归一化订阅库，含资金费率推送频道，是数据层基础设施</td></tr><tr><td><a href="https://github.com/enarjord/passivbot" target="_blank" rel="noopener noreferrer">enarjord/passivbot</a></td><td>2026-11-18</td><td>2,184</td><td>Unlicense</td><td>永续逆势网格做市（含 Hyperliquid）；带马丁格尔式加仓逻辑，按风险案例标准看待</td></tr><tr><td><a href="https://github.com/hyperliquid-dex/hyperliquid-python-sdk" target="_blank" rel="noopener noreferrer">hyperliquid-dex/hyperliquid-python-sdk</a></td><td>2026-06-04</td><td>1,889</td><td>MIT</td><td>Hyperliquid 官方 Python SDK，多数 HL 机器人项目的底层依赖</td></tr><tr><td><a href="https://github.com/chainstacklabs/hyperliquid-trading-bot" target="_blank" rel="noopener noreferrer">chainstacklabs/hyperliquid-trading-bot</a></td><td>2026-11-13</td><td>87</td><td>Apache-2.0</td><td>Chainstack 出品的 HL 网格机器人脚手架，默认跑测试网，适合入门练手</td></tr></tbody></table></div>
@@ -820,7 +857,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s9">
-<div class="sec-head"><span class="sec-no">10</span><h2>必读论文、经典教材与一手研报索引</h2></div>
+<div class="sec-head"><span class="sec-no">09</span><h2>必读论文、经典教材与一手研报索引</h2></div>
 <h3 id="s9-1">9.1 论文（6 篇，全部核到原文）</h3>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>文献</th><th>核心洞见</th><th>原文</th></tr></thead><tbody><tr><td>1</td><td>Black &amp; Scholes (1973)《The Pricing of Options and Corporate Liabilities》</td><td>用持续再平衡的 Delta 对冲组合消去风险、推出期权定价公式——标的预期收益不进入定价。对冲不赚钱，它把方向风险换成可定价的波动与时间价值；全部 Delta 中性思想的源头</td><td><a href="https://www.jstor.org/stable/1831029" target="_blank" rel="noopener noreferrer">https://www.jstor.org/stable/1831029</a></td></tr><tr><td>2</td><td>Avellaneda &amp; Stoikov (2008)《High-frequency trading in a limit order book》</td><td>做市的库存管理公式：报价中枢随库存、风险厌恶、波动率动态偏移（保留价格 r = s − q·γ·σ²·(T−t)）。现代做市与对冲库存管理的理论起点</td><td><a href="https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf" target="_blank" rel="noopener noreferrer">https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf</a></td></tr><tr><td>3</td><td>Makarov &amp; Schoar (2020)《Trading and arbitrage in cryptocurrency markets》, JFE</td><td>34 家交易所逐笔数据证明跨所价差巨大且反复出现，国界价差远大于国内——价差是资本流动摩擦的租金，摩擦消失收益消失</td><td><a href="http://eprints.lse.ac.uk/id/eprint/100409/1/Cryptocurrency_Markets_JFE_final_v4.pdf" target="_blank" rel="noopener noreferrer">http://eprints.lse.ac.uk/id/eprint/100409/1/Cryptocurrency_Markets_JFE_final_v4.pdf</a></td></tr><tr><td>4</td><td>He, Manela, Ross &amp; von Wachter (2022, 持续修订)《Fundamentals of Perpetual Futures》</td><td>有交易成本时永续价格是无套利「区间」而非单点；加密永续偏离远大于外汇市场、随套利资本增加逐年收窄——资金费超额收益被磨平的学术解释</td><td><a href="https://arxiv.org/abs/2212.06888" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2212.06888</a></td></tr><tr><td>5</td><td>Ackerer, Hugonnier &amp; Jermann (2023)《Perpetual Futures Pricing》</td><td>线性/反向/quanto 三类永续的无套利定价式；只有特定资金费设定下永续价才恰等于现货价——资金费公式细节决定锚定质量</td><td><a href="https://arxiv.org/abs/2310.11771" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2310.11771</a></td></tr><tr><td>6</td><td>Milionis, Moallemi, Roughgarden &amp; Zhang (2022)《Automated Market Making and Loss-Versus-Rebalancing》</td><td>定义 LVR 并给出闭式表达（被称为「AMM 的 Black-Scholes」）：LP 的持续漏损非负、单调、可预测，与无常损失是两回事</td><td><a href="https://arxiv.org/abs/2208.06046" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2208.06046</a></td></tr></tbody></table></div>
 <h3 id="s9-2">9.2 行业一手材料</h3>
@@ -829,27 +866,12 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <hr>
 </section>
 <section id="s10">
-<div class="sec-head"><span class="sec-no">11</span><h2>术语速查辞典</h2></div>
+<div class="sec-head"><span class="sec-no">10</span><h2>术语速查辞典</h2></div>
 <div class="table-wrap"><table><thead><tr><th>术语</th><th>一句话解释</th></tr></thead><tbody><tr><td>Delta 中性</td><td>组合总 Delta≈0，价格涨跌对总盈亏近似无影响的状态</td></tr><tr><td>Delta（Δ）</td><td>价格变动 1 单位时仓位价值的变动量；线性永续的 Delta 等于其名义额（1:1 敞口）</td></tr><tr><td>Gamma（Γ）</td><td>Delta 随价格变动的速率；卖期权与做 LP 都是负 Gamma</td></tr><tr><td>Theta（Θ）</td><td>每过一天仓位价值的时间变动；期权买方为负、卖方为正</td></tr><tr><td>Vega（ν）</td><td>隐含波动率变动 1 个百分点时仓位价值的变动量</td></tr><tr><td>反向合约（币本位）</td><td>以币计价结算的合约，美元口径盈亏曲线带弯曲，自带凸性</td></tr><tr><td>资金费率（Funding Rate）</td><td>永续多空之间定期互付的费用，把永续价锚回现货价；正费率多头付空头</td></tr><tr><td>基差（Basis）</td><td>期货价 − 现货价；交割合约的基差到期必然收敛到 0</td></tr><tr><td>Cash-and-Carry</td><td>买现货 + 做空期货/永续，锁定基差或逐期收资金费的经典结构</td></tr><tr><td>ADL（自动减仓）</td><td>保险基金不足时，交易所大体按「未实现收益率×杠杆」排序强制平掉赢家仓位补缺口（各所公式不同）</td></tr><tr><td>强平（Liquidation）</td><td>保证金跌破维持线时仓位被强制平仓；逐仓只平该仓，全仓波及账户</td></tr><tr><td>维持保证金 / uniMMR</td><td>仓位存活的最低保证金线；uniMMR 是 Binance 统一账户的综合风险标尺</td></tr><tr><td>组合保证金（Portfolio Margin）</td><td>跨产品净额计算保证金的账户模式，对冲仓可互相抵扣</td></tr><tr><td>OES（场外结算）</td><td>资产放第三方托管、交易所只拿交易额度，隔离交易所破产风险</td></tr><tr><td>Maker / Taker</td><td>挂单提供流动性 / 吃单消耗流动性；费率不同，maker 高等级可为负（返佣）</td></tr><tr><td>Post-Only</td><td>只挂单不吃单的订单类型，保证拿到 maker 费率</td></tr><tr><td>逆向选择</td><td>你的挂单总被「知道得比你多」的人在对你有利的方向挑走</td></tr><tr><td>Legging Risk</td><td>双腿成交时间差内组合裸露方向敞口的风险</td></tr><tr><td>LVR</td><td>LP 相对持续再平衡参照组合、因报价陈旧被套利者系统性拿走的漏损；主流币对实测约年化 5–7%，日波动 5% 的池子理论值约 11%</td></tr><tr><td>无常损失（IL）</td><td>LP 相对单纯持币的账面差；与 LVR 相关但不是同一个量</td></tr><tr><td>女巫（Sybil）清洗</td><td>平台在空投结算时识别并剔除批量刷量账户/积分</td></tr><tr><td>积分（Points）</td><td>未发币平台按交易量等行为发放的未来空投凭证，规则可事后调整</td></tr><tr><td>HLP</td><td>Hyperliquid 的协议做市/清算金库，存款人按比例分担其盈亏</td></tr><tr><td>USDe / sUSDe</td><td>Ethena 的合成美元 / 其生息质押版；收益来自对冲组合的资金费与质押收益</td></tr><tr><td>储备基金（Reserve Fund）</td><td>Ethena 用来吸收负资金费时段损失的缓冲池</td></tr><tr><td>滑点</td><td>实际成交价与预期价的差，流动性越差越大</td></tr><tr><td>标记价格（Mark Price）</td><td>交易所用于计算盈亏与强平的公允价，通常取指数价加权，防止插针误杀</td></tr></tbody></table></div>
 <hr>
 </section>
-<section id="s11">
-<div class="sec-head"><span class="sec-no">12</span><h2>小白理性上手路线图</h2></div>
-<p>这份指南的立场写在前面：<strong>看懂这套玩法和靠它赚钱是两件事</strong>，中间隔着第 7 节的六维门槛。下面的路线按「先保命、再理解、后动手」排序。</p>
-<p><strong>第 0 步 · 识别骗局（先看这些红旗）</strong></p>
-<ul><li>宣称「无风险套利」「稳赚年化 50%+」并要求你把币转进某个平台或跟单账户的——对照第 6 节风险 6，xUSD 的持有人当初看到的也是类似话术。</li><li>让你交钱买「刷量脚本/积分代刷」的——风险 8 说明积分规则解释权在平台，代刷还叠加账号安全风险。</li><li>任何要你交出 API 提现权限、助记词的「托管套利」——风险 5 的 Galois 死于托管，你的版本只会死得更快。</li></ul>
-<p><strong>第 1 步 · 纸上理解（1–2 周）</strong></p>
-<ul><li>用第 3 节四个算例的口径，自己换数字重算一遍：把费率改成你真实账户的档位，把杠杆改成你敢用的倍数，看结论怎么变。</li><li>精读第 9 节的 Hayes 原文与 Coin Metrics 数据篇，再读 Ethena 官方风险清单——先读卖方自己写的风险，再读任何收益宣传。</li></ul>
-<p><strong>第 2 步 · 模拟观察（1–3 个月）</strong></p>
-<ul><li>在交易所测试网或用第 8 节的开源框架（Hummingbot 的 dry-run、Freqtrade 回测）跑一遍资金费套利的完整生命周期：建仓、收三期资金费、遇一次费率转负、平仓，全程记账。</li><li>只观察不动钱地跟踪一个积分期平台的规则变化，亲眼看一次结算与清洗公告，理解风险 8。</li></ul>
-<p><strong>第 3 步 · 程序员研究入口</strong></p>
-<ul><li>从 CCXT 统一接口入手读行情与资金费数据，再读 counterfactual5/funding-arb 这类把三种资金费打法写全的教学型仓库（第 8 节），最后再碰 NautilusTrader 这类生产级引擎。</li><li>回测务必把手续费、资金费、滑点三项都建模——第 3 节算例 2 说明，漏掉手续费的回测等于虚构。</li></ul>
-<p><strong>第 4 步 · 真金白银前的最后检查清单</strong></p>
-<ul><li>□ 我的费率档位下，这个策略的毛利覆盖成本几倍？（低于 2 倍直接放弃）</li><li>□ 逐仓安全垫按算例 3 算过吗？最坏单日波动下哪条腿先死？</li><li>□ 钱分散在几所？单所暴雷（风险 5）我亏多少？</li><li>□ 如果收益是积分：平台条款里有没有点名排除中性刷量？清洗先例如何？</li><li>□ 税务记录方案有了吗？（日本居住者先确认杂所得口径与最新改革的一手文件）</li><li>□ 这笔钱亏光，我的生活受影响吗？受影响就不要开始。</li></ul>
-<hr>
-</section>
 <section id="s12">
-<div class="sec-head"><span class="sec-no">13</span><h2>调研口径与局限性声明</h2></div>
+<div class="sec-head"><span class="sec-no">11</span><h2>调研口径与局限性声明</h2></div>
 <ul><li><strong>数据截止</strong>：2026 年 11 月 19 日。费率、门槛类数字为查阅当日公开页面口径，交易所随时可改，以各自账户内费率页为准。</li><li><strong>来源分级</strong>：交易所与协议官方文档、SEC 等监管文件为一手；Galaxy、Kaiko、CoinMetrics 等机构研究为权威二手；个别事件（跨所单腿案例、Lighter 清洗执行细节、HLP 部分损失额）只有二手转述，正文已逐项标注，未做一手化包装。</li><li><strong>算例口径</strong>：第 3 节四个算例由本指南作者独立编程复算，参数写在每个算例开头；它们是教学模型（恒定乘积近似、维持保证金率假设等），不代表任何具体账户的真实强平价。</li><li><strong>已知缺口</strong>：Deribit 期权现行费率未取到官方页，正文只写结构；OKX 组合保证金准入门槛的两种口径并存，正文已标注冲突；日本 20% 分离课税的立法状态以官方一手文件为准；Binance Research 与 Wintermute 无对口专题研报，如实缺位。</li><li><strong>立场</strong>：本指南由公开资料整理，用于学习与风险认知，不构成任何投资、税务或法律建议。Delta 中性是真实存在的专业策略，也是真实存在的高门槛、高尾部风险策略——两者同时成立。</li></ul>
 </section>
 <footer>币圈 Delta 中性完全指南 · 学习看板 — 12 节文字指南 ＋ 语音讲解 5 段，2026-11-28。</footer>
@@ -1713,5 +1735,79 @@ body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
   });
 })();
 </script>
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "s11", "no": "导读", "title": "小白理性上手路线图"}, {"id": "audio", "no": "音频", "title": "语音讲解（从浅到深 · 全 5 段）"}, {"id": "s1", "no": "01", "title": "一句话看懂：考试差分、卖保险，与「巨量流水」的真相"}, {"id": "s2", "no": "02", "title": "第一性原理：Delta 是什么，中性是怎么搭出来的"}, {"id": "s3", "no": "03", "title": "钱从哪里来：盈利引擎与流水放大器的全账"}, {"id": "s4", "no": "04", "title": "八大实战流派全图谱"}, {"id": "s5", "no": "05", "title": "2024–2026 的三个大变量"}, {"id": "s6", "no": "06", "title": "绝非无风险：12 类致命风险与真实爆雷复盘"}, {"id": "s7", "no": "07", "title": "硬门槛清单：大户与普通散户的六维差距"}, {"id": "s8", "no": "08", "title": "实测活跃的开源项目精选"}, {"id": "s9", "no": "09", "title": "必读论文、经典教材与一手研报索引"}, {"id": "s10", "no": "10", "title": "术语速查辞典"}, {"id": "s12", "no": "11", "title": "调研口径与局限性声明"}];
+  var P = 'ln-delta:';
+  var EPWORD = '段';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + m.no + ' ' + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' ' + EPWORD; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>

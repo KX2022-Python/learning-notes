@@ -9,7 +9,21 @@
     <title>紫牛理论 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -652,46 +666,93 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol><li><a href="#audio">语音讲解 · 全 5 集（共约 84 分钟）</a></li><li><a href="#origin">起源与原意</a></li><li><a href="#definition">核心定义</a></li><li><a href="#framework">理论框架与关键概念</a></li><li><a href="#propositions">核心命题十条 · 均为原书观点</a></li><li><a href="#methods">实践方法</a></li><li><a href="#cases">经典案例核实</a></li><li><a href="#comparison">同类与相关理论对比：引爆点与注意力经济</a></li><li><a href="#critique">批评、局限与辩护</a></li><li><a href="#godin-chain">Godin 思想链：从紫牛到「最小可行受众」</a></li><li><a href="#china-context">中国语境与当下</a></li><li><a href="#ref-cases">实战案例印证 · REF</a></li><li><a href="#conclusion">结论：5 条可操作要点</a></li><li><a href="#sources">来源与未核实项</a></li></ol>
+          <ol><li><a href="#conclusion">导读 · 结论：5 条可操作要点</a></li><li><a href="#audio">音频导览</a></li><li><a href="#origin">起源与原意</a></li><li><a href="#definition">核心定义</a></li><li><a href="#framework">理论框架与关键概念</a></li><li><a href="#propositions">核心命题十条 · 均为原书观点</a></li><li><a href="#methods">实践方法</a></li><li><a href="#cases">经典案例核实</a></li><li><a href="#comparison">同类与相关理论对比：引爆点与注意力经济</a></li><li><a href="#critique">批评、局限与辩护</a></li><li><a href="#godin-chain">Godin 思想链：从紫牛到「最小可行受众」</a></li><li><a href="#china-context">中国语境与当下</a></li><li><a href="#ref-cases">实战案例印证 · REF</a></li><li><a href="#sources">来源与未核实项</a></li></ol>
           </nav>
         </div>
 
         
 <main>
-<section id="audio">
-<div class="sec-head"><span class="sec-no">01</span><h2>语音讲解 · 全 5 集（共约 84 分钟）</h2></div>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 14 节（7%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 结论：5 条可操作要点</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+            <button type="button" class="fx-cta secondary" id="fxResumeAudio">▶ 续听第 1 集</button>
+          </div>
+        </div>
+<section id="conclusion">
+<div class="sec-head"><span class="sec-no">导读</span><h2>结论：5 条可操作要点</h2></div>
 
-            <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文。按 1 → 5 顺序收听，即可听完本页研究的全部内容；点击播放器即可播放，可暂停、可拖动进度。</p>
+<p class="sec-sub">紫牛理论不是一套可复制的增长公式，而是一份宣言。它的持久影响在于重定义了营销的起点——从推广成品变为设计产品。以下 5 条是把宣言落成动作的提炼。</p>
+
+<ol class="principles">
+<li><div><b>先过「转述测试」</b><span>让目标用户用一句话向朋友描述你——说不出独特之处，就是棕牛。先改产品/体验/包装，别先加广告预算。</span></div></li>
+<li><div><b>选一条边缘走到底</b><span>列出价格、包装、服务、速度、规格、渠道等各维度的「边缘」与竞品位置，只选一条推到极致，拒绝委员会折中。（edgecraft 为 2004 年后续命名）</span></div></li>
+<li><div><b>只瞄准最小人群＋sneezers</b><span>先定义能养活你的最小可行受众与其中有 otaku 的传播者，压倒性地服务他们，并给他们易传播的工具/素材。（术语为 2018 年后续系统化）</span></div></li>
+<li><div><b>把传播设计进使用过程</b><span>让产品在使用、开箱、交付的那一刻自带可拍照、可讲述的瞬间（Dutch Boy 式「改容器不改油漆」即此理），并在被打动时取得许可、沉淀可直达的私域/订阅资产。</span></div></li>
+<li><div><b>预设褪色，准备下一头</b><span>上线即监测模仿与谈论度衰减，盈利期「挤奶」但把利润再投下一代非凡点；同时守住可用性、质量与履约——非凡必须「非凡地有用」，噱头不算紫牛。</span></div></li>
+</ol>
+
+<div class="fit">
+<div class="fit-card yes">
+<h4>适用场景</h4>
+<ul>
+<li>新品类/新品牌冷启动，广告预算远小于头部竞品</li>
+<li>品类同质化严重、用户乐于分享的消费品/内容/生活方式产品</li>
+<li>有明确痴迷亚文化（otaku 人群）的利基市场，可小众起盘</li>
+<li>产品/体验/包装有一条可低成本推到极致的边缘</li>
+<li>创始人/团队能承受被批评、被一部分人讨厌</li>
+</ul>
+</div>
+<div class="fit-card no">
+<h4>不适用 / 慎用</h4>
+<ul>
+<li>强监管、强信任品类（药品、金融、婴幼儿安全等）：出格与极端化的合规与信任成本极高</li>
+<li>以渠道覆盖、价格与履约决定胜负的大宗/标品生意：应优先 Sharp 式可得性与基本功</li>
+<li>目标就是大众渗透率的成熟大品牌主业：紫牛适合做子品牌/新品线，不适合替代广泛触达</li>
+<li>产品基本功（质量、交付、售后）未过关时：紫牛只会加速差评扩散</li>
+<li>组织文化不容失败、凡事委员会共识：机制上造不出紫牛（原书自承障碍在「will」不在创意）</li>
+</ul>
+</div>
+</div>
+
+
+<!-- ================= 9 来源 ================= --></section>
+<section id="audio">
+<div class="sec-head"><span class="sec-no">音频</span><h2>音频导览 · 全 5 集</h2></div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">总论与核心概念</span><span class="ep-orig">NotebookLM 原标题「安全即最大风险」</span><span class="ep-dur">13:39</span></div>
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">总论与核心概念</span><span class="ep-dur">13:39</span></div>
               <audio controls preload="metadata" src="assets/ep1-foundations.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">核心命题十条与实践方法</span><span class="ep-orig">NotebookLM 原标题「紫牛理论十条生存法则」</span><span class="ep-dur">13:13</span></div>
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">核心命题十条与实践方法</span><span class="ep-dur">13:13</span></div>
               <audio controls preload="metadata" src="assets/ep2-ten-propositions.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">案例篇：紫在哪里、靠什么传播、为何褪色</span><span class="ep-orig">NotebookLM 原标题「紫牛为何会褪色」</span><span class="ep-dur">20:15</span></div>
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">案例篇：紫在哪里、靠什么传播、为何褪色</span><span class="ep-dur">20:15</span></div>
               <audio controls preload="metadata" src="assets/ep3-cases.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">理论对比与批评辩护</span><span class="ep-orig">NotebookLM 原标题「紫牛真的管用吗」</span><span class="ep-dur">20:10</span></div>
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">理论对比与批评辩护</span><span class="ep-dur">20:10</span></div>
               <audio controls preload="metadata" src="assets/ep4-critique.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">思想链、中国语境与行动清单（收官）</span><span class="ep-orig">NotebookLM 原标题「紫牛其实是个半成品」</span><span class="ep-dur">16:29</span></div>
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">思想链、中国语境与行动清单（收官）</span><span class="ep-dur">16:29</span></div>
               <audio controls preload="metadata" src="assets/ep5-legacy.m4a">您的浏览器不支持音频播放。</audio>
             </div>
           
 
           <!-- ================= 1 起源 ================= --></section>
 <section id="origin">
-<div class="sec-head"><span class="sec-no">02</span><h2>起源与原意</h2></div>
+<div class="sec-head"><span class="sec-no">01</span><h2>起源与原意</h2></div>
 
             <p class="sec-sub">一本连自己的卖法都是紫牛的书。</p>
 
@@ -718,7 +779,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
           <!-- ================= 2 定义 ================= --></section>
 <section id="definition">
-<div class="sec-head"><span class="sec-no">03</span><h2>核心定义</h2></div>
+<div class="sec-head"><span class="sec-no">02</span><h2>核心定义</h2></div>
 
             <p class="sec-sub">全书的支点是一个词义拆解：remark-able。</p>
 
@@ -747,7 +808,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
           <!-- ================= 3 框架 ================= --></section>
 <section id="framework">
-<div class="sec-head"><span class="sec-no">04</span><h2>理论框架与关键概念</h2></div>
+<div class="sec-head"><span class="sec-no">03</span><h2>理论框架与关键概念</h2></div>
 
             <p class="sec-sub">注意出处层级：edgecraft 与「最小可行受众」都不是原书术语，是 Godin 后来的补课。</p>
 
@@ -832,7 +893,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           
           <!-- ================= 核心命题十条 ================= --></section>
 <section id="propositions">
-<div class="sec-head"><span class="sec-no">05</span><h2>核心命题十条 · 均为原书观点</h2></div>
+<div class="sec-head"><span class="sec-no">04</span><h2>核心命题十条 · 均为原书观点</h2></div>
 
             <p class="sec-sub">只收 2003 年原书，不混入 edgecraft、部落、最小可行受众等后续著作的概念。每条标注原书章节依据；依据为原书目录（Open Library 所载 Portfolio 版）＋可检索原书文本交叉确认，未做纸质逐页核对。</p>
             <ol class="principles">
@@ -852,7 +913,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
           <!-- ================= 5 实践 ================= --></section>
 <section id="methods">
-<div class="sec-head"><span class="sec-no">06</span><h2>实践方法</h2></div>
+<div class="sec-head"><span class="sec-no">05</span><h2>实践方法</h2></div>
 
             <p class="sec-sub">先泼冷水：原书自己承认没有公式。这既是它的诚实，也是后世批评「不可操作」的原书依据。</p>
 
@@ -887,7 +948,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
           <!-- ================= 5 案例 ================= --></section>
 <section id="cases">
-<div class="sec-head"><span class="sec-no">07</span><h2>经典案例核实</h2></div>
+<div class="sec-head"><span class="sec-no">06</span><h2>经典案例核实</h2></div>
 
             <p class="sec-sub">核实方法：以 2009 年版图书馆目录所列原书目次＋2003 年版目次转载为准——有独立「Case Study」专章者为原书案例；仅正文/图表列举者为原书提及；目次与同期书评均无、且时间上不可能者为后人附会。</p>
 
@@ -915,7 +976,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
           <!-- ================= 6 批评 ================= --></section>
 <section id="comparison">
-<div class="sec-head"><span class="sec-no">08</span><h2>同类与相关理论对比：引爆点与注意力经济</h2></div>
+<div class="sec-head"><span class="sec-no">07</span><h2>同类与相关理论对比：引爆点与注意力经济</h2></div>
 
             <p class="sec-sub">定位、蓝海、颠覆式创新的对照在下一节；这里补齐此前缺的两条线——一条有硬互引证据，一条只有逻辑同构、无直接来源，必须分清。</p>
 
@@ -943,7 +1004,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <div class="callout warn"><p class="c-title">一句流行判断，必须降格标注</p><p>「紫牛是注意力经济在营销产品层面的一个解法」——逻辑自洽、可作分析框架，但<strong>本轮定向检索未找到学界论文、财经媒体或 Davenport/Goldhaber 本人作过这一明确表述，也未找到 Godin 在原书中引用 Simon/Goldhaber/Davenport 的证据</strong>。故本页将其标为<strong>本页诠释</strong>，不写成「学界认为」。这与上一节 ideavirus ↔《引爆点》有硬互引形成对照：那条有证据，这条没有。弱二手书摘（如 PulseRevOps 称紫牛论证于 “an attention-scarce market”）不足以支撑共识说法。</p></div>
             <p class="src">来源：<a href="https://www.tandfonline.com/doi/full/10.1080/09515089.2025.2502428" target="_blank" rel="noopener">Philosophical Psychology 2025 综述（Tandfonline）</a>、<a href="https://firstmonday.org/ojs/index.php/fm/article/download/519/440?inline=1" target="_blank" rel="noopener">Goldhaber 1997 原文（First Monday）</a>、<a href="https://ubiquity.acm.org/article.cfm?id=376626" target="_blank" rel="noopener">Davenport &amp; Beck 第一章（ACM Ubiquity）</a>。</p></section>
 <section id="critique">
-<div class="sec-head"><span class="sec-no">09</span><h2>批评、局限与辩护</h2></div>
+<div class="sec-head"><span class="sec-no">08</span><h2>批评、局限与辩护</h2></div>
 
             <p class="sec-sub">紫牛最持久的弱点，和它最持久的影响，是同一件事：它重定义了营销的起点，却没给出可复制的路径。</p>
 
@@ -978,7 +1039,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           
 <!-- ================= 7 中国与当下 ================= --></section>
 <section id="godin-chain">
-<div class="sec-head"><span class="sec-no">10</span><h2>Godin 思想链：从紫牛到「最小可行受众」</h2></div>
+<div class="sec-head"><span class="sec-no">09</span><h2>Godin 思想链：从紫牛到「最小可行受众」</h2></div>
 
 <p class="sec-sub">六个节点，年份与出版社均已核实。每本只答一句：它为紫牛补了什么。中间的《All Marketers Are Liars》（2005）、《The Dip》（2007）等亦相关，但不在本链展开，以免时间线失焦。</p>
 <div class="timeline">
@@ -991,7 +1052,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 </div>
 <p class="src">来源：补充研究 §4；出版社信息见 <a href="https://penguinrandomhouselibrary.com/author/?authorid=107366" target="_blank" rel="noopener">Penguin Random House 官方作者页</a>、<a href="https://www.simonandschuster.com/books/Permission-Marketing/Seth-Godin/A-Gift-for-Marketers/9780684836331" target="_blank" rel="noopener">Simon &amp; Schuster 官方页</a>、<a href="http://seths.blog/wp-content/uploads/2004/03/freeprizecndsd.pdf" target="_blank" rel="noopener">Godin 官网 Free Prize Inside 凝缩版 PDF</a>。</p></section>
 <section id="china-context">
-<div class="sec-head"><span class="sec-no">11</span><h2>中国语境与当下</h2></div>
+<div class="sec-head"><span class="sec-no">10</span><h2>中国语境与当下</h2></div>
 
 <p class="sec-sub">从 2005 年的期刊导读，到山姆中国的内部经营原则，再到短视频时代的再检验。</p>
 
@@ -1031,7 +1092,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 
 <!-- ================= 8 结论 ================= --></section>
 <section id="ref-cases">
-<div class="sec-head"><span class="sec-no">12</span><h2>实战案例印证 · REF</h2></div>
+<div class="sec-head"><span class="sec-no">11</span><h2>实战案例印证 · REF</h2></div>
 
 <p class="sec-sub">书外案例：用紫牛出版之后的真实品牌事后印证理论。三例与紫牛的关联均为分析者事后诠释——没有任何一例有证据表明创始人读过《紫牛》后照此执行。且三例都出现了褪色/被模仿，恰好印证原书自己说的「紫牛会减速、会被抄走」。</p>
 
@@ -1048,46 +1109,8 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
 <tr><td><b>Glossier</b></td><td>粉色可晒包装＋社区共创产品</td><td>Into The Gloss 读者</td><td>读者 / Rep 大使</td><td>已褪色：2021 销售跌、2022 裁员、转批发</td></tr>
 </tbody></table></div>
 <p class="src">来源：<a href="https://alexandria.unisg.ch/entities/publication/642c25aa-8b5d-44a6-bf93-d881784a9681" target="_blank" rel="noopener">圣加仑大学案例条目</a>、<a href="https://www.icmrindia.org/case-study-details?casecode=MKTG459" target="_blank" rel="noopener">ICMR MKTG459</a>、<a href="https://edepot.wur.nl/557344" target="_blank" rel="noopener">Oatly Wageningen 案例（PDF）</a>、<a href="https://english.ckgsb.edu.cn/story/david-zhang-leads-oatly-oat-milk-to-success-in-the-chinese-market/" target="_blank" rel="noopener">长江商学院案例</a>、<a href="https://convosphere.com/how-social-listening-can-help-oatly-regain-its-prime-position/" target="_blank" rel="noopener">Convosphere</a>、<a href="https://retailwire.com/discussion/glossier-seeks-to-recapture-its-shine-after-a-tough-2021/" target="_blank" rel="noopener">RetailWire 转 BoF</a>。</p></section>
-<section id="conclusion">
-<div class="sec-head"><span class="sec-no">13</span><h2>结论：5 条可操作要点</h2></div>
-
-<p class="sec-sub">紫牛理论不是一套可复制的增长公式，而是一份宣言。它的持久影响在于重定义了营销的起点——从推广成品变为设计产品。以下 5 条是把宣言落成动作的提炼。</p>
-
-<ol class="principles">
-<li><div><b>先过「转述测试」</b><span>让目标用户用一句话向朋友描述你——说不出独特之处，就是棕牛。先改产品/体验/包装，别先加广告预算。</span></div></li>
-<li><div><b>选一条边缘走到底</b><span>列出价格、包装、服务、速度、规格、渠道等各维度的「边缘」与竞品位置，只选一条推到极致，拒绝委员会折中。（edgecraft 为 2004 年后续命名）</span></div></li>
-<li><div><b>只瞄准最小人群＋sneezers</b><span>先定义能养活你的最小可行受众与其中有 otaku 的传播者，压倒性地服务他们，并给他们易传播的工具/素材。（术语为 2018 年后续系统化）</span></div></li>
-<li><div><b>把传播设计进使用过程</b><span>让产品在使用、开箱、交付的那一刻自带可拍照、可讲述的瞬间（Dutch Boy 式「改容器不改油漆」即此理），并在被打动时取得许可、沉淀可直达的私域/订阅资产。</span></div></li>
-<li><div><b>预设褪色，准备下一头</b><span>上线即监测模仿与谈论度衰减，盈利期「挤奶」但把利润再投下一代非凡点；同时守住可用性、质量与履约——非凡必须「非凡地有用」，噱头不算紫牛。</span></div></li>
-</ol>
-
-<div class="fit">
-<div class="fit-card yes">
-<h4>适用场景</h4>
-<ul>
-<li>新品类/新品牌冷启动，广告预算远小于头部竞品</li>
-<li>品类同质化严重、用户乐于分享的消费品/内容/生活方式产品</li>
-<li>有明确痴迷亚文化（otaku 人群）的利基市场，可小众起盘</li>
-<li>产品/体验/包装有一条可低成本推到极致的边缘</li>
-<li>创始人/团队能承受被批评、被一部分人讨厌</li>
-</ul>
-</div>
-<div class="fit-card no">
-<h4>不适用 / 慎用</h4>
-<ul>
-<li>强监管、强信任品类（药品、金融、婴幼儿安全等）：出格与极端化的合规与信任成本极高</li>
-<li>以渠道覆盖、价格与履约决定胜负的大宗/标品生意：应优先 Sharp 式可得性与基本功</li>
-<li>目标就是大众渗透率的成熟大品牌主业：紫牛适合做子品牌/新品线，不适合替代广泛触达</li>
-<li>产品基本功（质量、交付、售后）未过关时：紫牛只会加速差评扩散</li>
-<li>组织文化不容失败、凡事委员会共识：机制上造不出紫牛（原书自承障碍在「will」不在创意）</li>
-</ul>
-</div>
-</div>
-
-
-<!-- ================= 9 来源 ================= --></section>
 <section id="sources">
-<div class="sec-head"><span class="sec-no">14</span><h2>来源与未核实项</h2></div>
+<div class="sec-head"><span class="sec-no">12</span><h2>来源与未核实项</h2></div>
 
 
 <div class="open-q">
@@ -2021,5 +2044,79 @@ body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
   });
 })();
 </script>
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "conclusion", "no": "导读", "title": "结论：5 条可操作要点"}, {"id": "audio", "no": "音频", "title": "语音讲解 · 全 5 集（共约 84 分钟）"}, {"id": "origin", "no": "01", "title": "起源与原意"}, {"id": "definition", "no": "02", "title": "核心定义"}, {"id": "framework", "no": "03", "title": "理论框架与关键概念"}, {"id": "propositions", "no": "04", "title": "核心命题十条 · 均为原书观点"}, {"id": "methods", "no": "05", "title": "实践方法"}, {"id": "cases", "no": "06", "title": "经典案例核实"}, {"id": "comparison", "no": "07", "title": "同类与相关理论对比：引爆点与注意力经济"}, {"id": "critique", "no": "08", "title": "批评、局限与辩护"}, {"id": "godin-chain", "no": "09", "title": "Godin 思想链：从紫牛到「最小可行受众」"}, {"id": "china-context", "no": "10", "title": "中国语境与当下"}, {"id": "ref-cases", "no": "11", "title": "实战案例印证 · REF"}, {"id": "sources", "no": "12", "title": "来源与未核实项"}];
+  var P = 'ln-purplecow:';
+  var EPWORD = '集';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + m.no + ' ' + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' ' + EPWORD; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>

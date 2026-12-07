@@ -9,7 +9,21 @@
     <title>见证逆潮 · 全书读书笔记 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -507,13 +521,22 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol>
-            <li><a href="#book">本书音频与笔记</a></li><li><a href="#s1">全书骨架</a></li><li><a href="#s2">分工篇</a></li><li><a href="#s3">债务篇</a></li><li><a href="#s4">利率病与 K 型</a></li><li><a href="#s5">逆潮与日本</a></li><li><a href="#s6">批判与投资者启示</a></li>
-          </ol>
+          <ol><li><a href="#s1">导读 · 全书骨架</a></li><li><a href="#audio">音频导览</a></li><li><a href="#s2">分工篇</a></li><li><a href="#s3">债务篇</a></li><li><a href="#s4">利率病与 K 型</a></li><li><a href="#s5">逆潮与日本</a></li><li><a href="#s6">批判与投资者启示</a></li></ol>
           </nav>
         </div>
 
         <main>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 7 节（14%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 全书骨架：三组关键词一条链</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+            <button type="button" class="fx-cta secondary" id="fxResumeAudio">▶ 续听第 1 集</button>
+          </div>
+        </div>
           <!-- ================= 语音讲解 · 崩盘系列 ================= -->
           
 
@@ -544,44 +567,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           <!-- ================= 09 见证逆潮读书笔记 ================= -->
           <section id="book">
             <div class="sec-head"><span class="sec-no">书</span><h2>见证逆潮 · 全书读书笔记</h2></div>
-            <p class="sec-sub">付鹏《见证逆潮——全球资产逻辑大变局的思考》（电子工业出版社 2024）全书深挖：顶部是本书音频（总览 1 集 ＋ 深拆系列 6 集），下面六小节是按三组关键词主线整理的要点笔记。</p>
-
-            <p class="ep-group">本书音频 · 总览</p>
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">总览</span><span class="ep-title">全书总览</span><span class="ep-orig">NotebookLM 自动标题《付鹏见证逆潮》· 三组关键词主线 ＋ 全书地图</span><span class="ep-dur">15:48</span></div>
-              <audio controls preload="metadata" src="assets/book-00-overview.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <p class="ep-group">深拆系列 · 按篇深挖</p>
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">分工与分配篇</span><span class="ep-orig">NotebookLM 自动标题《谁在印钞买全球》</span><span class="ep-dur">24:12</span></div>
-              <audio controls preload="metadata" src="assets/book-01-fengong-fenpei.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">债务与杠杆篇</span><span class="ep-orig">NotebookLM 自动标题《你的钱只是债务》</span><span class="ep-dur">14:59</span></div>
-              <audio controls preload="metadata" src="assets/book-02-zhaiwu-ganggan.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">利率与 FICC 篇</span><span class="ep-orig">NotebookLM 自动标题《利率病与债务宿命》</span><span class="ep-dur">17:12</span></div>
-              <audio controls preload="metadata" src="assets/book-03-lilvbing-ficc.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">收入贫富与 K 型篇</span><span class="ep-orig">NotebookLM 自动标题《你的负债成了谁的财富》</span><span class="ep-dur">18:39</span></div>
-              <audio controls preload="metadata" src="assets/book-04-shouru-pinfu.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">逆潮与定价之锚篇</span><span class="ep-orig">NotebookLM 自动标题《假装失落的日本》</span><span class="ep-dur">13:38</span></div>
-              <audio controls preload="metadata" src="assets/book-05-nichao-dingjia.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
-
-            <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">未来与批判篇</span><span class="ep-orig">NotebookLM 自动标题《逆潮资产保卫战》</span><span class="ep-dur">21:54</span></div>
-              <audio controls preload="metadata" src="assets/book-06-weilai-pipan.m4a">您的浏览器不支持音频播放。</audio>
-            </div>
+            <p class="sec-sub">付鹏《见证逆潮——全球资产逻辑大变局的思考》（电子工业出版社 2024）全书深挖：先读「全书骨架」建立地图，再听音频（总览 1 集 ＋ 深拆系列 6 集），其余五篇要点笔记按三组关键词主线展开。</p>
 
             <h3 id="s1">1 · 全书骨架：三组关键词一条链</h3>
             <ul class="points">
@@ -620,6 +606,46 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
               <li><b>⑫ 新平衡</b>：在合作共赢的理想秩序与大国存量博弈的残酷现实之间，寻找新的分配平衡。</li>
             </ul>
 
+            <div id="audio">
+            <h3 class="fx-audio-hd" style="margin-top:26px">音频导览 · 总览 1 集 ＋ 深拆 6 集</h3>
+            <p class="ep-group">本书音频 · 总览</p>
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">总览</span><span class="ep-title">全书总览</span><span class="ep-orig">三组关键词主线 ＋ 全书地图</span><span class="ep-dur">15:48</span></div>
+              <audio controls preload="metadata" src="assets/book-00-overview.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <p class="ep-group">深拆系列 · 按篇深挖</p>
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">分工与分配篇</span><span class="ep-dur">24:12</span></div>
+              <audio controls preload="metadata" src="assets/book-01-fengong-fenpei.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">债务与杠杆篇</span><span class="ep-dur">14:59</span></div>
+              <audio controls preload="metadata" src="assets/book-02-zhaiwu-ganggan.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">利率与 FICC 篇</span><span class="ep-dur">17:12</span></div>
+              <audio controls preload="metadata" src="assets/book-03-lilvbing-ficc.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">收入贫富与 K 型篇</span><span class="ep-dur">18:39</span></div>
+              <audio controls preload="metadata" src="assets/book-04-shouru-pinfu.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">逆潮与定价之锚篇</span><span class="ep-dur">13:38</span></div>
+              <audio controls preload="metadata" src="assets/book-05-nichao-dingjia.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            <div class="ep">
+              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">未来与批判篇</span><span class="ep-dur">21:54</span></div>
+              <audio controls preload="metadata" src="assets/book-06-weilai-pipan.m4a">您的浏览器不支持音频播放。</audio>
+            </div>
+
+            </div>
             <h3 id="s2">2 · 分工篇（第 2、6 章）</h3>
             <ul class="points">
               <li>霸权决定分工、决定分配——谁主导全球分工体系，谁就拿走分配的大头。</li>
@@ -1596,5 +1622,78 @@ body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
   });
 })();
 </script>
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "s1", "no": "导读", "title": "全书骨架：三组关键词一条链"}, {"id": "audio", "no": "音频", "title": "音频导览"}, {"id": "s2", "no": "", "title": "2 · 分工篇（第 2、6 章）"}, {"id": "s3", "no": "", "title": "3 · 债务篇（第 3、5、8 章）"}, {"id": "s4", "no": "", "title": "4 · 利率病与 K 型（第 7、9 章）"}, {"id": "s5", "no": "", "title": "5 · 逆潮与日本（第 10、11 章）"}, {"id": "s6", "no": "", "title": "6 · 批判与投资者启示（第 12 章）"}];
+  var P = 'ln-witness:';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + (m.no ? m.no + ' ' : '') + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' 集'; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>

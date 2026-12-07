@@ -9,7 +9,21 @@
     <title>互联网泡沫复盘与AI泡沫预演 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -703,12 +717,30 @@ html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-t
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol><li><a href="#chart">三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</a></li><li><a href="#four-stages">四段复盘：膨胀、破裂、救市、慢牛</a></li><li><a href="#survivors">幸存者的代价：活下来，也要先跌八成</a></li><li><a href="#comparison">对照表：2000 年 vs 今天，哪些更糟、哪些更好</a></li><li><a href="#red-flags">十三条红旗：把 2000 年的顶部信号做成清单</a></li><li><a href="#precheck">预演清单：现在就要开始的八件事</a></li><li><a href="#landing">落点：不动是今天的动作，规则是明天的命</a></li></ol>
+          <ol><li><a href="#landing">导读 · 落点：不动是今天的动作，规则是明天的命</a></li><li><a href="#chart">三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</a></li><li><a href="#four-stages">四段复盘：膨胀、破裂、救市、慢牛</a></li><li><a href="#survivors">幸存者的代价：活下来，也要先跌八成</a></li><li><a href="#comparison">对照表：2000 年 vs 今天，哪些更糟、哪些更好</a></li><li><a href="#red-flags">十三条红旗：把 2000 年的顶部信号做成清单</a></li><li><a href="#precheck">预演清单：现在就要开始的八件事</a></li></ol>
           </nav>
         </div>
 
         
 <main>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 7 节（14%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 落点：不动是今天的动作，规则是明天的命</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+          </div>
+        </div>
+<section id="landing">
+<div class="sec-head"><span class="sec-no">导读</span><h2>落点：不动是今天的动作，规则是明天的命</h2></div>
+
+        <div class="closing">
+          <p>复盘 2000 年，最容易得出的错误结论是「泡沫要躲」。正确的结论是：<b>泡沫的杀伤力主要来自价格与时间，而不是公司死亡</b>——最赚钱的公司之一微软，股东也要等 14.6 年；当年的市值第一思科，价格等了 25 年。</p>
+          <p>对照今天：中心层盈利质量远胜当年，真正的雷在外围杠杆与资本开支强度。所以当下的最优解是仓位不动、规则先行——弹药量化、标签贴完、哨兵上线、触发冻结。等红旗从 1 全 5 半走向全套凑齐时，需要的只是执行力，不再需要判断力。</p>
+        </div>
+</section>
 <section id="chart">
 <div class="sec-head"><span class="sec-no">01</span><h2>三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍</h2></div>
 
@@ -941,14 +973,6 @@ html[data-theme="ocean"] .lamp.on,html[data-theme="nebula"] .lamp.on,html[data-t
       
 
       <!-- ============ closing ============ --></section>
-<section id="landing">
-<div class="sec-head"><span class="sec-no">07</span><h2>落点：不动是今天的动作，规则是明天的命</h2></div>
-
-        <div class="closing">
-          <p>复盘 2000 年，最容易得出的错误结论是「泡沫要躲」。正确的结论是：<b>泡沫的杀伤力主要来自价格与时间，而不是公司死亡</b>——最赚钱的公司之一微软，股东也要等 14.6 年；当年的市值第一思科，价格等了 25 年。</p>
-          <p>对照今天：中心层盈利质量远胜当年，真正的雷在外围杠杆与资本开支强度。所以当下的最优解是仓位不动、规则先行——弹药量化、标签贴完、哨兵上线、触发冻结。等红旗从 1 全 5 半走向全套凑齐时，需要的只是执行力，不再需要判断力。</p>
-        </div>
-</section>
 <footer>
   <p>口径说明：历史指数值、跌幅与收复时间取公开市场史料（纳指/标普收盘值、公司峰谷跌幅）；CAPE 为 2026 年 10 月读数；资本开支为四家 hyperscaler 2025 年合计与 2026 年指引口径；CoreWeave 债务约 $350 亿为 2026 年中分析师口径，会随财报变化。红旗状态为 2026-11-17 的编辑判断，非实时行情。本页为历史复盘与情景预演，不构成投资建议。</p>
   <p>数据截至 2026-11-17 · 互联网泡沫复盘与 AI 泡沫预演</p>
@@ -1235,5 +1259,79 @@ body.sheet-open .toc-tab:not(.right){left:min(78vw,300px)}
 
 
 
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "landing", "no": "导读", "title": "落点：不动是今天的动作，规则是明天的命"}, {"id": "chart", "no": "01", "title": "三十年一图：涨 6.7 倍，跌 78%，再涨 20 倍"}, {"id": "four-stages", "no": "02", "title": "四段复盘：膨胀、破裂、救市、慢牛"}, {"id": "survivors", "no": "03", "title": "幸存者的代价：活下来，也要先跌八成"}, {"id": "comparison", "no": "04", "title": "对照表：2000 年 vs 今天，哪些更糟、哪些更好"}, {"id": "red-flags", "no": "05", "title": "十三条红旗：把 2000 年的顶部信号做成清单"}, {"id": "precheck", "no": "06", "title": "预演清单：现在就要开始的八件事"}];
+  var P = 'ln-dotcom:';
+  var EPWORD = '集';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + m.no + ' ' + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' ' + EPWORD; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>

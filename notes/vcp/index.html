@@ -9,7 +9,21 @@
     <title>VCP 投资策略研究 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -621,14 +635,25 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol><li><a href="#conclusion">结论先行：五条判断</a></li><li><a href="#audio">语音讲解 · 全 5 集</a></li><li><a href="#anatomy">形态解剖：收缩逐级变浅，量逐级枯竭</a></li><li><a href="#origin">起源：Minervini、SEPA 与前人谱系</a></li><li><a href="#screening">完整选股标准：先过趋势与基本面，才轮到图形</a></li><li><a href="#execution">入场、仓位、止损与卖出规则</a></li><li><a href="#evidence">证据成色：比赛是真的，营销数字不是业绩</a></li><li><a href="#critique">批评与失败模式：它经常错，设计前提是「错得便宜」</a></li><li><a href="#comparison">与买入持有价值投资、通用动量的区别</a></li><li><a href="#workflow">实操：工具与散户可执行的工作流</a></li><li><a href="#applicability">适用性：美股是原生环境，日股是移植环境</a></li><li><a href="#gaps">未能核实 / 证据缺口（明示）</a></li></ol>
+          <ol><li><a href="#conclusion">导读 · 结论先行：五条判断</a></li><li><a href="#audio">音频导览</a></li><li><a href="#anatomy">形态解剖：收缩逐级变浅，量逐级枯竭</a></li><li><a href="#origin">起源：Minervini、SEPA 与前人谱系</a></li><li><a href="#screening">完整选股标准：先过趋势与基本面，才轮到图形</a></li><li><a href="#execution">入场、仓位、止损与卖出规则</a></li><li><a href="#evidence">证据成色：比赛是真的，营销数字不是业绩</a></li><li><a href="#critique">批评与失败模式：它经常错，设计前提是「错得便宜」</a></li><li><a href="#comparison">与买入持有价值投资、通用动量的区别</a></li><li><a href="#workflow">实操：工具与散户可执行的工作流</a></li><li><a href="#applicability">适用性：美股是原生环境，日股是移植环境</a></li><li><a href="#gaps">未能核实 / 证据缺口（明示）</a></li></ol>
           </nav>
         </div>
 
         
 <main>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 12 节（8%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 结论先行：五条判断</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+            <button type="button" class="fx-cta secondary" id="fxResumeAudio">▶ 续听第 1 集</button>
+          </div>
+        </div>
 <section id="conclusion">
-<div class="sec-head"><span class="sec-no">01</span><h2>结论先行：五条判断</h2></div>
+<div class="sec-head"><span class="sec-no">导读</span><h2>结论先行：五条判断</h2></div>
 <ol>
       <li><b>VCP 是系统的一环，不是孤立图形。</b>完整体系是 Minervini 的 SEPA®：Trend Template 确认 Stage 2 上升趋势 → 基本面（盈利/销售加速、Code 33）选股 → VCP pivot 突破入场 → 按止损反推仓位。只抄图形、不做趋势/基本面/大盘过滤，是最常见的误用。</li>
       <li><b>机制可信，但形态本身没有独立学术证明。</b>没有同行评审研究直接验证 VCP；被学术界反复验证的是它的「设定条件」——动量与接近 52 周高点。从业者回测远没有营销话术漂亮：最好的分层约 57% 的 setup 在 6 周内摸到 +10%，全系统机械回测胜率仅约 31%、profit factor 约 1.10。</li>
@@ -639,32 +664,30 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 </section>
 <!-- ============ AUDIO ============ -->
 <section id="audio">
-<div class="sec-head ab-head"><span class="sec-no">02</span><span aria-hidden="true" style="font-size:22px">🎧</span><h2>语音讲解 · 全 5 集</h2></div>
-
-  <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文 · 共约 76 分钟。按第 1 → 5 集顺序收听，从新手入门到证据与边界，即可听完本页研究的全部内容；点击播放器即可播放，可暂停、可拖动进度。</p>
+<div class="sec-head ab-head"><span class="sec-no">音频</span><span aria-hidden="true" style="font-size:22px">🎧</span><h2>音频导览 · 全 5 集</h2></div>
 
   <div class="ep">
-    <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">新手入门 · 总论</span><span class="ep-orig">NotebookLM 原标题《两届冠军的VCP策略》</span><span class="ep-dur">19:51</span></div>
+    <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">新手入门 · 总论</span><span class="ep-dur">19:51</span></div>
     <audio controls preload="metadata" src="assets/ep1-foundations.m4a">您的浏览器不支持音频播放。</audio>
   </div>
 
   <div class="ep">
-    <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">形态精读</span><span class="ep-orig">NotebookLM 原标题《精准测算VCP收缩序列》</span><span class="ep-dur">14:36</span></div>
+    <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">形态精读</span><span class="ep-dur">14:36</span></div>
     <audio controls preload="metadata" src="assets/ep2-pattern.m4a">您的浏览器不支持音频播放。</audio>
   </div>
 
   <div class="ep">
-    <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">选股系统</span><span class="ep-orig">NotebookLM 原标题《VCP选股的三重过滤》</span><span class="ep-dur">14:37</span></div>
+    <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">选股系统</span><span class="ep-dur">14:37</span></div>
     <audio controls preload="metadata" src="assets/ep3-screening.m4a">您的浏览器不支持音频播放。</audio>
   </div>
 
   <div class="ep">
-    <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">交易执行</span><span class="ep-orig">NotebookLM 原标题《VCP买卖执行铁律》</span><span class="ep-dur">13:03</span></div>
+    <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">交易执行</span><span class="ep-dur">13:03</span></div>
     <audio controls preload="metadata" src="assets/ep4-execution.m4a">您的浏览器不支持音频播放。</audio>
   </div>
 
   <div class="ep">
-    <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">精通 · 证据与边界（收官）</span><span class="ep-orig">NotebookLM 原标题《VCP策略30%胜率的真相》</span><span class="ep-dur">14:03</span></div>
+    <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">精通 · 证据与边界（收官）</span><span class="ep-dur">14:03</span></div>
     <audio controls preload="metadata" src="assets/ep5-evidence.m4a">您的浏览器不支持音频播放。</audio>
   </div>
 
@@ -673,8 +696,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 1 ANATOMY ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="anatomy">
-<div class="sec-head"><span class="sec-no">03</span><h2>形态解剖：收缩逐级变浅，量逐级枯竭</h2></div>
+<div class="sec-head"><span class="sec-no">01</span><h2>形态解剖：收缩逐级变浅，量逐级枯竭</h2></div>
 <p class="sub">定义<span class="tag info">二手一致</span>：处于 Stage 2 强劲上升趋势的股票，在基底内经历多次回调（contraction），<b>每次回调幅度小于上一次，成交量同步逐级枯竭</b>；最后一次收缩的高点即 pivot point（枢轴买点），价格放量突破 pivot 即入场信号。逻辑：每轮回调洗出浮筹，卖方逐轮减少；供给近乎枯竭时，新增需求即可快速推价——Minervini 的比喻是「弹簧压得越紧，弹得越猛」。</p>
 
   <div class="chartbox">
@@ -770,8 +794,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 2 ORIGIN ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="origin">
-<div class="sec-head"><span class="sec-no">04</span><h2>起源：Minervini、SEPA 与前人谱系</h2></div>
+<div class="sec-head"><span class="sec-no">02</span><h2>起源：Minervini、SEPA 与前人谱系</h2></div>
 <p class="sub">Mark Minervini，美国股票交易员，Jack Schwager《Stock Market Wizards》（2001）受访者之一，自述 1983 年开始买股票。代表作：<i>Trade Like a Stock Market Wizard</i>（McGraw-Hill，2013，体系奠基）、<i>Think &amp; Trade Like a Champion</i>（2017，一说 2016，执行与纪律）、合著 <i>Momentum Masters</i>（2015）、<i>Mindset Secrets for Winning</i>（2019）。其方法是「逆向归纳」：研究历史上 superperformer 大牛股在大涨<b>之前</b>的共同特征，把共同点变成过滤器。<span class="tag info">二手一致</span></p>
 
   <h3>SEPA 五要素——缺一不做</h3>
@@ -802,8 +827,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 3 SCREEN ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="screening">
-<div class="sec-head"><span class="sec-no">05</span><h2>完整选股标准：先过趋势与基本面，才轮到图形</h2></div>
+<div class="sec-head"><span class="sec-no">03</span><h2>完整选股标准：先过趋势与基本面，才轮到图形</h2></div>
 <h3>（a）Trend Template 八条——全部通过，pass/fail，不打分<span class="tag info">二手一致，多源逐字一致</span></h3>
   <div class="tblwrap"><table>
     <thead>
@@ -848,8 +874,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 4 TRADE ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="execution">
-<div class="sec-head"><span class="sec-no">06</span><h2>入场、仓位、止损与卖出规则</h2></div>
+<div class="sec-head"><span class="sec-no">04</span><h2>入场、仓位、止损与卖出规则</h2></div>
 <div class="grid2">
     <div class="card"><b>入场</b><span class="tag info">二手一致</span>
       <ul class="tight">
@@ -910,8 +937,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 5 EVIDENCE ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="evidence">
-<div class="sec-head"><span class="sec-no">07</span><h2>证据成色：比赛是真的，营销数字不是业绩</h2></div>
+<div class="sec-head"><span class="sec-no">05</span><h2>证据成色：比赛是真的，营销数字不是业绩</h2></div>
 <h3>（a）个人业绩：分层看</h3>
   <div class="tblwrap"><table>
     <thead>
@@ -972,8 +1000,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 6 FAIL ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="critique">
-<div class="sec-head"><span class="sec-no">08</span><h2>批评与失败模式：它经常错，设计前提是「错得便宜」</h2></div>
+<div class="sec-head"><span class="sec-no">06</span><h2>批评与失败模式：它经常错，设计前提是「错得便宜」</h2></div>
 <div class="grid2">
     <div class="card"><b>1 · 假突破是常态，不是例外</b><p>低量突破约六成在 5 日内失败（Quantzee）；即使 Elite 层也有 43% 在 6 周内摸不到 +10%（Aegus）。体系的设计前提就是「经常错，但错得便宜」。</p></div>
     <div class="card"><b>2 · 市场制度依赖——最致命的一条</b><p>只做多、无对冲；大盘跌破 200 日线时突破胜率从 46% 掉到 36%（Aegus）；震荡市里基底根本收不紧（Quantzee：高波动期合格基底数量降至平静期的约 1/4）。Minervini 的解法是空仓——但这意味着长熊市中<b>没有收益来源</b>，且「何时重新进场」本身又是主观判断。</p></div>
@@ -989,8 +1018,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 7 COMPARE ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="comparison">
-<div class="sec-head"><span class="sec-no">09</span><h2>与买入持有价值投资、通用动量的区别</h2></div>
+<div class="sec-head"><span class="sec-no">07</span><h2>与买入持有价值投资、通用动量的区别</h2></div>
 <div class="tblwrap"><table>
     <thead>
     <tr><th style="min-width:96px">维度</th><th>VCP / SEPA</th><th>买入持有价值投资</th><th>通用量化动量（12-1 因子）</th></tr>
@@ -1014,8 +1044,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 8 WORKFLOW ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="workflow">
-<div class="sec-head"><span class="sec-no">10</span><h2>实操：工具与散户可执行的工作流</h2></div>
+<div class="sec-head"><span class="sec-no">08</span><h2>实操：工具与散户可执行的工作流</h2></div>
 <h3>筛选工具对比（价格为 2026 年厂商对比页口径，Deepvue 自家页面有立场偏向，仅作量级参考）</h3>
   <div class="tblwrap"><table>
     <thead>
@@ -1056,8 +1087,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 9 JAPAN ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="applicability">
-<div class="sec-head"><span class="sec-no">11</span><h2>适用性：美股是原生环境，日股是移植环境</h2></div>
+<div class="sec-head"><span class="sec-no">09</span><h2>适用性：美股是原生环境，日股是移植环境</h2></div>
 <div class="grid2">
     <div class="card"><b>美股（原生环境）</b>
       <p>体系的全部基础设施都是美股的：IBD RS Rating、MarketSurge/Deepvue 的财报与评级数据、盘后财报跳空文化、大量高增长中小盘供给、零佣金与高流动性。证据（比赛、回测样本）也全部来自美股。<b>在美股之外使用，等于把策略移植到未验证环境。</b></p>
@@ -1076,8 +1108,9 @@ html[data-theme="ocean"] .chipbtn.on,html[data-theme="nebula"] .chipbtn.on,html[
 
 <!-- ============ 10 GAPS ============ -->
 </section>
+<!-- ============ AUDIO ============ -->
 <section id="gaps">
-<div class="sec-head"><span class="sec-no">12</span><h2>未能核实 / 证据缺口（明示）</h2></div>
+<div class="sec-head"><span class="sec-no">10</span><h2>未能核实 / 证据缺口（明示）</h2></div>
 <div class="card">
     <ol style="margin:0;padding-left:22px">
       <li><b>Minervini 本人 1997 年 +155% 的精确数字与 33,500% / 年均 220% 的长期业绩</b>：无主办方发布或审计文件，只有作者/出版方口径；2000 年后除 2021 比赛年外无任何可核实的连续业绩、回撤与资金规模。</li>
@@ -2019,5 +2052,79 @@ body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
   });
 })();
 </script>
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "conclusion", "no": "导读", "title": "结论先行：五条判断"}, {"id": "audio", "no": "音频", "title": "语音讲解 · 全 5 集"}, {"id": "anatomy", "no": "01", "title": "形态解剖：收缩逐级变浅，量逐级枯竭"}, {"id": "origin", "no": "02", "title": "起源：Minervini、SEPA 与前人谱系"}, {"id": "screening", "no": "03", "title": "完整选股标准：先过趋势与基本面，才轮到图形"}, {"id": "execution", "no": "04", "title": "入场、仓位、止损与卖出规则"}, {"id": "evidence", "no": "05", "title": "证据成色：比赛是真的，营销数字不是业绩"}, {"id": "critique", "no": "06", "title": "批评与失败模式：它经常错，设计前提是「错得便宜」"}, {"id": "comparison", "no": "07", "title": "与买入持有价值投资、通用动量的区别"}, {"id": "workflow", "no": "08", "title": "实操：工具与散户可执行的工作流"}, {"id": "applicability", "no": "09", "title": "适用性：美股是原生环境，日股是移植环境"}, {"id": "gaps", "no": "10", "title": "未能核实 / 证据缺口（明示）"}];
+  var P = 'ln-vcp:';
+  var EPWORD = '集';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + m.no + ' ' + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' ' + EPWORD; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>

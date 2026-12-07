@@ -9,7 +9,21 @@
     <title>透视市场崩盘 · 学习看板</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-    </style>
+    
+    /* ===== 新版阅读序：续读卡 / 回顶按钮 ===== */
+    .fx-continue { margin: 4px 0 22px; padding: 16px 20px; border-radius: 12px; background: var(--surface, #fffdf8); border: 1px solid var(--line, #ddd2bd); box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.10)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fx-cont-left { flex: 1; min-width: 220px; }
+    .fx-cont-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3, #8b7c66); font-weight: 800; margin: 0; }
+    .fx-cont-title { font-size: 15.5px; font-weight: 800; margin: 3px 0 8px; }
+    .fx-cont-bar { height: 7px; border-radius: 999px; background: var(--surface-2, #f1ebdd); overflow: hidden; }
+    .fx-cont-fill { height: 100%; width: 100%; background: var(--accent, #4e3e6b); transform-origin: 0 50%; transform: scaleX(.08); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    .fx-cont-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .fx-cta.secondary { background: transparent; color: var(--ink, #251d16); }
+    .fx-top { position: fixed; right: 18px; bottom: 88px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent, #4e3e6b); background: var(--accent, #4e3e6b); color: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(30,20,10,.18)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .fx-top svg { width: 20px; height: 20px; }
+    @media (max-width: 768px) { .fx-top { right: 14px; bottom: 84px; } }
+  </style>
     <style>
       :root {
         color-scheme: light dark;
@@ -509,54 +523,130 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
           </button>
           <nav class="toc" id="tocNav" aria-label="目录">
           <p class="toc-title">目录</p>
-          <ol>
-            <li><a href="#chain">论证链全景</a></li>
-            <li><a href="#mechanism">崩盘机制：为什么跑不掉</a></li>
-            <li><a href="#signals">前瞻信号体系</a></li>
-            <li><a href="#ai">AI 产业链拆解</a></li>
-            <li><a href="#paradox">效率悖论</a></li>
-            <li><a href="#limits">框架边界</a></li>
-            <li><a href="#method">方法论与理论映射</a></li>
-            <li><a href="#checklist">左侧预警检查清单</a></li>
-            
-            <li><a href="#sources">来源与口径说明</a></li>
-          </ol>
+          <ol><li><a href="#checklist">导读 · 左侧预警检查清单</a></li><li><a href="#audio">音频导览</a></li><li><a href="#chain">论证链全景</a></li><li><a href="#mechanism">崩盘机制：为什么跑不掉</a></li><li><a href="#signals">前瞻信号体系</a></li><li><a href="#ai">AI 产业链拆解</a></li><li><a href="#paradox">效率悖论</a></li><li><a href="#limits">框架边界</a></li><li><a href="#method">方法论与理论映射</a></li><li><a href="#sources">来源与口径说明</a></li></ol>
           </nav>
         </div>
 
         <main>
+        <div class="fx-continue" id="fxContinue">
+          <div class="fx-cont-left">
+            <p class="fx-cont-kicker" id="fxContKicker">CONTINUE READING · 已探索 1 / 10 节（10%）</p>
+            <p class="fx-cont-title" id="fxContTitle">当前书签：导读 左侧预警检查清单</p>
+            <div class="fx-cont-bar"><div class="fx-cont-fill" id="fxContFill"></div></div>
+          </div>
+          <div class="fx-cont-acts">
+            <button type="button" class="fx-cta" id="fxResumeRead">继续阅读 →</button>
+            <button type="button" class="fx-cta secondary" id="fxResumeAudio">▶ 续听第 1 集</button>
+          </div>
+        </div>
           <!-- ================= 语音讲解 · 崩盘系列 ================= -->
+          <section id="checklist">
+            <div class="sec-head"><span class="sec-no">导读</span><h2>左侧预警检查清单</h2><span class="badge ok">第二批 · 已补入</span></div>
+            <p class="sec-sub">第二批最后一问（Q12）的产出：先给框架的强弱做一次总清算，再把五处「未量化」的关键判断补成可执行规则，最后是普通长期投资者可以直接照着过的三组检查项。</p>
+
+            <h3>总清算：最有说服力的三点 vs 最薄弱的三点</h3>
+            <div class="fit">
+              <div class="fit-card yes">
+                <h4>最有说服力</h4>
+                <ul>
+                  <li><strong>定价时间差与预期透支</strong>——分子/分母边际反应测试，解释了超预期财报为何反跌、高管宣讲为何是钝化信号</li>
+                  <li><strong>微观三角债与伪闭环解构</strong>——漫剧成本切片（算力 10%、折旧 5%、投流 80–90%）证伪「技术降本能让普通人暴富」</li>
+                  <li><strong>监管认知与民间杠杆脱节</strong>——给出无对手盘踩踏的物理机制：崩盘不是温和下跌，是流动性瞬间冰冻</li>
+                </ul>
+              </div>
+              <div class="fit-card no">
+                <h4>最薄弱 / 最值得怀疑</h4>
+                <ul>
+                  <li><strong>左侧交易的后验幸存者偏差</strong>——格林斯潘 1996 年已警告「非理性繁荣」，泡沫又涨了四年；过早离场的踏空代价谈话未计，有把后验成功包装成先验法则之嫌</li>
+                  <li><strong>以流量买量行业泛化整个 AI</strong>——漫剧的投流账是流量经济的寻租本质，非 AI 技术固有缺陷；医药、工业、B 端软件未被论证（同第 06 节第 ① 点）</li>
+                  <li><strong>金字塔的宿命论死结</strong>——「TFP 须先打破生产关系」＋「根本不可能发生」构成死循环，抹杀渐进改造价值，也给不出制度演进路径（同第 06 节第 ② 点）</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>模糊地带：五处未量化判断，必须自行补足的规则</h3>
+            <p>谈话的核心判断多是定性经验法则，没有定量门槛，事后解释弹性极大。Q12 逐条点名，并给出使用者必须自补的量化规则——这一段是整套框架从「观点」变「工具」的关键。</p>
+            <div class="crit-list">
+              <div class="crit">
+                <h4>① 「提前 8 个月反应、提前 1 个月撤离」——没有起算锚点</h4>
+                <p>从哪天、哪项指标异动算起，谈话未给；涨了可说是末期惯性，跌了可说是前瞻精准，不可证伪。<strong>自补规则：</strong>设定多指标同时预警后的固定退出窗口（如两周内分三批减仓至目标低仓位），并设硬性时间止损。</p>
+              </div>
+              <div class="crit">
+                <h4>② 自由现金流转负——没有程度与持续期门槛</h4>
+                <p>成长型企业重资产投入期常年 FCF 为负，转负本身不是信号。<strong>自补规则：</strong>以资本开支 / 经营现金流（CAPEX/OCF）&gt; 100% 且持续多个季度作为亮灯线，配合融资依赖度排查。（此条原文的部分栏位在回收时被页面折叠遮挡，口径以已读到部分为准。）</p>
+              </div>
+              <div class="crit">
+                <h4>③ 期权拥挤与「暴金币」——没有触发阈值</h4>
+                <p>拥挤到什么程度该清仓，谈话未给数。<strong>自补规则：</strong>监测期权偏斜（Skew）异常值 Z-Score &gt; 2、看跌/看涨比率（Put/Call Ratio）、隐含波动率历史分位 IV Percentile &gt; 85%。</p>
+              </div>
+              <div class="crit">
+                <h4>④ 小红书指数——纯定性，无样本与阈值</h4>
+                <p>「她们关注什么，什么必崩」没有样本量、抓取标签与互动量门槛。<strong>自补规则：</strong>改用公开工具（Google Trends、微信指数、百度指数）量化：非财经圈核心关键词搜索热度出现环比超过 200% 的脉冲式井喷，即记一次情绪亮灯。</p>
+              </div>
+              <div class="crit">
+                <h4>⑤ 适度债务 vs 恶性杠杆——界限不可执行</h4>
+                <p>谈话以「人生 33 年劳动贴现所得」为界，没有可落地的负债率或财务乘数。<strong>自补规则（个人口径）：</strong>刚性资产负债率不超过 40%；每月债务本息还款额（DSR）控制在税后稳定月收入的 35%–50% 以下。</p>
+              </div>
+            </div>
+
+            <h3>检查清单：三组观察，按频率排班</h3>
+            <p>日常/月度跟踪 CDS、期权与社交热度；每季财报验证分子端反应、FCF 与融资动作；事件驱动项随时触发。</p>
+
+            <h3>财报季（每季）</h3>
+            <div class="steps">
+              <div class="step"><div class="n">1.1</div><h4>分子端反应测试</h4><p>龙头财报全面超预期，但发布后 3 个交易日内不涨反跌、高开低走。</p><span class="watch">亮灯动作：<b>判定 Price-in 透支，停止追高，分批止盈（如卖出 1/3），收紧跟踪止损</b></span></div>
+              <div class="step"><div class="n">1.2</div><h4>自由现金流造血</h4><p>现金流量表：经营现金流减 CAPEX 后的 FCF 由大额为正转为近零或负，且资本开支仍在加速。</p><span class="watch">亮灯动作：<b>企业已从「花自己的钱」切换到「花外部的钱」，降杠杆，剔除未实现正现金流的概念股</b></span></div>
+              <div class="step"><div class="n">1.3</div><h4>巨头融资圈钱动作</h4><p>现金储备雄厚的龙头开始密集发债、宣布配股，或密集推动旗下子公司抢跑上市。</p><span class="watch">亮灯动作：<b>资金链饥渴坐实、成本向二级市场转嫁，降低产业链总敞口，转向低贝塔与现金等价物</b></span></div>
+            </div>
+
+            <h3>月度与高频</h3>
+            <div class="steps">
+              <div class="step"><div class="n">2.1</div><h4>CDS 异动</h4><p>核心链主的 1 年期 / 5 年期 CDS 利差，在现货股价高位甚至新高时连续多周逆势攀升。</p><span class="watch">亮灯动作：<b>专业资金已在衍生品端重定价三角债风险，跟随提前撤出，或买入深度虚值 Put 对冲</b></span></div>
+              <div class="step"><div class="n">2.2</div><h4>分母端 vs 短端利率</h4><p>高管宣讲的涨幅被短端利率预期迅速抹平，故事弹性被分母端死死压制。</p><span class="watch">亮灯动作：<b>停止参与任何反弹博弈，回避高估值成长股，偏向短期资产</b></span></div>
+              <div class="step"><div class="n">2.3</div><h4>情绪反指监测</h4><p>泛生活社交平台上，非专业博主频繁晒单该资产、口号刷屏、高位「救我」帖涌现。</p><span class="watch">亮灯动作：<b>增量流动性见顶、无后续对手盘，全面退出；不在讨论沸腾期开新仓</b></span></div>
+            </div>
+
+            <h3>事件驱动（随时触发）</h3>
+            <div class="steps">
+              <div class="step"><div class="n">3.1</div><h4>监管实质性抽杠杆</h4><p>监管发文清查场外配资、限制衍生品杠杆比例、提高保证金要求。</p><span class="watch">亮灯动作：<b>历史上是踩踏的直接扳机——降仓位或全现金避险（此项谈话支持动作原文未完整回收，动作据亮灯标准与框架逻辑整理）</b></span></div>
+              <div class="step"><div class="n">3.2</div><h4>拆机柜炒到最后一环</h4><p>券商研报与主题挖掘从 GPU 一路下沉到液冷散热、精密螺丝钉，硬件再无可拆。</p><span class="watch">亮灯动作：<b>第一阶段挖掘穷尽，估值切换为周期制造股口径（低 PE、重现金流），缩减二三线零部件配置</b></span></div>
+              <div class="step"><div class="n">3.3</div><h4>杀手级应用验证（解除信号）</h4><p>下游出现能脱离平台抽成、有大规模真实付费意愿的应用，证明万亿 CAPEX 可回收；反之应用层持续全线亏损。</p><span class="watch">亮灯动作：<b>正面出现才解除警报、布局应用层；负面持续则维持戒备——以真金白银现金流为唯一采信标准</b></span></div>
+            </div>
+            <p class="src">清单与第 03 节六步信号的关系：第 03 节是信号的「观察顺序」，本节是同一批信号的「执行口径」——多了亮灯标准与对应动作。检查项 1.3 的标题与部分栏位、2.2 的部分栏位在回收时未完整读到，已在相应位置标注。</p>
+            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 6 集《崩盘前的逃生信号》（方法论与左侧清单）</a></p>
+          </section>
+
+          <!-- ================= 01 论证链 ================= -->
           <section id="audio" class="audio-block" aria-label="语音讲解">
-            <div class="ab-head"><span class="sec-no">🎧</span><h2>语音讲解 · 崩盘系列音频</h2></div>
-            <p class="ab-meta">NotebookLM「深入探究」双人对谈 · 简体中文，共 6 集，按本页章节顺序排列。每集标注主题与 NotebookLM 自动标题，可直接播放、暂停、拖动进度。</p>
+            <div class="ab-head"><span class="sec-no">音频</span><h2>音频导览 · 全 6 集</h2></div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">论证链全景</span><span class="ep-orig">NotebookLM 自动标题《勤劳致富是幻觉》· 对应第 01 节</span><span class="ep-dur">16:32</span></div>
+              <div class="ep-top"><span class="ep-no">第 1 集</span><span class="ep-title">论证链全景</span><span class="ep-orig">对应第 01 节</span><span class="ep-dur">16:32</span></div>
               <audio controls preload="metadata" src="assets/crash-01-lunzhenng-lian.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">崩盘机制三层</span><span class="ep-orig">NotebookLM 自动标题《崩盘前你跑不掉》· 对应第 02 节</span><span class="ep-dur">14:58</span></div>
+              <div class="ep-top"><span class="ep-no">第 2 集</span><span class="ep-title">崩盘机制三层</span><span class="ep-orig">对应第 02 节</span><span class="ep-dur">14:58</span></div>
               <audio controls preload="metadata" src="assets/crash-02-bengpan-jizhi.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">前瞻信号六步</span><span class="ep-orig">NotebookLM 自动标题《聪明钱撤离AI泡沫》· 对应第 03 节</span><span class="ep-dur">19:12</span></div>
+              <div class="ep-top"><span class="ep-no">第 3 集</span><span class="ep-title">前瞻信号六步</span><span class="ep-orig">对应第 03 节</span><span class="ep-dur">19:12</span></div>
               <audio controls preload="metadata" src="assets/crash-03-qianzhan-xinhao.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">AI 产业链拆解</span><span class="ep-orig">NotebookLM 自动标题《旧平台吸干AI利润》· 对应第 04 节</span><span class="ep-dur">14:53</span></div>
+              <div class="ep-top"><span class="ep-no">第 4 集</span><span class="ep-title">AI 产业链拆解</span><span class="ep-orig">对应第 04 节</span><span class="ep-dur">14:53</span></div>
               <audio controls preload="metadata" src="assets/crash-04-chanyelian.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">效率悖论与理论映射</span><span class="ep-orig">NotebookLM 自动标题《AI为何让你越干越累》· 对应第 05、07 节</span><span class="ep-dur">16:30</span></div>
+              <div class="ep-top"><span class="ep-no">第 5 集</span><span class="ep-title">效率悖论与理论映射</span><span class="ep-orig">对应第 05、07 节</span><span class="ep-dur">16:30</span></div>
               <audio controls preload="metadata" src="assets/crash-05-xiaolv-beilun.m4a">您的浏览器不支持音频播放。</audio>
             </div>
 
             <div class="ep">
-              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">方法论与左侧清单</span><span class="ep-orig">NotebookLM 自动标题《崩盘前的逃生信号》· 对应第 07、08 节</span><span class="ep-dur">24:17</span></div>
+              <div class="ep-top"><span class="ep-no">第 6 集</span><span class="ep-title">方法论与左侧清单</span><span class="ep-orig">对应第 07 节与导读</span><span class="ep-dur">24:17</span></div>
               <audio controls preload="metadata" src="assets/crash-06-fangfalun-qingdan.m4a">您的浏览器不支持音频播放。</audio>
             </div>
           </section>
@@ -605,7 +695,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 1 集《勤劳致富是幻觉》（论证链全景）</a></p>
           </section>
 
-          <!-- ================= 02 机制 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="mechanism">
             <div class="sec-head"><span class="sec-no">02</span><h2>崩盘机制：为什么大多数人跑不掉</h2></div>
             <p class="sec-sub">「跑不掉」不是运气问题，是三层结构叠加的结果：杠杆锁死仓位、时序锁死信息、流动性锁死出口。</p>
@@ -635,7 +725,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 2 集《崩盘前你跑不掉》（崩盘机制三层）</a></p>
           </section>
 
-          <!-- ================= 03 信号 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="signals">
             <div class="sec-head"><span class="sec-no">03</span><h2>前瞻信号体系：六步观察顺序</h2></div>
             <p class="sec-sub">这套框架最可落地的部分。六类信号有严格的先后：分子、分母端的钝化先出现，现金流与融资动作随后坐实，信用市场的异动最后确认。对照跟踪时，按 1 → 6 逐项过。</p>
@@ -672,7 +762,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 3 集《聪明钱撤离AI泡沫》（前瞻信号六步）</a></p>
           </section>
 
-          <!-- ================= 04 AI 拆解 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="ai">
             <div class="sec-head"><span class="sec-no">04</span><h2>AI 产业链拆解</h2></div>
             <p class="sec-sub">第一批六问里最重的一问：三年万亿美元级的资本开支，到底谁在赚钱、谁在买单、循环会在哪里断。</p>
@@ -746,7 +836,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 4 集《旧平台吸干AI利润》（AI 产业链拆解）</a></p>
           </section>
 
-          <!-- ================= 05 效率悖论 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="paradox">
             <div class="sec-head"><span class="sec-no">05</span><h2>效率悖论：为什么效率越高，人越累</h2></div>
             <p class="sec-sub">访谈的收尾一问，也是整套框架从「市场」落回「个人」的部分：工具越来越强，劳动却没有变轻。</p>
@@ -762,7 +852,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》（效率悖论与理论映射）</a></p>
           </section>
 
-          <!-- ================= 06 框架边界 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="limits">
             <div class="sec-head"><span class="sec-no">06</span><h2>框架边界：三处论证跳跃</h2></div>
             <p class="sec-sub">不照单全收。NotebookLM 在自检中指出了这套框架的三处跳跃——用它之前，先知道它在哪里会失真。</p>
@@ -789,7 +879,7 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》（效率悖论与理论映射）</a></p>
           </section>
 
-          <!-- ================= 07 方法论与理论映射 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="method">
             <div class="sec-head"><span class="sec-no">07</span><h2>方法论与理论映射</h2><span class="badge ok">第二批 · 已补入</span></div>
             <p class="sec-sub">第二批六问（Q7–Q11）的沉淀：先是可迁移的十种方法，再是认知金字塔与人性偏差，最后把谈话的行话与隐喻逐条对到经典经济学理论上，并标出谈话缺失的三个视角。批判与可执行清单单独放在第 08 节。</p>
@@ -1006,89 +1096,9 @@ html[data-theme="ocean"] .step .n,html[data-theme="nebula"] .step .n,html[data-t
             <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 5 集《AI为何让你越干越累》</a>＋<a href="#audio">第 6 集《崩盘前的逃生信号》</a></p>
           </section>
 
-          <!-- ================= 08 预警清单 ================= -->
-          <section id="checklist">
-            <div class="sec-head"><span class="sec-no">08</span><h2>左侧预警检查清单</h2><span class="badge ok">第二批 · 已补入</span></div>
-            <p class="sec-sub">第二批最后一问（Q12）的产出：先给框架的强弱做一次总清算，再把五处「未量化」的关键判断补成可执行规则，最后是普通长期投资者可以直接照着过的三组检查项。</p>
-
-            <h3>总清算：最有说服力的三点 vs 最薄弱的三点</h3>
-            <div class="fit">
-              <div class="fit-card yes">
-                <h4>最有说服力</h4>
-                <ul>
-                  <li><strong>定价时间差与预期透支</strong>——分子/分母边际反应测试，解释了超预期财报为何反跌、高管宣讲为何是钝化信号</li>
-                  <li><strong>微观三角债与伪闭环解构</strong>——漫剧成本切片（算力 10%、折旧 5%、投流 80–90%）证伪「技术降本能让普通人暴富」</li>
-                  <li><strong>监管认知与民间杠杆脱节</strong>——给出无对手盘踩踏的物理机制：崩盘不是温和下跌，是流动性瞬间冰冻</li>
-                </ul>
-              </div>
-              <div class="fit-card no">
-                <h4>最薄弱 / 最值得怀疑</h4>
-                <ul>
-                  <li><strong>左侧交易的后验幸存者偏差</strong>——格林斯潘 1996 年已警告「非理性繁荣」，泡沫又涨了四年；过早离场的踏空代价谈话未计，有把后验成功包装成先验法则之嫌</li>
-                  <li><strong>以流量买量行业泛化整个 AI</strong>——漫剧的投流账是流量经济的寻租本质，非 AI 技术固有缺陷；医药、工业、B 端软件未被论证（同第 06 节第 ① 点）</li>
-                  <li><strong>金字塔的宿命论死结</strong>——「TFP 须先打破生产关系」＋「根本不可能发生」构成死循环，抹杀渐进改造价值，也给不出制度演进路径（同第 06 节第 ② 点）</li>
-                </ul>
-              </div>
-            </div>
-
-            <h3>模糊地带：五处未量化判断，必须自行补足的规则</h3>
-            <p>谈话的核心判断多是定性经验法则，没有定量门槛，事后解释弹性极大。Q12 逐条点名，并给出使用者必须自补的量化规则——这一段是整套框架从「观点」变「工具」的关键。</p>
-            <div class="crit-list">
-              <div class="crit">
-                <h4>① 「提前 8 个月反应、提前 1 个月撤离」——没有起算锚点</h4>
-                <p>从哪天、哪项指标异动算起，谈话未给；涨了可说是末期惯性，跌了可说是前瞻精准，不可证伪。<strong>自补规则：</strong>设定多指标同时预警后的固定退出窗口（如两周内分三批减仓至目标低仓位），并设硬性时间止损。</p>
-              </div>
-              <div class="crit">
-                <h4>② 自由现金流转负——没有程度与持续期门槛</h4>
-                <p>成长型企业重资产投入期常年 FCF 为负，转负本身不是信号。<strong>自补规则：</strong>以资本开支 / 经营现金流（CAPEX/OCF）&gt; 100% 且持续多个季度作为亮灯线，配合融资依赖度排查。（此条原文的部分栏位在回收时被页面折叠遮挡，口径以已读到部分为准。）</p>
-              </div>
-              <div class="crit">
-                <h4>③ 期权拥挤与「暴金币」——没有触发阈值</h4>
-                <p>拥挤到什么程度该清仓，谈话未给数。<strong>自补规则：</strong>监测期权偏斜（Skew）异常值 Z-Score &gt; 2、看跌/看涨比率（Put/Call Ratio）、隐含波动率历史分位 IV Percentile &gt; 85%。</p>
-              </div>
-              <div class="crit">
-                <h4>④ 小红书指数——纯定性，无样本与阈值</h4>
-                <p>「她们关注什么，什么必崩」没有样本量、抓取标签与互动量门槛。<strong>自补规则：</strong>改用公开工具（Google Trends、微信指数、百度指数）量化：非财经圈核心关键词搜索热度出现环比超过 200% 的脉冲式井喷，即记一次情绪亮灯。</p>
-              </div>
-              <div class="crit">
-                <h4>⑤ 适度债务 vs 恶性杠杆——界限不可执行</h4>
-                <p>谈话以「人生 33 年劳动贴现所得」为界，没有可落地的负债率或财务乘数。<strong>自补规则（个人口径）：</strong>刚性资产负债率不超过 40%；每月债务本息还款额（DSR）控制在税后稳定月收入的 35%–50% 以下。</p>
-              </div>
-            </div>
-
-            <h3>检查清单：三组观察，按频率排班</h3>
-            <p>日常/月度跟踪 CDS、期权与社交热度；每季财报验证分子端反应、FCF 与融资动作；事件驱动项随时触发。</p>
-
-            <h3>财报季（每季）</h3>
-            <div class="steps">
-              <div class="step"><div class="n">1.1</div><h4>分子端反应测试</h4><p>龙头财报全面超预期，但发布后 3 个交易日内不涨反跌、高开低走。</p><span class="watch">亮灯动作：<b>判定 Price-in 透支，停止追高，分批止盈（如卖出 1/3），收紧跟踪止损</b></span></div>
-              <div class="step"><div class="n">1.2</div><h4>自由现金流造血</h4><p>现金流量表：经营现金流减 CAPEX 后的 FCF 由大额为正转为近零或负，且资本开支仍在加速。</p><span class="watch">亮灯动作：<b>企业已从「花自己的钱」切换到「花外部的钱」，降杠杆，剔除未实现正现金流的概念股</b></span></div>
-              <div class="step"><div class="n">1.3</div><h4>巨头融资圈钱动作</h4><p>现金储备雄厚的龙头开始密集发债、宣布配股，或密集推动旗下子公司抢跑上市。</p><span class="watch">亮灯动作：<b>资金链饥渴坐实、成本向二级市场转嫁，降低产业链总敞口，转向低贝塔与现金等价物</b></span></div>
-            </div>
-
-            <h3>月度与高频</h3>
-            <div class="steps">
-              <div class="step"><div class="n">2.1</div><h4>CDS 异动</h4><p>核心链主的 1 年期 / 5 年期 CDS 利差，在现货股价高位甚至新高时连续多周逆势攀升。</p><span class="watch">亮灯动作：<b>专业资金已在衍生品端重定价三角债风险，跟随提前撤出，或买入深度虚值 Put 对冲</b></span></div>
-              <div class="step"><div class="n">2.2</div><h4>分母端 vs 短端利率</h4><p>高管宣讲的涨幅被短端利率预期迅速抹平，故事弹性被分母端死死压制。</p><span class="watch">亮灯动作：<b>停止参与任何反弹博弈，回避高估值成长股，偏向短期资产</b></span></div>
-              <div class="step"><div class="n">2.3</div><h4>情绪反指监测</h4><p>泛生活社交平台上，非专业博主频繁晒单该资产、口号刷屏、高位「救我」帖涌现。</p><span class="watch">亮灯动作：<b>增量流动性见顶、无后续对手盘，全面退出；不在讨论沸腾期开新仓</b></span></div>
-            </div>
-
-            <h3>事件驱动（随时触发）</h3>
-            <div class="steps">
-              <div class="step"><div class="n">3.1</div><h4>监管实质性抽杠杆</h4><p>监管发文清查场外配资、限制衍生品杠杆比例、提高保证金要求。</p><span class="watch">亮灯动作：<b>历史上是踩踏的直接扳机——降仓位或全现金避险（此项谈话支持动作原文未完整回收，动作据亮灯标准与框架逻辑整理）</b></span></div>
-              <div class="step"><div class="n">3.2</div><h4>拆机柜炒到最后一环</h4><p>券商研报与主题挖掘从 GPU 一路下沉到液冷散热、精密螺丝钉，硬件再无可拆。</p><span class="watch">亮灯动作：<b>第一阶段挖掘穷尽，估值切换为周期制造股口径（低 PE、重现金流），缩减二三线零部件配置</b></span></div>
-              <div class="step"><div class="n">3.3</div><h4>杀手级应用验证（解除信号）</h4><p>下游出现能脱离平台抽成、有大规模真实付费意愿的应用，证明万亿 CAPEX 可回收；反之应用层持续全线亏损。</p><span class="watch">亮灯动作：<b>正面出现才解除警报、布局应用层；负面持续则维持戒备——以真金白银现金流为唯一采信标准</b></span></div>
-            </div>
-            <p class="src">清单与第 03 节六步信号的关系：第 03 节是信号的「观察顺序」，本节是同一批信号的「执行口径」——多了亮灯标准与对应动作。检查项 1.3 的标题与部分栏位、2.2 的部分栏位在回收时未完整读到，已在相应位置标注。</p>
-            <p class="sec-audio">🎧 本节音频：<a href="#audio">崩盘系列第 6 集《崩盘前的逃生信号》（方法论与左侧清单）</a></p>
-          </section>
-
-          <!-- ================= 09 见证逆潮读书笔记 ================= -->
-          
-
-          <!-- ================= 10 来源 ================= -->
+          <!-- ================= 01 论证链 ================= -->
           <section id="sources" class="sources">
-            <div class="sec-head"><span class="sec-no">10</span><h2>来源与口径说明</h2></div>
+            <div class="sec-head"><span class="sec-no">08</span><h2>来源与口径说明</h2></div>
 
             <h3>来源</h3>
             <ul>
@@ -1969,5 +1979,79 @@ body.ln-ab-on{padding-bottom:calc(var(--ln-ab-h,72px) + 20px)!important}
   });
 })();
 </script>
+
+  <button type="button" class="fx-top" id="fxTop" aria-label="返回顶端" title="返回顶端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+(function() {
+  'use strict';
+  var DATA = [{"id": "checklist", "no": "导读", "title": "左侧预警检查清单"}, {"id": "audio", "no": "音频", "title": "语音讲解 · 崩盘系列音频"}, {"id": "chain", "no": "01", "title": "论证链全景"}, {"id": "mechanism", "no": "02", "title": "崩盘机制：为什么大多数人跑不掉"}, {"id": "signals", "no": "03", "title": "前瞻信号体系：六步观察顺序"}, {"id": "ai", "no": "04", "title": "AI 产业链拆解"}, {"id": "paradox", "no": "05", "title": "效率悖论：为什么效率越高，人越累"}, {"id": "limits", "no": "06", "title": "框架边界：三处论证跳跃"}, {"id": "method", "no": "07", "title": "方法论与理论映射"}, {"id": "sources", "no": "08", "title": "来源与口径说明"}];
+  var P = 'ln-crash:';
+  var EPWORD = '集';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  var visited = new Set([DATA[0].id]);
+  var lastSec = DATA[0].id;
+  try {
+    var sv = lsGet('last-sec');
+    if (sv && document.getElementById(sv)) lastSec = sv;
+    var arr = JSON.parse(lsGet('visited') || '[]');
+    if (Array.isArray(arr)) arr.forEach(function(id) { if (document.getElementById(id)) visited.add(id); });
+  } catch (e) {}
+  var kicker = document.getElementById('fxContKicker');
+  var ctitle = document.getElementById('fxContTitle');
+  var fill = document.getElementById('fxContFill');
+  function meta(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function sync(curId) {
+    visited.add(curId);
+    lastSec = curId;
+    lsSet('last-sec', curId);
+    lsSet('visited', JSON.stringify(Array.from(visited)));
+    var m = meta(curId);
+    var ratio = Math.min(1, visited.size / DATA.length);
+    if (kicker) kicker.textContent = 'CONTINUE READING · 已探索 ' + visited.size + ' / ' + DATA.length + ' 节（' + Math.round(ratio * 100) + '%）';
+    if (ctitle) ctitle.textContent = '当前书签：' + m.no + ' ' + m.title;
+    if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+  }
+  var secs = DATA.map(function(d) { return document.getElementById(d.id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) sync(en.target.id); });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    secs.forEach(function(el) { io.observe(el); });
+  }
+  sync(lastSec);
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  var br = document.getElementById('fxResumeRead');
+  if (br) br.addEventListener('click', function() { goTo(lastSec); });
+  var asec = document.getElementById('audio');
+  var audios = asec ? Array.from(asec.querySelectorAll('audio')) : [];
+  var epIdx = 0;
+  var savedEp = parseInt(lsGet('last-ep') || '0', 10);
+  if (!isNaN(savedEp) && savedEp >= 0 && savedEp < audios.length) epIdx = savedEp;
+  var ba = document.getElementById('fxResumeAudio');
+  function epLabel() { if (ba) ba.textContent = '▶ 续听第 ' + (epIdx + 1) + ' ' + EPWORD; }
+  epLabel();
+  document.addEventListener('play', function(e) {
+    var i = audios.indexOf(e.target);
+    if (i >= 0) { epIdx = i; lsSet('last-ep', String(i)); epLabel(); }
+  }, true);
+  if (ba) ba.addEventListener('click', function() {
+    var a = audios[epIdx];
+    if (!a) return;
+    audios.forEach(function(x) { if (x !== a) x.pause(); });
+    a.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    var p = a.play();
+    if (p && p.catch) p.catch(function() {});
+  });
+  var top = document.getElementById('fxTop');
+  if (top) top.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+  </script>
 </body>
 </html>
