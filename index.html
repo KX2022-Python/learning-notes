@@ -2550,7 +2550,6 @@
         <span>检索展板…</span>
         <kbd>⌘K</kbd>
       </button>
-      <span class="count-pill nav-anim" style="--intro-delay:850ms" aria-label="当前馆藏">7 块学习板</span>
       <button type="button" class="nav-icon-btn nav-anim" id="navMobileListBtn" style="--intro-delay:910ms" aria-label="打开全馆索引">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       </button>
@@ -2625,7 +2624,7 @@
 
     <div class="caption">
       <div class="caption-kicker-wrap">
-        <span class="mask-line"><span class="mask-inner kicker" id="captionKicker" style="--intro-delay:370ms">正在经过 · 01 / 07 · 营销经典</span></span>
+        <span class="mask-line"><span class="mask-inner kicker" id="captionKicker" style="--intro-delay:370ms">正在经过 · 01 · 营销经典</span></span>
         <span class="caption-hook" id="captionHook"></span>
       </div>
       <div class="headline-row">
@@ -2647,8 +2646,8 @@
     <div class="list-inner">
       <div class="list-header">
         <div>
-          <h2 class="list-title">学习笔记 — 全部 7 块展板</h2>
-          <p class="list-sub">ALL STUDY BOARDS · 点击任意封面飞入精读内容页</p>
+          <h2 class="list-title">全馆索引</h2>
+          <p class="list-sub">点击封面进入精读</p>
         </div>
         <button type="button" class="list-back-gallery" id="btnListToGallery">← 返回 3D 长廊</button>
       </div>
@@ -3492,6 +3491,55 @@
 
           <footer class="book-footer">巴菲特股东信 · 1977–2026 全集精读 —— 内容依据伯克希尔·哈撒韦官网公开股东信档案整理；音频由 NotebookLM 基于专用笔记本《巴菲特股东信 · 学习板》生成。</footer>
         `
+      },
+      {
+        no: '08',
+        slug: 'munger',
+        title: '芒格的思维课',
+        fullTitle: '芒格的思维课 · 思维模型与误判心理学精读',
+        subtitleEn: "Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger",
+        kicker: '查理·芒格 · 穷查理宝典',
+        category: '价值投资',
+        meta: '🎧 6 集',
+        hook: '把聪明用在避蠢上——格栅、误判与逆向',
+        cover: './assets/cover-munger.webp',
+        atmo: './assets/atmo-munger.webp',
+        isBuffett: false,
+        def: '一句话定义：芒格的体系不是教你如何变聪明，而是如何不犯蠢——把几十个跨学科的思维模型织成一张格栅，先反过来想，再用误判心理学给自己的大脑查错，最后在少数真正懂的机会上坐等。',
+        facts: [
+          { k: '核心文本', v: '《穷查理宝典》', sub: '11 篇演讲撑起整个体系' },
+          { k: '思维模型', v: '约一百个', sub: '跨学科织成格栅，少数几个承载大部分重量' },
+          { k: '误判倾向', v: '25 种', sub: '人类误判心理学，决策前的自查清单' },
+          { k: '深度音频', v: '6 集', sub: '总时长约 2 小时 12 分' }
+        ],
+        srcNote: '本板依据《穷查理宝典》收录的演讲原文与 Daily Journal、伯克希尔年会公开记录整理；直接引语只采用流传广泛、可交叉核对的几句并注明场合，谈话口径数字未做独立核验。',
+        audioMeta: 'NotebookLM「深入探究」双人对谈 · 简体中文，共 6 集，总时长约 2 小时 12 分。每集只取专用笔记本《芒格的思维课 · 学习板》中对应主题的来源生成。',
+        episodes: [
+          { no: '第 1 集', title: '总览：查理·芒格的思维模型', orig: '基于全部来源', dur: '22:53', src: '/notes/munger/assets/ep1.m4a' },
+          { no: '第 2 集', title: '宝典精读：芒格的多元思维', orig: '对应第 02 节', dur: '24:34', src: '/notes/munger/assets/ep2.m4a' },
+          { no: '第 3 集', title: '思维格栅：芒格的思维模型格栅', orig: '对应第 03 节', dur: '26:20', src: '/notes/munger/assets/ep3.m4a' },
+          { no: '第 4 集', title: '误判心理学：为什么聪明人会犯蠢', orig: '对应第 04 节', dur: '21:22', src: '/notes/munger/assets/ep4.m4a' },
+          { no: '第 5 集', title: '逆向与避蠢：芒格的反向思考', orig: '对应第 05 节', dur: '16:50', src: '/notes/munger/assets/ep5.m4a' },
+          { no: '第 6 集', title: '晚年之言：芒格人生作弊码', orig: '对应第 07 节', dur: '19:55', src: '/notes/munger/assets/ep6.m4a' }
+        ],
+        toc: [
+          { id: 'guide', title: '怎么读这一板：先骨架，后格栅' },
+          { id: 's1', title: '其人：从奥马哈律师到「行走的图书馆」' },
+          { id: 's2', title: '宝典精读：《穷查理宝典》到底是一本什么书' },
+          { id: 's3', title: '思维格栅：把一百个模型织成一张网' },
+          { id: 's4', title: '误判心理学：25 种倾向与大脑的出厂缺陷' },
+          { id: 's5', title: '逆向：反过来想，总是反过来想' },
+          { id: 's6', title: '投资与商业判断：集中、坐等与激励' },
+          { id: 's7', title: '晚年之言：最后十年的公开课' },
+          { id: 'sources', title: '来源与说明' }
+        ],
+        bodyHtml: `
+          <section id="s1"><div class="sec-head"><span class="sec-no">01</span><h2>其人：从奥马哈律师到「行走的图书馆」</h2></div><p>芒格的职业线、认知线与合伙线如何拧成一套思维体系。</p></section>
+          <section id="s3"><div class="sec-head"><span class="sec-no">03</span><h2>思维格栅：把一百个模型织成一张网</h2></div><p>多元思维模型格栅与 Lollapalooza 效应：多种模型同向叠加产生极端结果。</p></section>
+          <section id="s4"><div class="sec-head"><span class="sec-no">04</span><h2>误判心理学：25 种倾向与大脑的出厂缺陷</h2></div><p>奖惩超级反应、社会认同、被剥夺超级反应、嫉妒……决策前的自查清单。</p></section>
+          <section id="s5"><div class="sec-head"><span class="sec-no">05</span><h2>逆向：反过来想，总是反过来想</h2></div><p>先列必然失败的路径再逐条避开；避蠢比求聪明更重要。</p></section>
+          <footer class="book-footer">芒格的思维课 —— 内容依据《穷查理宝典》演讲原文与公开年会记录整理；音频由 NotebookLM 基于专用笔记本《芒格的思维课 · 学习板》生成。</footer>
+        `
       }
     ];
 
@@ -4018,8 +4066,8 @@
       if (!book) return;
       const isFocus = modeLabel === 'focus';
       captionKicker.textContent = isFocus
-        ? `当前聚焦 · ${book.no} / 07 · ${book.category} · ${book.meta}`
-        : `正在经过 · ${book.no} / 07 · ${book.category} · ${book.meta}`;
+        ? `当前聚焦 · ${book.no} · ${book.category} · ${book.meta}`
+        : `正在经过 · ${book.no} · ${book.category} · ${book.meta}`;
       captionHook.textContent = book.hook;
       btnEnterAction.textContent = isFocus ? `打开《${book.title}》精读 →` : '浏览全部笔记 →';
 
